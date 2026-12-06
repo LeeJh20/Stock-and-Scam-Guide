@@ -1,0 +1,460 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Economy & Stock Note — Beginner guide to stocks, supply & demand, and financial scam prevention.">
+  <meta name="theme-color" content="#2455df">
+  <title>Stock & Economy Note · Smart Money for Beginners</title>
+  <link rel="stylesheet" href="https://tomcatguru.github.io/economy-note/styles.css?v=inflation-nav-1">
+  <style>
+    .scam-badge {
+      display: inline-block;
+      background: #fee2e2;
+      color: #b91c1c;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 0.2rem 0.55rem;
+      border-radius: 999px;
+      margin-bottom: 0.5rem;
+    }
+    .scam-alert-box {
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      border-left: 4px solid #ef4444;
+      border-radius: 12px;
+      padding: 1.25rem 1.5rem;
+      margin-bottom: 1rem;
+    }
+    .scam-alert-box h3 {
+      color: #991b1b;
+      margin: 0 0 0.4rem 0;
+      font-size: 1.1rem;
+    }
+    .scam-alert-box p {
+      margin: 0;
+      color: #7f1d1d;
+      font-size: 0.95rem;
+      line-height: 1.55;
+    }
+    .lesson-modal-text p {
+      margin-bottom: 1rem;
+      line-height: 1.65;
+    }
+    .lesson-modal-text ul {
+      padding-left: 1.25rem;
+      margin-bottom: 1rem;
+    }
+    .lesson-modal-text li {
+      margin-bottom: 0.5rem;
+      line-height: 1.55;
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <a class="brand" href="#"><span class="brand-symbol" aria-hidden="true">e.</span><span>Stock &amp; Economy Note<small>SMART MONEY FOR BEGINNERS</small></span></a>
+    <nav aria-label="Main Menu">
+      <a href="#concepts">Economy &amp; Stocks</a>
+      <a href="#scam-alert">Scam Prevention</a>
+      <a href="#glossary">Glossary</a>
+      <a href="#quiz">Quick Quiz</a>
+    </nav>
+    <div class="header-actions">
+      <a class="header-link" href="#about">About <span aria-hidden="true">↗</span></a>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero wrap" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="small-dot"></span> EVERYDAY ECONOMICS &amp; STOCKS</div>
+        <h1 id="hero-title">Learn Stocks,<br> Protect Your <span>Money</span><br> From Scams.</h1>
+        <p>From supply and demand to spotting fake social media stock gurus.<br> A beginner-friendly guide designed for ages 16–23.</p>
+        <a class="button primary" href="#concepts">Explore Stock &amp; Economy Notes <span aria-hidden="true">↗</span></a>
+        <div class="hero-caption"><span>01 — 08</span> Eight essential notes on markets &amp; scam defense</div>
+      </div>
+      <div class="hero-visual" aria-label="Stock price example driven by supply and demand">
+        <div class="visual-top"><span>THE MARKET INDEX</span><span>SUPPLY &amp; DEMAND ↗</span></div>
+        <div class="visual-question">Why do stock prices<br> go up and down?</div>
+        <div class="coffee-art" aria-hidden="true">
+          <div class="orbit orbit-one"></div>
+          <div class="orbit orbit-two"></div>
+          <div class="coffee-shadow"></div>
+          <div class="cup-lid"></div>
+          <div class="cup"><div class="cup-band"><span>e.</span><small>STOCK BASICS</small></div></div>
+          <span class="floating plus">+</span>
+          <span class="floating star">✳</span>
+          <div class="price price-before"><small>Low Demand</small><strong>$50<span>/sh</span></strong></div>
+          <div class="price price-after"><small>High Demand</small><strong>$65<span>/sh</span></strong><span class="price-change">+30%</span></div>
+        </div>
+        <div class="visual-bottom"><span>More buyers than sellers pushes stock prices higher.</span><span class="demo-label">Example</span></div>
+      </div>
+    </section>
+
+    <div class="topic-strip">
+      <div class="wrap">
+        <span>Smart Investing Basics</span>
+        <span>Stocks <b>↗</b></span>
+        <span>Supply &amp; Demand <b>⚖</b></span>
+        <span>Risk <b>%</b></span>
+        <span>Scam Defense <b>🛡</b></span>
+        <span>Glossary <b>＋</b></span>
+      </div>
+    </div>
+
+    <section id="concepts" class="wrap section">
+      <div class="section-heading">
+        <div>
+          <div class="eyebrow">01 / ECONOMY &amp; STOCK NOTES</div>
+          <h2>Click Any Card to Read the Note</h2>
+          <p>Start with core economics, then learn how the stock market works.</p>
+        </div>
+        <span class="section-note">8 Beginner Notes</span>
+      </div>
+
+      <div class="filters" role="group" aria-label="Filter topics">
+        <button class="filter active" data-filter="all" aria-pressed="true">All Notes</button>
+        <button class="filter" data-filter="stocks" aria-pressed="false">Stock Market</button>
+        <button class="filter" data-filter="daily" aria-pressed="false">Core Economics</button>
+        <button class="filter" data-filter="scam" aria-pressed="false">Scam Prevention</button>
+      </div>
+
+      <div class="notes-grid">
+        <button class="note-card" data-category="stocks" data-lesson="what-is-stock">
+          <span class="card-top"><span>01 · Stock Market</span><span aria-hidden="true">↗</span></span>
+          <span class="note-icon blue" aria-hidden="true">📈</span>
+          <h3>What is a Stock?</h3>
+          <p>Owning a tiny piece of a real company and how shares work.</p>
+          <span class="card-bottom">How company ownership works <span>Read →</span></span>
+        </button>
+
+        <button class="note-card" data-category="daily" data-lesson="supply">
+          <span class="card-top"><span>02 · Core Economics</span><span aria-hidden="true">↗</span></span>
+          <span class="note-icon orange" aria-hidden="true">⚖</span>
+          <h3>Supply &amp; Demand</h3>
+          <p>Why prices jump when everyone wants to buy and drop when people sell.</p>
+          <span class="card-bottom">What moves stock prices <span>Read →</span></span>
+        </button>
+
+        <button class="note-card" data-category="stocks" data-lesson="risk-reward">
+          <span class="card-top"><span>03 · Stock Market</span><span aria-hidden="true">↗</span></span>
+          <span class="note-icon green" aria-hidden="true">%</span>
+          <h3>Risk vs. Reward</h3>
+          <p>Why higher potential profits always come with higher risk of losing money.</p>
+          <span class="card-bottom">Smart beginner rules <span>Read →</span></span>
+        </button>
+
+        <button class="note-card" data-category="scam" data-lesson="pump-dump">
+          <span class="card-top"><span>04 · Scam Prevention</span><span aria-hidden="true">↗</span></span>
+          <span class="note-icon orange" aria-hidden="true">🚨</span>
+          <h3>"Pump &amp; Dump" Scams</h3>
+          <p>How scammers hype cheap stocks in group chats and leave beginners with losses.</p>
+          <span class="card-bottom">Spot market manipulation <span>Read →</span></span>
+        </button>
+
+        <button class="note-card" data-category="scam" data-lesson="fake-gurus">
+          <span class="card-top"><span>05 · Scam Prevention</span><span aria-hidden="true">↗</span></span>
+          <span class="note-icon blue" aria-hidden="true">📱</span>
+          <h3>Fake Social Media Gurus</h3>
+          <p>Why influencers flexing rented supercars sell fake "VIP trading signals."</p>
+          <span class="card-bottom">Verify before trusting <span>Read →</span></span>
+        </button>
+
+        <button class="note-card" data-category="daily" data-lesson="inflation">
+          <span class="card-top"><span>06 · Core Economics</span><span aria-hidden="true">↗</span></span>
+          <span class="note-icon blue" aria-hidden="true">↗</span>
+          <h3>Inflation &amp; Purchasing Power</h3>
+          <p>Why cash sitting under your mattress buys less every year.</p>
+          <span class="card-bottom">Why people invest long-term <span>Read →</span></span>
+        </button>
+
+        <button class="note-card" data-category="daily" data-lesson="interest">
+          <span class="card-top"><span>07 · Core Economics</span><span aria-hidden="true">↗</span></span>
+          <span class="note-icon green" aria-hidden="true">🏦</span>
+          <h3>Interest Rates</h3>
+          <p>The cost of borrowing money and how it affects companies and stocks.</p>
+          <span class="card-bottom">How rates move markets <span>Read →</span></span>
+        </button>
+
+        <button class="note-card" data-category="daily" data-lesson="opportunity">
+          <span class="card-top"><span>08 · Core Economics</span><span aria-hidden="true">↗</span></span>
+          <span class="note-icon green" aria-hidden="true">↔</span>
+          <h3>Opportunity Cost</h3>
+          <p>What you give up every time you choose where to spend or invest your money.</p>
+          <span class="card-bottom">Making smarter trade-offs <span>Read →</span></span>
+        </button>
+      </div>
+    </section>
+
+    <section id="scam-alert" class="wrap section" aria-labelledby="scam-title">
+      <div class="section-heading">
+        <div>
+          <div class="eyebrow">02 / SCAM ALERT &amp; PROTECTION</div>
+          <h2 id="scam-title">3 Golden Rules to Avoid Stock Scams</h2>
+          <p>Young investors (ages 16–23) are the #1 target for online investment fraud. Watch for these red flags:</p>
+        </div>
+        <span class="section-note">Safety Checklist</span>
+      </div>
+
+      <div class="scam-alert-box">
+        <span class="scam-badge">RED FLAG #1</span>
+        <h3>"Guaranteed 100% Risk-Free Returns!"</h3>
+        <p><strong>The Reality:</strong> No legitimate stock or investment can guarantee fixed daily or weekly profits. Even the biggest companies can drop in value. If someone promises "zero risk," it is 100% a scam.</p>
+      </div>
+
+      <div class="scam-alert-box">
+        <span class="scam-badge">RED FLAG #2</span>
+        <h3>"Act Right Now Before It Explodes!" (Fake Urgency)</h3>
+        <p><strong>The Reality:</strong> Scammers use WhatsApp, Telegram, Discord, and TikTok DMs to pressure you into buying immediately before you have time to research. Real investing never requires panicking in 5 minutes.</p>
+      </div>
+
+      <div class="scam-alert-box">
+        <span class="scam-badge">RED FLAG #3</span>
+        <h3>Unregistered Apps &amp; Fake Broker Websites</h3>
+        <p><strong>The Reality:</strong> Scammers build fake trading apps that show fake profits on your screen—until you try to withdraw your money, and they demand "tax fees" or disappear. Always verify brokers through official financial regulators (like the SEC, FINRA, or FSS).</p>
+      </div>
+    </section>
+
+    <section id="glossary" class="wrap section">
+      <div class="section-heading">
+        <div>
+          <div class="eyebrow">03 / BEGINNER GLOSSARY</div>
+          <h2>Key Words Translated Into Plain English</h2>
+          <p>No confusing Wall Street jargon.</p>
+        </div>
+      </div>
+      <div class="notes-grid">
+        <div class="note-card" style="cursor:default;">
+          <h3>Share / Stock</h3>
+          <p>A single unit of ownership in a company. If a company has 1,000 shares and you own 10, you own 1% of that business.</p>
+        </div>
+        <div class="note-card" style="cursor:default;">
+          <h3>Dividend</h3>
+          <p>A cash reward some profitable companies pay out to shareholders every few months just for holding their stock.</p>
+        </div>
+        <div class="note-card" style="cursor:default;">
+          <h3>Diversification</h3>
+          <p>Not putting all your eggs in one basket—spreading money across many companies so one bad stock doesn't wipe you out.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="quiz" class="wrap section quiz-section">
+      <div>
+        <div class="eyebrow">04 / QUICK CHECK</div>
+        <h2>Test Your Scam &amp; Stock Radar</h2>
+        <p>Can you spot the safe financial decision?</p>
+      </div>
+      <div class="quiz-content">
+        <span id="quiz-progress" class="quiz-progress">QUESTION 01 / 03</span>
+        <h3 id="quiz-question">A stranger on Discord messages you promising a stock will double in 48 hours with "zero risk." What should you do?</h3>
+        <div id="quiz-answers" class="quiz-answers"></div>
+        <p id="quiz-feedback" class="quiz-feedback" aria-live="polite"></p>
+        <button id="next-question" class="button primary" hidden>Next Question →</button>
+      </div>
+    </section>
+
+    <section id="about" class="wrap about">
+      <span class="brand-symbol" aria-hidden="true">e.</span>
+      <div>
+        <div class="eyebrow">IB MYP PERSONAL PROJECT</div>
+        <h2>Financial Literacy for Young Adults</h2>
+        <p>This educational site helps beginners aged 16–23 understand everyday economics, how supply and demand drive stock prices, and how to recognize and avoid financial scams.</p>
+      </div>
+      <a href="#concepts">Back to Notes ↑</a>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <span>Stock &amp; Economy Note <span class="footer-divider">/</span> Educational Project</span>
+    <a href="#">Back to Top ↑</a>
+  </footer>
+
+  <dialog id="lesson-dialog" aria-labelledby="lesson-title">
+    <div class="dialog-toolbar">
+      <span class="eyebrow">ECONOMY &amp; STOCK NOTE</span>
+      <button id="close-lesson" class="close-button" aria-label="Close note">×</button>
+    </div>
+    <h2 id="lesson-title"></h2>
+    <div id="lesson-body" class="lesson-modal-text"></div>
+    <button id="lesson-done" class="button primary">Got it ✓</button>
+  </dialog>
+
+  <script>
+    const lessons = {
+      "what-is-stock": {
+        title: "What is a Stock?",
+        body: `<p>When you buy a <strong>stock</strong> (also called a share), you are buying a tiny piece of ownership in a real company—like Apple, Samsung, or Nike.</p>
+               <ul>
+                 <li><strong>Why companies sell stocks:</strong> Businesses sell shares to the public to raise money for building new factories, inventing new products, and growing faster.</li>
+                 <li><strong>How investors make money:</strong> If the company grows and becomes more profitable, other people will pay more for your shares than you paid. Some companies also share profits directly via <em>dividends</em>.</li>
+               </ul>`
+      },
+      "supply": {
+        title: "Supply & Demand in the Stock Market",
+        body: `<p>Stock prices change every second because of <strong>Supply and Demand</strong>:</p>
+               <ul>
+                 <li><strong>High Demand (Price Goes Up):</strong> When a company releases an amazing new product or reports huge profits, lots of investors want to buy its stock. Because shares are limited, buyers bid higher prices.</li>
+                 <li><strong>High Supply / Selling (Price Goes Down):</strong> If a company faces a scandal or loses money, investors rush to sell their shares. To find buyers, sellers have to lower the price.</li>
+               </ul>`
+      },
+      "risk-reward": {
+        title: "Risk vs. Reward",
+        body: `<p>Every financial choice involves a trade-off between <strong>risk</strong> (the chance of losing money) and <strong>reward</strong> (potential profit):</p>
+               <ul>
+                 <li><strong>Savings Accounts:</strong> Very low risk, safe, but low reward (small interest).</li>
+                 <li><strong>Diversified Index Funds:</strong> Medium risk—you own tiny pieces of hundreds of top companies at once, which smooths out ups and downs over many years.</li>
+                 <li><strong>Single Speculative Stocks:</strong> High risk—prices can skyrocket or crash overnight. Never invest money you need for rent, school, or emergencies.</li>
+               </ul>`
+      },
+      "pump-dump": {
+        title: "How 'Pump and Dump' Scams Work",
+        body: `<p>A <strong>Pump and Dump</strong> is one of the oldest stock scams, now supercharged by social media:</p>
+               <ul>
+                 <li><strong>1. The Setup:</strong> Scammers quietly buy millions of shares of a tiny, unknown, cheap stock.</li>
+                 <li><strong>2. The Pump:</strong> They flood TikTok, Discord, and group chats with fake rumors claiming the company is "about to partner with a tech giant!" Beginners rush to buy, pushing the price up.</li>
+                 <li><strong>3. The Dump:</strong> Once the price spikes, the scammers immediately sell all their shares for massive profit. The price crashes back to pennies, leaving regular people trapped with worthless shares.</li>
+               </ul>`
+      },
+      "fake-gurus": {
+        title: "Spotting Fake Social Media Gurus",
+        body: `<p>Social media feeds are full of self-proclaimed "20-year-old millionaires" posing next to Lamborghinis and private jets.</p>
+               <ul>
+                 <li><strong>How they actually make money:</strong> They usually rent luxury cars for an hour to film videos, then make their real money selling $99 courses, paid Discord memberships, or fake trading signals to beginners.</li>
+                 <li><strong>The Golden Rule:</strong> If someone truly had a secret formula to make 500% returns every week, they would quietly become billionaires—not beg teenagers in DMs to buy their course.</li>
+               </ul>`
+      },
+      "inflation": {
+        title: "Inflation & Purchasing Power",
+        body: `<p><strong>Inflation</strong> means the general price of goods and services rises over time—like a cup of coffee going from 4,000 won to 4,500 won.</p>
+               <p>Because prices rise, <strong>purchasing power</strong> (how much 10,000 won can buy) shrinks if your money sits in cash earning 0% interest. That is why many people learn safe, long-term investing—to help their savings grow faster than inflation.</p>`
+      },
+      "interest": {
+        title: "Interest Rates",
+        body: `<p><strong>Interest</strong> is the price of borrowing money.</p>
+               <ul>
+                 <li>When interest rates are <strong>high</strong>, borrowing money is expensive for both people and businesses, so companies grow more slowly and stock prices often cool down.</li>
+                 <li>When interest rates are <strong>low</strong>, loans are cheaper, making it easier for businesses to expand.</li>
+               </ul>`
+      },
+      "opportunity": {
+        title: "Opportunity Cost",
+        body: `<p><strong>Opportunity cost</strong> is the value of the next best option you give up whenever you make a choice.</p>
+               <p>For example, if you spend $200 on trendy sneakers today, the opportunity cost isn't just $200—it's also what that $200 could have grown into if you had invested it or saved it for college.</p>`
+      }
+    };
+
+    const dialog = document.getElementById("lesson-dialog");
+    const lessonTitle = document.getElementById("lesson-title");
+    const lessonBody = document.getElementById("lesson-body");
+
+    document.querySelectorAll(".note-card[data-lesson]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const key = btn.getAttribute("data-lesson");
+        if (lessons[key]) {
+          lessonTitle.textContent = lessons[key].title;
+          lessonBody.innerHTML = lessons[key].body;
+          dialog.showModal();
+        }
+      });
+    });
+
+    document.getElementById("close-lesson").addEventListener("click", () => dialog.close());
+    document.getElementById("lesson-done").addEventListener("click", () => dialog.close());
+
+    document.querySelectorAll(".filter").forEach(filterBtn => {
+      filterBtn.addEventListener("click", () => {
+        document.querySelectorAll(".filter").forEach(b => {
+          b.classList.remove("active");
+          b.setAttribute("aria-pressed", "false");
+        });
+        filterBtn.classList.add("active");
+        filterBtn.setAttribute("aria-pressed", "true");
+        const cat = filterBtn.getAttribute("data-filter");
+        document.querySelectorAll(".notes-grid .note-card[data-category]").forEach(card => {
+          card.style.display = (cat === "all" || card.getAttribute("data-category") === cat) ? "" : "none";
+        });
+      });
+    });
+
+    const quizData = [
+      {
+        q: "A stranger on Discord messages you promising a stock will double in 48 hours with 'zero risk.' What should you do?",
+        options: [
+          "Invest all your savings immediately before the price goes up",
+          "Block and ignore them—guaranteed risk-free returns are a classic scam red flag",
+          "Send them your bank login so they can trade for you"
+        ],
+        correct: 1,
+        explanation: "Correct! Legitimate stock investing always carries risk. Anyone guaranteeing fast, risk-free profits is trying to scam you."
+      },
+      {
+        q: "A popular tech company releases a hit product and millions of investors want to buy its stock. What usually happens to the stock price?",
+        options: [
+          "The price goes up because demand is higher than supply",
+          "The price drops to zero",
+          "Stock prices never change based on buyer demand"
+        ],
+        correct: 0,
+        explanation: "Spot on! When demand (buyers) exceeds supply (available shares), buyers bid higher prices."
+      },
+      {
+        q: "What is a 'Pump and Dump' scheme?",
+        options: [
+          "Buying stocks in a gym company",
+          "Saving money in a bank account for 10 years",
+          "Scammers hyping a cheap stock in group chats to inflate its price, then selling their shares and crashing it"
+        ],
+        correct: 2,
+        explanation: "Exactly right! Never buy a stock just because a group chat or influencer tells you to 'buy right now.'"
+      }
+    ];
+
+    let currentQ = 0;
+    const qProgress = document.getElementById("quiz-progress");
+    const qText = document.getElementById("quiz-question");
+    const qAnswers = document.getElementById("quiz-answers");
+    const qFeedback = document.getElementById("quiz-feedback");
+    const nextBtn = document.getElementById("next-question");
+
+    function renderQuiz() {
+      const item = quizData[currentQ];
+      qProgress.textContent = `QUESTION 0${currentQ + 1} / 0${quizData.length}`;
+      qText.textContent = item.q;
+      qAnswers.innerHTML = "";
+      qFeedback.textContent = "";
+      nextBtn.hidden = true;
+
+      item.options.forEach((opt, idx) => {
+        const b = document.createElement("button");
+        b.className = "filter";
+        b.style.display = "block";
+        b.style.width = "100%";
+        b.style.textAlign = "left";
+        b.style.marginBottom = "0.5rem";
+        b.textContent = opt;
+        b.addEventListener("click", () => {
+          if (idx === item.correct) {
+            qFeedback.textContent = "✅ " + item.explanation;
+            qFeedback.style.color = "#15803d";
+          } else {
+            qFeedback.textContent = "❌ Not quite—watch out for that trap! " + item.explanation;
+            qFeedback.style.color = "#b91c1c";
+          }
+          nextBtn.hidden = false;
+        });
+        qAnswers.appendChild(b);
+      });
+    }
+
+    nextBtn.addEventListener("click", () => {
+      currentQ = (currentQ + 1) % quizData.length;
+      renderQuiz();
+    });
+
+    renderQuiz();
+  </script>
+</body>
+</html>
