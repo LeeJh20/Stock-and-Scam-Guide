@@ -3,11 +3,90 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Economy & Stock Note — Beginner guide to stocks, supply & demand, and financial scam prevention.">
+  <meta name="description" content="Stock & Economy Note — Bilingual (EN/KR) beginner guide to stocks, market pricing, and financial scam prevention.">
   <meta name="theme-color" content="#2455df">
   <title>Stock & Economy Note · Smart Money for Beginners</title>
   <link rel="stylesheet" href="https://tomcatguru.github.io/economy-note/styles.css?v=inflation-nav-1">
   <style>
+    .lang-toggle {
+      background: #2455df;
+      color: #ffffff;
+      border: none;
+      border-radius: 999px;
+      padding: 0.45rem 0.95rem;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.2s ease;
+    }
+    .lang-toggle:hover {
+      background: #1d4ed8;
+    }
+    .hero-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-bottom: 1.25rem;
+    }
+    .button.secondary-danger {
+      background: #fef2f2;
+      color: #b91c1c;
+      border: 1.5px solid #fca5a5;
+      padding: 0.85rem 1.35rem;
+      border-radius: 12px;
+      font-weight: 700;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+    .button.secondary-danger:hover {
+      background: #fee2e2;
+    }
+    /* Stock Order Book Visual on Hero */
+    .order-book-box {
+      background: #ffffff;
+      border: 1px solid #dbeafe;
+      border-radius: 14px;
+      padding: 1rem;
+      margin: 1rem 0;
+      box-shadow: 0 6px 18px rgba(36, 85, 223, 0.08);
+    }
+    .order-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.55rem 0.75rem;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      margin-bottom: 0.45rem;
+    }
+    .order-row:last-child {
+      margin-bottom: 0;
+    }
+    .order-sell {
+      background: #fff7ed;
+      color: #9a3412;
+      border: 1px solid #fed7aa;
+    }
+    .order-buy {
+      background: #eff6ff;
+      color: #1e40af;
+      border: 1px solid #bfdbfe;
+    }
+    .order-match {
+      background: #ecfdf5;
+      color: #065f46;
+      border: 1px solid #a7f3d0;
+      font-weight: 700;
+    }
+    .source-link {
+      display: inline-block;
+      font-size: 0.8rem;
+      color: #2455df;
+      text-decoration: underline;
+      margin-top: 0.4rem;
+    }
     .scam-badge {
       display: inline-block;
       background: #fee2e2;
@@ -35,7 +114,62 @@
       margin: 0;
       color: #7f1d1d;
       font-size: 0.95rem;
+      line-height: 1.6;
+    }
+    .action-panel {
+      background: #f8fafc;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 16px;
+      padding: 1.5rem;
+      margin-top: 1.75rem;
+    }
+    .action-panel h3 {
+      margin-top: 0;
+      color: #0f172a;
+    }
+    .action-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1rem;
+      margin: 1rem 0;
+    }
+    .action-step-card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 1.1rem;
+    }
+    .action-step-card h4 {
+      margin: 0 0 0.45rem 0;
+      color: #1e293b;
+    }
+    .action-step-card p {
+      margin: 0;
+      font-size: 0.92rem;
+      color: #475569;
       line-height: 1.55;
+    }
+    .verify-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+      margin-top: 1rem;
+    }
+    .verify-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      background: #ffffff;
+      border: 1.5px solid #2455df;
+      color: #2455df;
+      padding: 0.55rem 0.9rem;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .verify-btn:hover {
+      background: #eff6ff;
     }
     .lesson-modal-text p {
       margin-bottom: 1rem;
@@ -46,144 +180,200 @@
       margin-bottom: 1rem;
     }
     .lesson-modal-text li {
-      margin-bottom: 0.5rem;
-      line-height: 1.55;
+      margin-bottom: 0.55rem;
+      line-height: 1.6;
+    }
+    .quiz-result-item {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 0.9rem 1rem;
+      margin-bottom: 0.75rem;
+    }
+    .review-card-link {
+      background: none;
+      border: none;
+      color: #2455df;
+      font-weight: 700;
+      text-decoration: underline;
+      cursor: pointer;
+      padding: 0;
+      margin-top: 0.4rem;
+      font-size: 0.88rem;
     }
   </style>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
-    <a class="brand" href="#"><span class="brand-symbol" aria-hidden="true">e.</span><span>Stock &amp; Economy Note<small>SMART MONEY FOR BEGINNERS</small></span></a>
+    <a class="brand" href="#">
+      <span class="brand-symbol" aria-hidden="true">e.</span>
+      <span>
+        <span data-i18n="brandTitle">Stock &amp; Economy Note</span>
+        <small data-i18n="brandSub">SMART MONEY FOR BEGINNERS</small>
+      </span>
+    </a>
     <nav aria-label="Main Menu">
-      <a href="#concepts">Economy &amp; Stocks</a>
-      <a href="#scam-alert">Scam Prevention</a>
-      <a href="#glossary">Glossary</a>
-      <a href="#quiz">Quick Quiz</a>
+      <a href="#concepts" data-i18n="navConcepts">Economy &amp; Stocks</a>
+      <a href="#scam-alert" data-i18n="navScam">Scam Prevention</a>
+      <a href="#glossary" data-i18n="navGlossary">Glossary</a>
+      <a href="#quiz" data-i18n="navQuiz">Quick Quiz</a>
     </nav>
-    <div class="header-actions">
-      <a class="header-link" href="#about">About <span aria-hidden="true">↗</span></a>
+    <div class="header-actions" style="display:flex;align-items:center;gap:0.75rem;">
+      <button id="lang-toggle" class="lang-toggle" type="button" aria-label="Switch language">한국어 / EN</button>
+      <a class="header-link" href="#about"><span data-i18n="navAbout">About</span> <span aria-hidden="true">↗</span></a>
     </div>
   </header>
 
   <main id="main">
     <section class="hero wrap" aria-labelledby="hero-title">
       <div class="hero-copy">
-        <div class="eyebrow"><span class="small-dot"></span> EVERYDAY ECONOMICS &amp; STOCKS</div>
-        <h1 id="hero-title">Learn Stocks,<br> Protect Your <span>Money</span><br> From Scams.</h1>
-        <p>From supply and demand to spotting fake social media stock gurus.<br> A beginner-friendly guide designed for ages 16–23.</p>
-        <a class="button primary" href="#concepts">Explore Stock &amp; Economy Notes <span aria-hidden="true">↗</span></a>
-        <div class="hero-caption"><span>01 — 08</span> Eight essential notes on markets &amp; scam defense</div>
-      </div>
-      <div class="hero-visual" aria-label="Stock price example driven by supply and demand">
-        <div class="visual-top"><span>THE MARKET INDEX</span><span>SUPPLY &amp; DEMAND ↗</span></div>
-        <div class="visual-question">Why do stock prices<br> go up and down?</div>
-        <div class="coffee-art" aria-hidden="true">
-          <div class="orbit orbit-one"></div>
-          <div class="orbit orbit-two"></div>
-          <div class="coffee-shadow"></div>
-          <div class="cup-lid"></div>
-          <div class="cup"><div class="cup-band"><span>e.</span><small>STOCK BASICS</small></div></div>
-          <span class="floating plus">+</span>
-          <span class="floating star">✳</span>
-          <div class="price price-before"><small>Low Demand</small><strong>$50<span>/sh</span></strong></div>
-          <div class="price price-after"><small>High Demand</small><strong>$65<span>/sh</span></strong><span class="price-change">+30%</span></div>
+        <div class="eyebrow"><span class="small-dot"></span> <span data-i18n="heroEyebrow">EVERYDAY ECONOMICS &amp; STOCKS</span></div>
+        <h1 id="hero-title" data-i18n="heroTitle">Learn Stocks,<br> Protect Your <span>Money</span><br> From Scams.</h1>
+        <p data-i18n="heroDesc">From how stock prices move to verifying suspicious offers on social media.<br> A bilingual beginner guide designed for ages 16–23.</p>
+        <div class="hero-buttons">
+          <a class="button primary" href="#concepts"><span data-i18n="heroBtnExplore">Explore Stock &amp; Economy Notes</span> <span aria-hidden="true">↗</span></a>
+          <a class="button secondary-danger" href="#verify-action"><span data-i18n="heroBtnCheck">🛡 Check a Suspicious Offer</span></a>
         </div>
-        <div class="visual-bottom"><span>More buyers than sellers pushes stock prices higher.</span><span class="demo-label">Example</span></div>
+        <div class="hero-caption"><span>01 — 10</span> <span data-i18n="heroCaption">Ten researched notes on stock basics, valuation &amp; scam defense</span></div>
+      </div>
+
+      <div class="hero-visual" aria-label="Simulated stock order book example">
+        <div class="visual-top">
+          <span data-i18n="visTopLeft">SIMULATED STOCK ORDER BOOK</span>
+          <span data-i18n="visTopRight">BID &amp; ASK PRICING ↗</span>
+        </div>
+        <div class="visual-question" data-i18n="visQuestion">How does a stock's price<br> actually move?</div>
+
+        <div class="order-book-box">
+          <div class="order-row order-sell">
+            <span data-i18n="orderSeller">Seller (Ask Price)</span>
+            <strong>$52.00 / share</strong>
+          </div>
+          <div class="order-row order-buy">
+            <span data-i18n="orderBuyer1">Buyer A (Initial Bid)</span>
+            <strong>$50.00 / share</strong>
+          </div>
+          <div class="order-row order-match">
+            <span data-i18n="orderBuyer2">Buyer B (Willing to Pay More)</span>
+            <strong>$52.00 → New Market Price!</strong>
+          </div>
+        </div>
+
+        <div class="visual-bottom" style="flex-direction:column;align-items:flex-start;gap:0.25rem;">
+          <span data-i18n="visBottom">Stock prices can rise when buyers are willing to pay higher prices than the previous trade.</span>
+          <a class="source-link" href="https://syndication.finra.org/content/defining-value-investment" target="_blank" rel="noopener noreferrer" data-i18n="visSource">Source: FINRA — Defining the Value of an Investment ↗</a>
+        </div>
       </div>
     </section>
 
     <div class="topic-strip">
       <div class="wrap">
-        <span>Smart Investing Basics</span>
-        <span>Stocks <b>↗</b></span>
-        <span>Supply &amp; Demand <b>⚖</b></span>
-        <span>Risk <b>%</b></span>
-        <span>Scam Defense <b>🛡</b></span>
-        <span>Glossary <b>＋</b></span>
+        <span data-i18n="strip1">Smart Investing Basics</span>
+        <span><span data-i18n="strip2">Stocks</span> <b>↗</b></span>
+        <span><span data-i18n="strip3">Company Research</span> <b>🔍</b></span>
+        <span><span data-i18n="strip4">Risk</span> <b>%</b></span>
+        <span><span data-i18n="strip5">Scam Defense</span> <b>🛡</b></span>
+        <span><span data-i18n="strip6">Official Verification</span> <b>✓</b></span>
       </div>
     </div>
 
     <section id="concepts" class="wrap section">
       <div class="section-heading">
         <div>
-          <div class="eyebrow">01 / ECONOMY &amp; STOCK NOTES</div>
-          <h2>Click Any Card to Read the Note</h2>
-          <p>Start with core economics, then learn how the stock market works.</p>
+          <div class="eyebrow" data-i18n="sec1Eyebrow">01 / ECONOMY &amp; STOCK NOTES</div>
+          <h2 data-i18n="sec1Title">Click Any Card to Read the Full Note</h2>
+          <p data-i18n="sec1Desc">Learn how stocks work, how to research a company, and how to spot financial scams.</p>
         </div>
-        <span class="section-note">8 Beginner Notes</span>
+        <span class="section-note" data-i18n="sec1Badge">10 Researched Notes</span>
       </div>
 
       <div class="filters" role="group" aria-label="Filter topics">
-        <button class="filter active" data-filter="all" aria-pressed="true">All Notes</button>
-        <button class="filter" data-filter="stocks" aria-pressed="false">Stock Market</button>
-        <button class="filter" data-filter="daily" aria-pressed="false">Core Economics</button>
-        <button class="filter" data-filter="scam" aria-pressed="false">Scam Prevention</button>
+        <button class="filter active" data-filter="all" aria-pressed="true" data-i18n="filterAll">All Notes (10)</button>
+        <button class="filter" data-filter="stocks" aria-pressed="false" data-i18n="filterStocks">Stock Market (4)</button>
+        <button class="filter" data-filter="daily" aria-pressed="false" data-i18n="filterDaily">Core Economics (4)</button>
+        <button class="filter" data-filter="scam" aria-pressed="false" data-i18n="filterScam">Scam Prevention (2)</button>
       </div>
 
       <div class="notes-grid">
         <button class="note-card" data-category="stocks" data-lesson="what-is-stock">
-          <span class="card-top"><span>01 · Stock Market</span><span aria-hidden="true">↗</span></span>
+          <span class="card-top"><span data-i18n="c1Tag">01 · Stock Market</span><span aria-hidden="true">↗</span></span>
           <span class="note-icon blue" aria-hidden="true">📈</span>
-          <h3>What is a Stock?</h3>
-          <p>Owning a tiny piece of a real company and how shares work.</p>
-          <span class="card-bottom">How company ownership works <span>Read →</span></span>
+          <h3 data-i18n="c1Title">What is a Stock?</h3>
+          <p data-i18n="c1Desc">Owning a real piece of a public company, why companies issue shares, and shareholder rights.</p>
+          <span class="card-bottom"><span data-i18n="c1Sub">Company ownership basics</span> <span data-i18n="readMore">Read →</span></span>
         </button>
 
-        <button class="note-card" data-category="daily" data-lesson="supply">
-          <span class="card-top"><span>02 · Core Economics</span><span aria-hidden="true">↗</span></span>
-          <span class="note-icon orange" aria-hidden="true">⚖</span>
-          <h3>Supply &amp; Demand</h3>
-          <p>Why prices jump when everyone wants to buy and drop when people sell.</p>
-          <span class="card-bottom">What moves stock prices <span>Read →</span></span>
+        <button class="note-card" data-category="stocks" data-lesson="how-stocks-earn">
+          <span class="card-top"><span data-i18n="c2Tag">02 · Stock Market</span><span aria-hidden="true">↗</span></span>
+          <span class="note-icon green" aria-hidden="true">💰</span>
+          <h3 data-i18n="c2Title">2 Ways Stocks Make (or Lose) Money</h3>
+          <p data-i18n="c2Desc">Understanding capital gains (price growth) versus dividends—and why prices can also drop.</p>
+          <span class="card-bottom"><span data-i18n="c2Sub">Capital gains &amp; dividends</span> <span data-i18n="readMore">Read →</span></span>
+        </button>
+
+        <button class="note-card" data-category="stocks" data-lesson="research-company">
+          <span class="card-top"><span data-i18n="c3Tag">03 · Stock Market</span><span aria-hidden="true">↗</span></span>
+          <span class="note-icon blue" aria-hidden="true">🔍</span>
+          <h3 data-i18n="c3Title">How to Research a Stock</h3>
+          <p data-i18n="c3Desc">3 real business questions to check before buying—instead of guessing from social media hype.</p>
+          <span class="card-bottom"><span data-i18n="c3Sub">Fundamental research 101</span> <span data-i18n="readMore">Read →</span></span>
         </button>
 
         <button class="note-card" data-category="stocks" data-lesson="risk-reward">
-          <span class="card-top"><span>03 · Stock Market</span><span aria-hidden="true">↗</span></span>
+          <span class="card-top"><span data-i18n="c4Tag">04 · Stock Market</span><span aria-hidden="true">↗</span></span>
           <span class="note-icon green" aria-hidden="true">%</span>
-          <h3>Risk vs. Reward</h3>
-          <p>Why higher potential profits always come with higher risk of losing money.</p>
-          <span class="card-bottom">Smart beginner rules <span>Read →</span></span>
+          <h3 data-i18n="c4Title">Risk vs. Reward &amp; Diversification</h3>
+          <p data-i18n="c4Desc">Why higher potential returns always carry higher risk, and how index funds spread risk.</p>
+          <span class="card-bottom"><span data-i18n="c4Sub">Smart beginner rules</span> <span data-i18n="readMore">Read →</span></span>
         </button>
 
         <button class="note-card" data-category="scam" data-lesson="pump-dump">
-          <span class="card-top"><span>04 · Scam Prevention</span><span aria-hidden="true">↗</span></span>
+          <span class="card-top"><span data-i18n="c5Tag">05 · Scam Prevention</span><span aria-hidden="true">↗</span></span>
           <span class="note-icon orange" aria-hidden="true">🚨</span>
-          <h3>"Pump &amp; Dump" Scams</h3>
-          <p>How scammers hype cheap stocks in group chats and leave beginners with losses.</p>
-          <span class="card-bottom">Spot market manipulation <span>Read →</span></span>
+          <h3 data-i18n="c5Title">"Pump &amp; Dump" Scams</h3>
+          <p data-i18n="c5Desc">How scammers hype low-volume stocks in group chats and sell out before beginners react.</p>
+          <span class="card-bottom"><span data-i18n="c5Sub">Spot market manipulation</span> <span data-i18n="readMore">Read →</span></span>
         </button>
 
         <button class="note-card" data-category="scam" data-lesson="fake-gurus">
-          <span class="card-top"><span>05 · Scam Prevention</span><span aria-hidden="true">↗</span></span>
+          <span class="card-top"><span data-i18n="c6Tag">06 · Scam Prevention</span><span aria-hidden="true">↗</span></span>
           <span class="note-icon blue" aria-hidden="true">📱</span>
-          <h3>Fake Social Media Gurus</h3>
-          <p>Why influencers flexing rented supercars sell fake "VIP trading signals."</p>
-          <span class="card-bottom">Verify before trusting <span>Read →</span></span>
+          <h3 data-i18n="c6Title">Fake Social Media Gurus &amp; Apps</h3>
+          <p data-i18n="c6Desc">Why influencers flexing rented luxury cars push fake "VIP signals" and cloned trading apps.</p>
+          <span class="card-bottom"><span data-i18n="c6Sub">Verify before trusting</span> <span data-i18n="readMore">Read →</span></span>
+        </button>
+
+        <button class="note-card" data-category="daily" data-lesson="supply">
+          <span class="card-top"><span data-i18n="c7Tag">07 · Core Economics</span><span aria-hidden="true">↗</span></span>
+          <span class="note-icon orange" aria-hidden="true">⚖</span>
+          <h3 data-i18n="c7Title">Bid, Ask &amp; Market Pricing</h3>
+          <p data-i18n="c7Desc">How buyer willingness to pay higher prices vs. seller supply determines stock prices.</p>
+          <span class="card-bottom"><span data-i18n="c7Sub">What moves prices</span> <span data-i18n="readMore">Read →</span></span>
         </button>
 
         <button class="note-card" data-category="daily" data-lesson="inflation">
-          <span class="card-top"><span>06 · Core Economics</span><span aria-hidden="true">↗</span></span>
-          <span class="note-icon blue" aria-hidden="true">↗</span>
-          <h3>Inflation &amp; Purchasing Power</h3>
-          <p>Why cash sitting under your mattress buys less every year.</p>
-          <span class="card-bottom">Why people invest long-term <span>Read →</span></span>
+          <span class="card-top"><span data-i18n="c8Tag">08 · Core Economics</span><span aria-hidden="true">↗</span></span>
+          <span class="note-icon blue" aria-hidden="true">☕</span>
+          <h3 data-i18n="c8Title">Inflation &amp; Purchasing Power</h3>
+          <p data-i18n="c8Desc">Why a cup of coffee costs more over time and why idle cash loses purchasing power.</p>
+          <span class="card-bottom"><span data-i18n="c8Sub">Why people invest long-term</span> <span data-i18n="readMore">Read →</span></span>
         </button>
 
         <button class="note-card" data-category="daily" data-lesson="interest">
-          <span class="card-top"><span>07 · Core Economics</span><span aria-hidden="true">↗</span></span>
+          <span class="card-top"><span data-i18n="c9Tag">09 · Core Economics</span><span aria-hidden="true">↗</span></span>
           <span class="note-icon green" aria-hidden="true">🏦</span>
-          <h3>Interest Rates</h3>
-          <p>The cost of borrowing money and how it affects companies and stocks.</p>
-          <span class="card-bottom">How rates move markets <span>Read →</span></span>
+          <h3 data-i18n="c9Title">Interest Rates</h3>
+          <p data-i18n="c9Desc">How central bank borrowing rates affect company profits, loans, and stock valuations.</p>
+          <span class="card-bottom"><span data-i18n="c9Sub">How rates move markets</span> <span data-i18n="readMore">Read →</span></span>
         </button>
 
         <button class="note-card" data-category="daily" data-lesson="opportunity">
-          <span class="card-top"><span>08 · Core Economics</span><span aria-hidden="true">↗</span></span>
+          <span class="card-top"><span data-i18n="c10Tag">10 · Core Economics</span><span aria-hidden="true">↗</span></span>
           <span class="note-icon green" aria-hidden="true">↔</span>
-          <h3>Opportunity Cost</h3>
-          <p>What you give up every time you choose where to spend or invest your money.</p>
-          <span class="card-bottom">Making smarter trade-offs <span>Read →</span></span>
+          <h3 data-i18n="c10Title">Opportunity Cost</h3>
+          <p data-i18n="c10Desc">What you give up every time you choose where to spend, save, or invest your money.</p>
+          <span class="card-bottom"><span data-i18n="c10Sub">Making smarter trade-offs</span> <span data-i18n="readMore">Read →</span></span>
         </button>
       </div>
     </section>
@@ -191,173 +381,609 @@
     <section id="scam-alert" class="wrap section" aria-labelledby="scam-title">
       <div class="section-heading">
         <div>
-          <div class="eyebrow">02 / SCAM ALERT &amp; PROTECTION</div>
-          <h2 id="scam-title">3 Golden Rules to Avoid Stock Scams</h2>
-          <p>Young investors (ages 16–23) are the #1 target for online investment fraud. Watch for these red flags:</p>
+          <div class="eyebrow" data-i18n="sec2Eyebrow">02 / SCAM ALERT &amp; PROTECTION</div>
+          <h2 id="scam-title" data-i18n="sec2Title">3 Golden Rules to Spot Investment Scams</h2>
+          <p data-i18n="sec2Desc">Investment scams frequently approach young people through social media feeds, DMs, and group chats. Watch for these warning signs:</p>
+          <a class="source-link" href="https://www.investor.gov/introduction-investing/general-resources/news-alerts/alerts-bulletins/investor-bulletins/social-media-stock-scams" target="_blank" rel="noopener noreferrer" data-i18n="sec2Source">Source: U.S. SEC Investor.gov — Social Media &amp; Investment Fraud ↗</a>
         </div>
-        <span class="section-note">Safety Checklist</span>
+        <span class="section-note" data-i18n="sec2Badge">Safety Checklist</span>
       </div>
 
       <div class="scam-alert-box">
-        <span class="scam-badge">RED FLAG #1</span>
-        <h3>"Guaranteed 100% Risk-Free Returns!"</h3>
-        <p><strong>The Reality:</strong> No legitimate stock or investment can guarantee fixed daily or weekly profits. Even the biggest companies can drop in value. If someone promises "zero risk," it is 100% a scam.</p>
+        <span class="scam-badge" data-i18n="rf1Badge">RED FLAG #1</span>
+        <h3 data-i18n="rf1Title">"Guaranteed 100% Risk-Free Returns!"</h3>
+        <p data-i18n="rf1Body"><strong>The Reality:</strong> No legitimate stock or investment can guarantee fixed daily or weekly profits. Even major companies can drop in value. Promises of high returns with "zero risk" are a classic fraud indicator (SEC Investor.gov).</p>
       </div>
 
       <div class="scam-alert-box">
-        <span class="scam-badge">RED FLAG #2</span>
-        <h3>"Act Right Now Before It Explodes!" (Fake Urgency)</h3>
-        <p><strong>The Reality:</strong> Scammers use WhatsApp, Telegram, Discord, and TikTok DMs to pressure you into buying immediately before you have time to research. Real investing never requires panicking in 5 minutes.</p>
+        <span class="scam-badge" data-i18n="rf2Badge">RED FLAG #2</span>
+        <h3 data-i18n="rf2Title">"Act Right Now Before It Explodes!" (Fake Urgency)</h3>
+        <p data-i18n="rf2Body"><strong>The Reality:</strong> Scammers use WhatsApp, Telegram, Discord, and TikTok DMs to pressure you into buying immediately before you can verify facts. Legitimate investing never requires panicking in 5 minutes.</p>
       </div>
 
       <div class="scam-alert-box">
-        <span class="scam-badge">RED FLAG #3</span>
-        <h3>Unregistered Apps &amp; Fake Broker Websites</h3>
-        <p><strong>The Reality:</strong> Scammers build fake trading apps that show fake profits on your screen—until you try to withdraw your money, and they demand "tax fees" or disappear. Always verify brokers through official financial regulators (like the SEC, FINRA, or FSS).</p>
+        <span class="scam-badge" data-i18n="rf3Badge">RED FLAG #3</span>
+        <h3 data-i18n="rf3Title">Cloned Broker Apps &amp; "Withdrawal Tax" Demands</h3>
+        <p data-i18n="rf3Body"><strong>The Reality:</strong> Fake trading apps show fabricated profits on your screen—until you try to withdraw, when scammers demand extra "tax" or "unlock fees." Real brokers deduct taxes/fees transparently according to law and never hold your funds hostage for upfront transfers.</p>
+      </div>
+
+      <div id="verify-action" class="action-panel">
+        <h3 data-i18n="actTitle">🛡 What to Do If You Suspect a Scam (Immediate Action Guide)</h3>
+        <div class="action-grid">
+          <div class="action-step-card">
+            <h4 data-i18n="actStep1Title">1. Before Sending Any Money: Verify First</h4>
+            <p data-i18n="actStep1Body">Never trust links sent in DMs. Search the company's exact name independently on official government financial registries below to confirm it is licensed.</p>
+          </div>
+          <div class="action-step-card">
+            <h4 data-i18n="actStep2Title">2. If You Already Sent Money: Stop &amp; Save Evidence</h4>
+            <p data-i18n="actStep2Body"><strong>Stop sending any additional money immediately</strong> (even if they claim it is a "withdrawal tax"). Screenshot all chats, app screens, wallet addresses, and bank transfer receipts, and report to police/regulators right away.</p>
+          </div>
+        </div>
+        <div class="verify-links">
+          <a class="verify-btn" href="https://fine.fss.or.kr/fine/incco/systemFncCo/list.do?menuNo=900038" target="_blank" rel="noopener noreferrer" data-i18n="linkKrFss">🇰🇷 Korea: FSS Licensed Financial Company Lookup ↗</a>
+          <a class="verify-btn" href="https://ecrm.police.go.kr/minwon/main" target="_blank" rel="noopener noreferrer" data-i18n="linkKrPolice">🇰🇷 Korea: National Police Cyber Crime Report (ECRM) ↗</a>
+          <a class="verify-btn" href="https://www.investor.gov/introduction-investing/general-resources/news-alerts/alerts-bulletins/investor-bulletins/social-media-stock-scams" target="_blank" rel="noopener noreferrer" data-i18n="linkUsSec">🇺🇸 USA: SEC Investor.gov Scam Check &amp; Alert ↗</a>
+        </div>
       </div>
     </section>
 
     <section id="glossary" class="wrap section">
       <div class="section-heading">
         <div>
-          <div class="eyebrow">03 / BEGINNER GLOSSARY</div>
-          <h2>Key Words Translated Into Plain English</h2>
-          <p>No confusing Wall Street jargon.</p>
+          <div class="eyebrow" data-i18n="sec3Eyebrow">03 / BEGINNER GLOSSARY</div>
+          <h2 data-i18n="sec3Title">Key Words Translated Into Plain English</h2>
+          <p data-i18n="sec3Desc">No confusing Wall Street jargon.</p>
         </div>
       </div>
       <div class="notes-grid">
         <div class="note-card" style="cursor:default;">
-          <h3>Share / Stock</h3>
-          <p>A single unit of ownership in a company. If a company has 1,000 shares and you own 10, you own 1% of that business.</p>
+          <h3 data-i18n="g1Title">Share / Stock</h3>
+          <p data-i18n="g1Desc">A single unit of ownership in a company. If a company has 1,000 shares and you own 10, you own 1% of that business.</p>
         </div>
         <div class="note-card" style="cursor:default;">
-          <h3>Dividend</h3>
-          <p>A cash reward some profitable companies pay out to shareholders every few months just for holding their stock.</p>
+          <h3 data-i18n="g2Title">Dividend</h3>
+          <p data-i18n="g2Desc">A portion of a company's profits paid out to shareholders (usually quarterly or annually) as a reward for owning the stock.</p>
         </div>
         <div class="note-card" style="cursor:default;">
-          <h3>Diversification</h3>
-          <p>Not putting all your eggs in one basket—spreading money across many companies so one bad stock doesn't wipe you out.</p>
+          <h3 data-i18n="g3Title">Diversification</h3>
+          <p data-i18n="g3Desc">Spreading your money across many different companies and industries so one bad stock does not wipe out your savings.</p>
+        </div>
+        <div class="note-card" style="cursor:default;">
+          <h3 data-i18n="g4Title">Index Fund / ETF</h3>
+          <p data-i18n="g4Desc">A basket of dozens or hundreds of stocks (like the S&amp;P 500 or KOSPI 200) that you can buy in a single share for instant diversification.</p>
+        </div>
+        <div class="note-card" style="cursor:default;">
+          <h3 data-i18n="g5Title">Market Capitalization (Market Cap)</h3>
+          <p data-i18n="g5Desc">The total value of a company's shares (Share Price × Total Number of Shares). Helps measure how big a company is.</p>
+        </div>
+        <div class="note-card" style="cursor:default;">
+          <h3 data-i18n="g6Title">Bid &amp; Ask Price</h3>
+          <p data-i18n="g6Desc">The <strong>Bid</strong> is the highest price a buyer is willing to pay; the <strong>Ask</strong> is the lowest price a seller is willing to accept.</p>
         </div>
       </div>
     </section>
 
     <section id="quiz" class="wrap section quiz-section">
       <div>
-        <div class="eyebrow">04 / QUICK CHECK</div>
-        <h2>Test Your Scam &amp; Stock Radar</h2>
-        <p>Can you spot the safe financial decision?</p>
+        <div class="eyebrow" data-i18n="sec4Eyebrow">04 / QUICK CHECK</div>
+        <h2 data-i18n="sec4Title">Test Your Scam &amp; Stock Radar</h2>
+        <p data-i18n="sec4Desc">Practice making real-world decisions and review your score at the end.</p>
       </div>
       <div class="quiz-content">
-        <span id="quiz-progress" class="quiz-progress">QUESTION 01 / 03</span>
-        <h3 id="quiz-question">A stranger on Discord messages you promising a stock will double in 48 hours with "zero risk." What should you do?</h3>
-        <div id="quiz-answers" class="quiz-answers"></div>
-        <p id="quiz-feedback" class="quiz-feedback" aria-live="polite"></p>
-        <button id="next-question" class="button primary" hidden>Next Question →</button>
+        <div id="quiz-active-box">
+          <span id="quiz-progress" class="quiz-progress">QUESTION 01 / 03</span>
+          <h3 id="quiz-question"></h3>
+          <div id="quiz-answers" class="quiz-answers"></div>
+          <p id="quiz-feedback" class="quiz-feedback" aria-live="polite" style="font-weight:600;margin-top:0.75rem;"></p>
+          <button id="next-question" class="button primary" hidden style="margin-top:0.75rem;">Next Question →</button>
+        </div>
+        <div id="quiz-results-box" hidden>
+          <span class="quiz-progress" data-i18n="resBadge">QUIZ COMPLETE</span>
+          <h3 id="quiz-score-heading"></h3>
+          <p id="quiz-score-summary" style="margin-bottom:1rem;"></p>
+          <div id="quiz-review-list"></div>
+          <button id="restart-quiz" class="button primary" style="margin-top:0.75rem;" data-i18n="btnRestart">Retake Quiz ↻</button>
+        </div>
       </div>
     </section>
 
     <section id="about" class="wrap about">
       <span class="brand-symbol" aria-hidden="true">e.</span>
       <div>
-        <div class="eyebrow">IB MYP PERSONAL PROJECT</div>
-        <h2>Financial Literacy for Young Adults</h2>
-        <p>This educational site helps beginners aged 16–23 understand everyday economics, how supply and demand drive stock prices, and how to recognize and avoid financial scams.</p>
+        <div class="eyebrow" data-i18n="aboutEyebrow">IB MYP PERSONAL PROJECT</div>
+        <h2 data-i18n="aboutTitle">Bilingual Financial Literacy for Young Adults</h2>
+        <p data-i18n="aboutDesc">Built for beginners aged 16–23 in both English and Korean. Learn how stocks are valued, how to research companies responsibly, and how to verify suspicious offers using official regulators (FSS Korea &amp; U.S. SEC).</p>
       </div>
-      <a href="#concepts">Back to Notes ↑</a>
+      <a href="#concepts" data-i18n="backToNotes">Back to Notes ↑</a>
     </section>
   </main>
 
   <footer class="wrap">
-    <span>Stock &amp; Economy Note <span class="footer-divider">/</span> Educational Project</span>
-    <a href="#">Back to Top ↑</a>
+    <span data-i18n="footerLeft">Stock &amp; Economy Note / Educational Project (EN · 한국어)</span>
+    <a href="#" data-i18n="backToTop">Back to Top ↑</a>
   </footer>
 
   <dialog id="lesson-dialog" aria-labelledby="lesson-title">
     <div class="dialog-toolbar">
-      <span class="eyebrow">ECONOMY &amp; STOCK NOTE</span>
+      <span class="eyebrow" data-i18n="modalTag">ECONOMY &amp; STOCK NOTE</span>
       <button id="close-lesson" class="close-button" aria-label="Close note">×</button>
     </div>
     <h2 id="lesson-title"></h2>
     <div id="lesson-body" class="lesson-modal-text"></div>
-    <button id="lesson-done" class="button primary">Got it ✓</button>
+    <button id="lesson-done" class="button primary" data-i18n="modalDone">Got it ✓</button>
   </dialog>
 
   <script>
-    const lessons = {
-      "what-is-stock": {
-        title: "What is a Stock?",
-        body: `<p>When you buy a <strong>stock</strong> (also called a share), you are buying a tiny piece of ownership in a real company—like Apple, Samsung, or Nike.</p>
-               <ul>
-                 <li><strong>Why companies sell stocks:</strong> Businesses sell shares to the public to raise money for building new factories, inventing new products, and growing faster.</li>
-                 <li><strong>How investors make money:</strong> If the company grows and becomes more profitable, other people will pay more for your shares than you paid. Some companies also share profits directly via <em>dividends</em>.</li>
-               </ul>`
+    let currentLang = "en";
+
+    const uiText = {
+      en: {
+        brandTitle: "Stock & Economy Note",
+        brandSub: "SMART MONEY FOR BEGINNERS",
+        navConcepts: "Economy & Stocks",
+        navScam: "Scam Prevention",
+        navGlossary: "Glossary",
+        navQuiz: "Quick Quiz",
+        navAbout: "About",
+        heroEyebrow: "EVERYDAY ECONOMICS & STOCKS",
+        heroTitle: "Learn Stocks,<br> Protect Your <span>Money</span><br> From Scams.",
+        heroDesc: "From how stock prices move to verifying suspicious offers on social media.<br> A bilingual beginner guide designed for ages 16–23.",
+        heroBtnExplore: "Explore Stock & Economy Notes",
+        heroBtnCheck: "🛡 Check a Suspicious Offer",
+        heroCaption: "Ten researched notes on stock basics, valuation & scam defense",
+        visTopLeft: "SIMULATED STOCK ORDER BOOK",
+        visTopRight: "BID & ASK PRICING ↗",
+        visQuestion: "How does a stock's price<br> actually move?",
+        orderSeller: "Seller (Ask Price)",
+        orderBuyer1: "Buyer A (Initial Bid)",
+        orderBuyer2: "Buyer B (Willing to Pay More)",
+        visBottom: "Stock prices can rise when buyers are willing to pay higher prices than the previous trade.",
+        visSource: "Source: FINRA — Defining the Value of an Investment ↗",
+        strip1: "Smart Investing Basics",
+        strip2: "Stocks",
+        strip3: "Company Research",
+        strip4: "Risk",
+        strip5: "Scam Defense",
+        strip6: "Official Verification",
+        sec1Eyebrow: "01 / ECONOMY & STOCK NOTES",
+        sec1Title: "Click Any Card to Read the Full Note",
+        sec1Desc: "Learn how stocks work, how to research a company, and how to spot financial scams.",
+        sec1Badge: "10 Researched Notes",
+        filterAll: "All Notes (10)",
+        filterStocks: "Stock Market (4)",
+        filterDaily: "Core Economics (4)",
+        filterScam: "Scam Prevention (2)",
+        readMore: "Read →",
+        c1Tag: "01 · Stock Market", c1Title: "What is a Stock?", c1Desc: "Owning a real piece of a public company, why companies issue shares, and shareholder rights.", c1Sub: "Company ownership basics",
+        c2Tag: "02 · Stock Market", c2Title: "2 Ways Stocks Make (or Lose) Money", c2Desc: "Understanding capital gains (price growth) versus dividends—and why prices can also drop.", c2Sub: "Capital gains & dividends",
+        c3Tag: "03 · Stock Market", c3Title: "How to Research a Stock", c3Desc: "3 real business questions to check before buying—instead of guessing from social media hype.", c3Sub: "Fundamental research 101",
+        c4Tag: "04 · Stock Market", c4Title: "Risk vs. Reward & Diversification", c4Desc: "Why higher potential returns always carry higher risk, and how index funds spread risk.", c4Sub: "Smart beginner rules",
+        c5Tag: "05 · Scam Prevention", c5Title: "\"Pump & Dump\" Scams", c5Desc: "How scammers hype low-volume stocks in group chats and sell out before beginners react.", c5Sub: "Spot market manipulation",
+        c6Tag: "06 · Scam Prevention", c6Title: "Fake Social Media Gurus & Apps", c6Desc: "Why influencers flexing rented luxury cars push fake \"VIP signals\" and cloned trading apps.", c6Sub: "Verify before trusting",
+        c7Tag: "07 · Core Economics", c7Title: "Bid, Ask & Market Pricing", c7Desc: "How buyer willingness to pay higher prices vs. seller supply determines stock prices.", c7Sub: "What moves prices",
+        c8Tag: "08 · Core Economics", c8Title: "Inflation & Purchasing Power", c8Desc: "Why a cup of coffee costs more over time and why idle cash loses purchasing power.", c8Sub: "Why people invest long-term",
+        c9Tag: "09 · Core Economics", c9Title: "Interest Rates", c9Desc: "How central bank borrowing rates affect company profits, loans, and stock valuations.", c9Sub: "How rates move markets",
+        c10Tag: "10 · Core Economics", c10Title: "Opportunity Cost", c10Desc: "What you give up every time you choose where to spend, save, or invest your money.", c10Sub: "Making smarter trade-offs",
+        sec2Eyebrow: "02 / SCAM ALERT & PROTECTION",
+        sec2Title: "3 Golden Rules to Spot Investment Scams",
+        sec2Desc: "Investment scams frequently approach young people through social media feeds, DMs, and group chats. Watch for these warning signs:",
+        sec2Source: "Source: U.S. SEC Investor.gov — Social Media & Investment Fraud ↗",
+        sec2Badge: "Safety Checklist",
+        rf1Badge: "RED FLAG #1",
+        rf1Title: "\"Guaranteed 100% Risk-Free Returns!\"",
+        rf1Body: "<strong>The Reality:</strong> No legitimate stock or investment can guarantee fixed daily or weekly profits. Even major companies can drop in value. Promises of high returns with \"zero risk\" are a classic fraud indicator (SEC Investor.gov).",
+        rf2Badge: "RED FLAG #2",
+        rf2Title: "\"Act Right Now Before It Explodes!\" (Fake Urgency)",
+        rf2Body: "<strong>The Reality:</strong> Scammers use WhatsApp, Telegram, Discord, and TikTok DMs to pressure you into buying immediately before you can verify facts. Legitimate investing never requires panicking in 5 minutes.",
+        rf3Badge: "RED FLAG #3",
+        rf3Title: "Cloned Broker Apps & \"Withdrawal Tax\" Demands",
+        rf3Body: "<strong>The Reality:</strong> Fake trading apps show fabricated profits on your screen—until you try to withdraw, when scammers demand extra \"tax\" or \"unlock fees.\" Real brokers deduct taxes/fees transparently according to law and never hold your funds hostage for upfront transfers.",
+        actTitle: "🛡 What to Do If You Suspect a Scam (Immediate Action Guide)",
+        actStep1Title: "1. Before Sending Any Money: Verify First",
+        actStep1Body: "Never trust links sent in DMs. Search the company's exact name independently on official government financial registries below to confirm it is licensed.",
+        actStep2Title: "2. If You Already Sent Money: Stop & Save Evidence",
+        actStep2Body: "<strong>Stop sending any additional money immediately</strong> (even if they claim it is a \"withdrawal tax\"). Screenshot all chats, app screens, wallet addresses, and bank transfer receipts, and report to police/regulators right away.",
+        linkKrFss: "🇰🇷 Korea: FSS Licensed Financial Company Lookup ↗",
+        linkKrPolice: "🇰🇷 Korea: National Police Cyber Crime Report (ECRM) ↗",
+        linkUsSec: "🇺🇸 USA: SEC Investor.gov Scam Check & Alert ↗",
+        sec3Eyebrow: "03 / BEGINNER GLOSSARY",
+        sec3Title: "Key Words Translated Into Plain English",
+        sec3Desc: "No confusing Wall Street jargon.",
+        g1Title: "Share / Stock", g1Desc: "A single unit of ownership in a company. If a company has 1,000 shares and you own 10, you own 1% of that business.",
+        g2Title: "Dividend", g2Desc: "A portion of a company's profits paid out to shareholders (usually quarterly or annually) as a reward for owning the stock.",
+        g3Title: "Diversification", g3Desc: "Spreading your money across many different companies and industries so one bad stock does not wipe out your savings.",
+        g4Title: "Index Fund / ETF", g4Desc: "A basket of dozens or hundreds of stocks (like the S&P 500 or KOSPI 200) that you can buy in a single share for instant diversification.",
+        g5Title: "Market Capitalization (Market Cap)", g5Desc: "The total value of a company's shares (Share Price × Total Number of Shares). Helps measure how big a company is.",
+        g6Title: "Bid & Ask Price", g6Desc: "The <strong>Bid</strong> is the highest price a buyer is willing to pay; the <strong>Ask</strong> is the lowest price a seller is willing to accept.",
+        sec4Eyebrow: "04 / QUICK CHECK",
+        sec4Title: "Test Your Scam & Stock Radar",
+        sec4Desc: "Practice making real-world decisions and review your score at the end.",
+        resBadge: "QUIZ COMPLETE",
+        btnRestart: "Retake Quiz ↻",
+        aboutEyebrow: "IB MYP PERSONAL PROJECT",
+        aboutTitle: "Bilingual Financial Literacy for Young Adults",
+        aboutDesc: "Built for beginners aged 16–23 in both English and Korean. Learn how stocks are valued, how to research companies responsibly, and how to verify suspicious offers using official regulators (FSS Korea & U.S. SEC).",
+        backToNotes: "Back to Notes ↑",
+        footerLeft: "Stock & Economy Note / Educational Project (EN · 한국어)",
+        backToTop: "Back to Top ↑",
+        modalTag: "ECONOMY & STOCK NOTE",
+        modalDone: "Got it ✓"
       },
-      "supply": {
-        title: "Supply & Demand in the Stock Market",
-        body: `<p>Stock prices change every second because of <strong>Supply and Demand</strong>:</p>
-               <ul>
-                 <li><strong>High Demand (Price Goes Up):</strong> When a company releases an amazing new product or reports huge profits, lots of investors want to buy its stock. Because shares are limited, buyers bid higher prices.</li>
-                 <li><strong>High Supply / Selling (Price Goes Down):</strong> If a company faces a scandal or loses money, investors rush to sell their shares. To find buyers, sellers have to lower the price.</li>
-               </ul>`
-      },
-      "risk-reward": {
-        title: "Risk vs. Reward",
-        body: `<p>Every financial choice involves a trade-off between <strong>risk</strong> (the chance of losing money) and <strong>reward</strong> (potential profit):</p>
-               <ul>
-                 <li><strong>Savings Accounts:</strong> Very low risk, safe, but low reward (small interest).</li>
-                 <li><strong>Diversified Index Funds:</strong> Medium risk—you own tiny pieces of hundreds of top companies at once, which smooths out ups and downs over many years.</li>
-                 <li><strong>Single Speculative Stocks:</strong> High risk—prices can skyrocket or crash overnight. Never invest money you need for rent, school, or emergencies.</li>
-               </ul>`
-      },
-      "pump-dump": {
-        title: "How 'Pump and Dump' Scams Work",
-        body: `<p>A <strong>Pump and Dump</strong> is one of the oldest stock scams, now supercharged by social media:</p>
-               <ul>
-                 <li><strong>1. The Setup:</strong> Scammers quietly buy millions of shares of a tiny, unknown, cheap stock.</li>
-                 <li><strong>2. The Pump:</strong> They flood TikTok, Discord, and group chats with fake rumors claiming the company is "about to partner with a tech giant!" Beginners rush to buy, pushing the price up.</li>
-                 <li><strong>3. The Dump:</strong> Once the price spikes, the scammers immediately sell all their shares for massive profit. The price crashes back to pennies, leaving regular people trapped with worthless shares.</li>
-               </ul>`
-      },
-      "fake-gurus": {
-        title: "Spotting Fake Social Media Gurus",
-        body: `<p>Social media feeds are full of self-proclaimed "20-year-old millionaires" posing next to Lamborghinis and private jets.</p>
-               <ul>
-                 <li><strong>How they actually make money:</strong> They usually rent luxury cars for an hour to film videos, then make their real money selling $99 courses, paid Discord memberships, or fake trading signals to beginners.</li>
-                 <li><strong>The Golden Rule:</strong> If someone truly had a secret formula to make 500% returns every week, they would quietly become billionaires—not beg teenagers in DMs to buy their course.</li>
-               </ul>`
-      },
-      "inflation": {
-        title: "Inflation & Purchasing Power",
-        body: `<p><strong>Inflation</strong> means the general price of goods and services rises over time—like a cup of coffee going from 4,000 won to 4,500 won.</p>
-               <p>Because prices rise, <strong>purchasing power</strong> (how much 10,000 won can buy) shrinks if your money sits in cash earning 0% interest. That is why many people learn safe, long-term investing—to help their savings grow faster than inflation.</p>`
-      },
-      "interest": {
-        title: "Interest Rates",
-        body: `<p><strong>Interest</strong> is the price of borrowing money.</p>
-               <ul>
-                 <li>When interest rates are <strong>high</strong>, borrowing money is expensive for both people and businesses, so companies grow more slowly and stock prices often cool down.</li>
-                 <li>When interest rates are <strong>low</strong>, loans are cheaper, making it easier for businesses to expand.</li>
-               </ul>`
-      },
-      "opportunity": {
-        title: "Opportunity Cost",
-        body: `<p><strong>Opportunity cost</strong> is the value of the next best option you give up whenever you make a choice.</p>
-               <p>For example, if you spend $200 on trendy sneakers today, the opportunity cost isn't just $200—it's also what that $200 could have grown into if you had invested it or saved it for college.</p>`
+      ko: {
+        brandTitle: "주식 & 경제 노트",
+        brandSub: "초보자를 위한 스마트 금융 가이드",
+        navConcepts: "경제 & 주식 기초",
+        navScam: "사기 예방 & 조회",
+        navGlossary: "용어 사전",
+        navQuiz: "실전 퀴즈",
+        navAbout: "프로젝트 소개",
+        heroEyebrow: "일상 속 경제 & 주식 기초",
+        heroTitle: "주식을 배우고,<br> 금융 사기로부터<br> 내 <span>돈</span>을 지키세요.",
+        heroDesc: "주가가 움직이는 원리부터 SNS 투자 사기 조회·신고 방법까지.<br> 16~23세 입문자를 위한 영문·한글 이중언어 가이드입니다.",
+        heroBtnExplore: "주식 & 경제 노트 살펴보기",
+        heroBtnCheck: "🛡 의심스러운 투자 제안 확인하기",
+        heroCaption: "주식 원리·기업 분석·사기 예방을 다룬 10가지 핵심 노트",
+        visTopLeft: "가상 주식 호가창 예시",
+        visTopRight: "매수·매도 호가 원리 ↗",
+        visQuestion: "주식의 가격은 실제로<br> 어떻게 오르고 내릴까요?",
+        orderSeller: "매도자 (팔려는 가격)",
+        orderBuyer1: "매수자 A (기존 희망가)",
+        orderBuyer2: "매수자 B (더 높은 가격 제시)",
+        visBottom: "매수자가 이전 거래보다 더 높은 가격을 지불할 의향이 있을 때 주가가 상승할 수 있습니다.",
+        visSource: "출처: 미국 FINRA — 투자 가치와 시장 가격의 이해 ↗",
+        strip1: "스마트 투자 기초",
+        strip2: "주식 원리",
+        strip3: "기업 리서치",
+        strip4: "리스크 관리",
+        strip5: "사기 예방",
+        strip6: "공식 기관 조회",
+        sec1Eyebrow: "01 / 경제 & 주식 핵심 노트",
+        sec1Title: "카드를 클릭해 상세 내용을 확인하세요",
+        sec1Desc: "주식의 기본 개념, 기업 분석 방법, 그리고 사기 예방법을 체계적으로 배웁니다.",
+        sec1Badge: "총 10개 리서치 노트",
+        filterAll: "전체 보기 (10)",
+        filterStocks: "주식 시장 (4)",
+        filterDaily: "기초 경제 (4)",
+        filterScam: "사기 예방 (2)",
+        readMore: "자세히 보기 →",
+        c1Tag: "01 · 주식 시장", c1Title: "주식이란 무엇인가요?", c1Desc: "상장 기업의 지분을 소유한다는 의미와 기업이 주식을 발행하는 이유, 주주의 권리를 알아봅니다.", c1Sub: "기업 소유권의 기초",
+        c2Tag: "02 · 주식 시장", c2Title: "주식으로 수익(또는 손실)이 나는 2가지 원리", c2Desc: "시세 차익(주가 상승)과 배당금의 개념, 그리고 주가가 하락할 때 원금을 잃을 수 있는 이유.", c2Sub: "시세 차익과 배당금",
+        c3Tag: "03 · 주식 시장", c3Title: "주식 사기 전 기업 리서치하는 법", c3Desc: "SNS 소문 대신 투자 전 반드시 확인해야 할 3가지 핵심 비즈니스 질문.", c3Sub: "기초 기업 분석 101",
+        c4Tag: "04 · 주식 시장", c4Title: "위험과 수익(Risk vs. Reward) & 분산 투자", c4Desc: "높은 기대 수익에는 반드시 높은 위험이 따르는 이유와 인덱스 펀드의 분산 효과.", c4Sub: "초보자 필수 투자 원칙",
+        c5Tag: "05 · 사기 예방", c5Title: "'작전주(Pump & Dump)' 사기 수법", c5Desc: "사기꾼들이 단체 채팅방에서 소형주를 띄운 뒤 초보자들이 몰릴 때 팔고 도망가는 구조.", c5Sub: "시세 조종 구별하기",
+        c6Tag: "06 · 사기 예방", c6Title: "가짜 SNS 투자 전문가 & 사칭 앱", c6Desc: "렌트한 슈퍼카를 과시하며 유료 리딩방이나 가짜 증권사 앱을 유도하는 수법 분석.", c6Sub: "믿기 전에 반드시 검증",
+        c7Tag: "07 · 기초 경제", c7Title: "매수·매도 호가와 시장 가격", c7Desc: "매수자의 지불 의사와 매도자의 공급이 만나 주가가 형성되는 시장 원리.", c7Sub: "주가를 움직이는 힘",
+        c8Tag: "08 · 기초 경제", c8Title: "인플레이션과 구매력", c8Desc: "시간이 지날수록 커피 한 잔 가격이 오르고 현금의 가치가 줄어드는 이유.", c8Sub: "장기 투자를 배우는 이유",
+        c9Tag: "09 · 기초 경제", c9Title: "금리 (이자율)", c9Desc: "중앙은행의 기준금리 변동이 기업 대출 비용과 주식 시장에 미치는 영향.", c9Sub: "금리와 시장의 관계",
+        c10Tag: "10 · 기초 경제", c10Title: "기회비용", c10Desc: "돈과 시간을 한 곳에 쓸 때 포기하게 되는 다른 선택지의 가치.", c10Sub: "현명한 경제적 선택",
+        sec2Eyebrow: "02 / 사기 경보 & 공식 조회",
+        sec2Title: "투자 사기를 구별하는 3가지 황금 규칙",
+        sec2Desc: "투자 사기는 SNS 피드, DM, 오픈채팅방 등을 통해 젊은 층에게 자주 접근합니다. 아래 위험 신호를 확인하세요:",
+        sec2Source: "출처: 미국 증권거래위원회(SEC) — SNS 투자 사기 주의보 ↗",
+        sec2Badge: "안전 체크리스트",
+        rf1Badge: "위험 신호 #1",
+        rf1Title: "\"100% 원금 보장! 매일 확정 수익 지급!\"",
+        rf1Body: "<strong>현실:</strong> 합법적인 주식이나 투자는 매일·매주 고정 수익을 보장할 수 없습니다. 우량 대기업 주가도 하락할 수 있습니다. '무위험 고수익' 약속은 100% 사기 신호입니다 (미국 SEC 안내).",
+        rf2Badge: "위험 신호 #2",
+        rf2Title: "\"지금 바로 안 사면 기회 끝!\" (가짜 긴박감 조성)",
+        rf2Body: "<strong>현실:</strong> 사기꾼들은 카카오톡 오픈채팅, 텔레그램, 디스코드, 틱톡 DM으로 사실을 확인할 틈 없이 5분 안에 입금하라고 재촉합니다. 정상적인 투자는 절대 조급함을 강요하지 않습니다.",
+        rf3Badge: "위험 신호 #3",
+        rf3Title: "유명 증권사 사칭 앱 & '출금 세금' 선입금 요구",
+        rf3Body: "<strong>현실:</strong> 가짜 투자 앱은 화면에 가짜 수익을 보여준 뒤, 출금을 요청하면 '세금'이나 '수수료'를 먼저 입금하라고 요구합니다. 실제 증권사는 법적 세금을 출금 시 자동 원천징수하며 별도 입금을 요구하지 않습니다.",
+        actTitle: "🛡 사기가 의심될 때 즉시 행동 요령 & 공식 조회 링크",
+        actStep1Title: "1. 송금 전: 공식 기관에서 업체 직접 조회하기",
+        actStep1Body: "DM이나 채팅방에서 받은 링크를 누르지 마세요. 아래 한국 금융감독원 및 미국 SEC 공식 사이트에서 제도권 금융회사 여부를 직접 검색해 확인하세요.",
+        actStep2Title: "2. 이미 송금했다면: 추가 입금 중단 & 증거 보관",
+        actStep2Body: "<strong>'출금 세금' 등 어떤 명목으로도 절대 추가 입금하지 마세요.</strong> 대화 내역, 가짜 앱 화면, 계좌번호, 이체 확인증을 모두 캡처해 즉시 경찰에 신고하세요.",
+        linkKrFss: "🇰🇷 한국: 금융감독원 제도권 금융회사 조회 (FINE) ↗",
+        linkKrPolice: "🇰🇷 한국: 경찰청 사이버범죄 신고시스템 (ECRM) ↗",
+        linkUsSec: "🇺🇸 미국: SEC Investor.gov 투자 사기 안내·조회 ↗",
+        sec3Eyebrow: "03 / 초보자 용어 사전",
+        sec3Title: "어려운 금융 용어를 쉬운 말로 풀었습니다",
+        sec3Desc: "복잡한 전문 용어 없이 핵심만 이해하세요.",
+        g1Title: "주식 (Share / Stock)", g1Desc: "기업의 소유권을 나눈 작은 조각입니다. 총 1,000주인 회사의 주식 10주를 가지면 그 회사의 1% 주인이 됩니다.",
+        g2Title: "배당금 (Dividend)", g2Desc: "기업이 벌어들인 이익의 일부를 주식을 보유한 주주들에게 정기적으로 나누어 주는 현금 보상입니다.",
+        g3Title: "분산 투자 (Diversification)", g3Desc: "한 바구니에 달걀을 다 담지 않고 여러 기업과 산업에 나누어 투자해 한 종목이 하락해도 큰 손실을 막는 전략입니다.",
+        g4Title: "인덱스 펀드 / ETF", g4Desc: "코스피 200이나 S&P 500처럼 수십~수백 개 우량 기업을 한 바구니에 담아 주식처럼 쉽게 사고팔 수 있는 상품입니다.",
+        g5Title: "시가총액 (Market Cap)", g5Desc: "기업의 전체 시장 가치(현재 주가 × 총 발행 주식 수)로, 회사의 전체 규모를 비교할 때 사용합니다.",
+        g6Title: "매수 호가(Bid) & 매도 호가(Ask)", g6Desc: "<strong>매수 호가(Bid)</strong>는 구매자가 사려는 최고 가격, <strong>매도 호가(Ask)</strong>는 판매자가 팔려는 최저 가격을 뜻합니다.",
+        sec4Eyebrow: "04 / 실전 퀴즈",
+        sec4Title: "나의 주식 & 사기 판별 레이더 테스트",
+        sec4Desc: "실제 상황을 가정한 문제를 풀고 마지막에 점수와 해설을 확인하세요.",
+        resBadge: "퀴즈 완료",
+        btnRestart: "퀴즈 다시 풀기 ↻",
+        aboutEyebrow: "IB MYP 개인 프로젝트 (PERSONAL PROJECT)",
+        aboutTitle: "청소년·청년을 위한 영문·한글 금융 리터러시",
+        aboutDesc: "16~23세 입문자들이 주식의 작동 원리와 기업 분석 기초를 배우고, 한국 금융감독원(FSS) 및 미국 SEC 등 공식 기관을 통해 투자 사기를 스스로 예방할 수 있도록 제작되었습니다.",
+        backToNotes: "노트 목록으로 ↑",
+        footerLeft: "주식 & 경제 노트 / 교육용 프로젝트 (EN · 한국어)",
+        backToTop: "맨 위로 ↑",
+        modalTag: "경제 & 주식 노트",
+        modalDone: "이해했어요 ✓"
       }
     };
+
+    const lessons = {
+      "what-is-stock": {
+        en: {
+          title: "01. What is a Stock? (Company Ownership)",
+          body: `<p>When you buy a <strong>stock</strong> (also called a <em>share</em> or <em>equity</em>), you are purchasing a real slice of ownership in a publicly traded company—such as Samsung Electronics, Apple, or Nike.</p>
+                 <ul>
+                   <li><strong>Why companies sell shares (IPO):</strong> Growing businesses need money to build factories, fund research, and expand globally. Instead of taking on high-interest bank debt, they sell shares to the public on a stock exchange (like KRX or NASDAQ).</li>
+                   <li><strong>What shareholders get:</strong> As a part-owner, your shares rise or fall in value based on how the business performs, and you often get voting rights on major company decisions.</li>
+                 </ul>
+                 <p><a class="source-link" href="https://www.investor.gov/introduction-investing/investing-basics/investment-products/stocks" target="_blank" rel="noopener noreferrer">Source: U.S. SEC Investor.gov — What Are Stocks? ↗</a></p>`
+        },
+        ko: {
+          title: "01. 주식이란 무엇인가요? (기업 소유권의 이해)",
+          body: `<p><strong>주식(Stock 또는 Share)</strong>을 산다는 것은 삼성전자, 애플, 나이키 같은 상장 기업의 실제 지분 일부를 소유하는 것입니다.</p>
+                 <ul>
+                   <li><strong>기업이 주식을 발행하는 이유:</strong> 기업이 새 공장을 짓고 신기술을 연구하려면 큰 자금이 필요합니다. 은행에서 빚을 내는 대신, 주식시장(코스피, 나스닥 등)에 주식을 공개(IPO)해 투자자들로부터 자금을 모읍니다.</li>
+                   <li><strong>주주의 권리:</strong> 회사가 성장하면 내 지분의 가치도 함께 올라가며, 주주총회에서 주요 경영 사안에 투표할 권리도 갖게 됩니다.</li>
+                 </ul>
+                 <p><a class="source-link" href="https://www.investor.gov/introduction-investing/investing-basics/investment-products/stocks" target="_blank" rel="noopener noreferrer">출처: 미국 SEC Investor.gov — 주식의 기초 ↗</a></p>`
+        }
+      },
+      "how-stocks-earn": {
+        en: {
+          title: "02. Two Ways Stocks Make (or Lose) Money",
+          body: `<p>Unlike a savings account that pays a fixed interest rate, stock returns come from two main sources—and neither is guaranteed:</p>
+                 <ul>
+                   <li><strong>1. Capital Gains (Price Appreciation):</strong> If you buy a share at $50 and sell it later at $65 because the company grew its profits, you earn a $15 capital gain. However, if the company struggles and the price drops to $35, you lose money if you sell.</li>
+                   <li><strong>2. Dividends:</strong> Established, profitable companies often share a portion of their cash profits directly with shareholders every quarter or year.</li>
+                 </ul>
+                 <p><a class="source-link" href="https://www.investor.gov/introduction-investing/investing-basics/investment-products/stocks" target="_blank" rel="noopener noreferrer">Source: U.S. SEC Investor.gov — How Stocks Work ↗</a></p>`
+        },
+        ko: {
+          title: "02. 주식으로 수익(또는 손실)이 나는 2가지 원리",
+          body: `<p>정해진 이자를 주는 은행 예금과 달리, 주식 수익은 다음 두 가지 경로에서 발생하며 원금이 보장되지 않습니다:</p>
+                 <ul>
+                   <li><strong>1. 시세 차익 (매매 차익):</strong> 5만 원에 산 주식이 기업 실적 성장으로 6만 5천 원이 되었을 때 팔면 1만 5천 원의 수익을 얻습니다. 반대로 회사가 부진해 3만 5천 원으로 떨어지면 손실을 보게 됩니다.</li>
+                   <li><strong>2. 배당금 (Dividends):</strong> 이익을 꾸준히 내는 우량 기업들은 수익의 일부를 분기 또는 연간 단위로 주주들에게 현금으로 나누어 줍니다.</li>
+                 </ul>
+                 <p><a class="source-link" href="https://www.investor.gov/introduction-investing/investing-basics/investment-products/stocks" target="_blank" rel="noopener noreferrer">출처: 미국 SEC Investor.gov — 주식 투자 원리 ↗</a></p>`
+        }
+      },
+      "research-company": {
+        en: {
+          title: "03. How to Research a Company Before Buying",
+          body: `<p>Smart investors never buy a stock just because it is trending on TikTok or YouTube. Before investing, check these <strong>3 fundamental questions</strong>:</p>
+                 <ul>
+                   <li><strong>1. How does the company actually make money?</strong> Understand its main products or services and whether customers will still want them 5–10 years from now.</li>
+                   <li><strong>2. Are revenue and net profit growing?</strong> Check public financial statements (via Korea's <em>DART</em> or the U.S. SEC's <em>EDGAR</em>) to see if sales are rising or if the company is losing money every year.</li>
+                   <li><strong>3. How much debt does it have?</strong> Companies with massive debt can struggle when interest rates rise or sales slow down.</li>
+                 </ul>
+                 <p><a class="source-link" href="https://www.finra.org/investors/investing/investment-products/stocks" target="_blank" rel="noopener noreferrer">Source: FINRA — Evaluating Stocks ↗</a></p>`
+        },
+        ko: {
+          title: "03. 주식 사기 전 기업 리서치하는 3가지 방법",
+          body: `<p>현명한 투자자는 유튜브나 틱톡 유행만 보고 주식을 사지 않습니다. 투자 전 다음 <strong>3가지 핵심 질문</strong>을 반드시 확인하세요:</p>
+                 <ul>
+                   <li><strong>1. 이 회사는 무엇을 팔아 돈을 버는가?</strong> 주력 제품과 서비스가 무엇인지, 5~10년 뒤에도 경쟁력이 있을지 이해해야 합니다.</li>
+                   <li><strong>2. 매출과 영업이익이 꾸준히 성장하고 있는가?</strong> 한국 금융감독원 전자공시(<em>DART</em>)나 미국 SEC(<em>EDGAR</em>)에서 실제 재무제표를 확인해 적자 기업인지 흑자 기업인지 살핍니다.</li>
+                   <li><strong>3. 부채(빚)가 너무 많지 않은가?</strong> 빚이 지나치게 많은 기업은 금리가 오르거나 경기가 나빠질 때 큰 위기를 겪을 수 있습니다.</li>
+                 </ul>
+                 <p><a class="source-link" href="https://www.finra.org/investors/investing/investment-products/stocks" target="_blank" rel="noopener noreferrer">출처: 미국 FINRA — 주식 평가 가이드 ↗</a></p>`
+        }
+      },
+      "risk-reward": {
+        en: {
+          title: "04. Risk vs. Reward & Diversification",
+          body: `<p>Every financial choice involves a balance between <strong>risk</strong> (chance of losing money) and <strong>potential reward</strong>:</p>
+                 <ul>
+                   <li><strong>Savings Accounts:</strong> Lowest risk, protected by deposit insurance, lower long-term growth.</li>
+                   <li><strong>Diversified Index Funds (ETFs):</strong> Medium risk—owning small pieces of hundreds of companies spreads out the impact if one company fails.</li>
+                   <li><strong>Single Speculative Stocks:</strong> High risk—prices can swing wildly. Never invest money you need for tuition, rent, or emergencies.</li>
+                 </ul>
+                 <p><a class="source-link" href="https://www.investor.gov/introduction-investing/getting-started/assessing-your-risk-tolerance" target="_blank" rel="noopener noreferrer">Source: U.S. SEC Investor.gov — Assessing Risk ↗</a></p>`
+        },
+        ko: {
+          title: "04. 위험과 수익(Risk vs. Reward) & 분산 투자",
+          body: `<p>모든 금융 상품에는 <strong>위험(손실 가능성)</strong>과 <strong>기대 수익</strong> 사이의 균형이 존재합니다:</p>
+                 <ul>
+                   <li><strong>은행 예·적금:</strong> 가장 안전하지만 물가 상승률 대비 장기 수익률은 낮습니다.</li>
+                   <li><strong>분산 투자 인덱스 펀드(ETF):</strong> 수백 개 우량 기업에 나누어 투자하므로 특정 한 기업이 부진해도 충격을 줄일 수 있습니다.</li>
+                   <li><strong>개별 테마주·투기성 종목:</strong> 가격 변동이 매우 큽니다. 학비, 월세, 비상금처럼 당장 필요한 돈은 절대 주식에 넣지 마세요.</li>
+                 </ul>
+                 <p><a class="source-link" href="https://www.investor.gov/introduction-investing/getting-started/assessing-your-risk-tolerance" target="_blank" rel="noopener noreferrer">출처: 미국 SEC Investor.gov — 투자 위험도 이해하기 ↗</a></p>`
+        }
+      },
+      "pump-dump": {
+        en: {
+          title: "05. How 'Pump & Dump' Schemes Work",
+          body: `<p>A <strong>Pump and Dump</strong> is an illegal market manipulation scheme commonly spread through group chats and social media:</p>
+                 <ul>
+                   <li><strong>1. The Accumulation:</strong> Fraudsters quietly buy up shares of a tiny, thinly traded company at very low prices.</li>
+                   <li><strong>2. The Pump:</strong> They flood Discord, Telegram, KakaoTalk open chats, and TikTok with false hype ("secret buyout coming tomorrow!"), luring beginners into buying.</li>
+                   <li><strong>3. The Dump:</strong> Once new buyers push the price up, the scammers sell all their shares at the peak. The stock price collapses, leaving regular investors with heavy losses.</li>
+                 </ul>
+                 <p><a class="source-link" href="https://www.investor.gov/introduction-investing/general-resources/news-alerts/alerts-bulletins/investor-bulletins/social-media-stock-scams" target="_blank" rel="noopener noreferrer">Source: U.S. SEC Investor.gov — Pump & Dump Warning ↗</a></p>`
+        },
+        ko: {
+          title: "05. '작전주(Pump & Dump)' 사기 작동 원리",
+          body: `<p><strong>펌프 앤 덤프(Pump & Dump)</strong>는 SNS와 단체 채팅방에서 흔히 발생하는 불법 시세 조종 사기입니다:</p>
+                 <ul>
+                   <li><strong>1. 사전 매집:</strong> 사기 세력이 거래량이 적고 가격이 싼 소형주 주식을 미리 조용히 사들입니다.</li>
+                   <li><strong>2. 바람잡기 (Pump):</strong> 카카오톡 오픈채팅, 텔레그램, 디스코드 등에 "내일 대기업 인수 발표!" 같은 가짜 호재를 퍼뜨려 초보자들의 매수를 유도합니다.</li>
+                   <li><strong>3. 물량 떠넘기기 (Dump):</strong> 주가가 급등하면 사기꾼들이 보유 주식을 한꺼번에 팔아치우고 잠적합니다. 주가는 순식간에 폭락하고 개인 투자자만 큰 피해를 입습니다.</li>
+                 </ul>
+                 <p><a class="source-link" href="https://www.investor.gov/introduction-investing/general-resources/news-alerts/alerts-bulletins/investor-bulletins/social-media-stock-scams" target="_blank" rel="noopener noreferrer">출처: 미국 SEC Investor.gov — SNS 투자 사기 경고 ↗</a></p>`
+        }
+      },
+      "fake-gurus": {
+        en: {
+          title: "06. Fake Social Media Gurus & Cloned Apps",
+          body: `<p>Online scammers often build fake credibility using luxury lifestyles and sophisticated phishing websites:</p>
+                 <ul>
+                   <li><strong>Rented Luxury & Paid Signals:</strong> Influencers posing with rented supercars often earn their real income selling overpriced courses or steering followers into scam platforms.</li>
+                   <li><strong>Cloned Brokerage Apps:</strong> Scammers copy real securities firm logos and send download links outside official app stores. The dashboard shows fake profits, but when you try to withdraw, they demand upfront "taxes" or "verification fees."</li>
+                 </ul>
+                 <p><a class="source-link" href="https://fine.fss.or.kr/fine/incco/systemFncCo/list.do?menuNo=900038" target="_blank" rel="noopener noreferrer">Verify Licensed Firms: Korea FSS FINE Lookup ↗</a></p>`
+        },
+        ko: {
+          title: "06. 가짜 SNS 전문가 & 증권사 사칭 앱 구별법",
+          body: `<p>온라인 투자 사기범들은 화려한 겉모습과 정교한 가짜 앱으로 피해자를 속입니다:</p>
+                 <ul>
+                   <li><strong>슈퍼카 과시 & 유료 리딩방:</strong> 렌트한 고급 외제차와 가짜 수익 인증샷을 올리며 유료 강의나 불법 리딩방 가입을 유도합니다.</li>
+                   <li><strong>유명 증권사 사칭 앱:</strong> 공식 앱스토어가 아닌 인터넷 링크(APK 등)로 가짜 앱 설치를 유도합니다. 화면에는 수익이 난 것처럼 숫자가 올라가지만, 출금을 신청하면 '세금 선입금'을 요구하며 돈을 가로챕니다.</li>
+                 </ul>
+                 <p><a class="source-link" href="https://fine.fss.or.kr/fine/incco/systemFncCo/list.do?menuNo=900038" target="_blank" rel="noopener noreferrer">제도권 금융회사 확인: 금융감독원 파인(FINE) ↗</a></p>`
+        }
+      },
+      "supply": {
+        en: {
+          title: "07. Bid, Ask & How Market Prices Move",
+          body: `<p>Stock prices are set continuously on exchanges through an auction process between buyers and sellers:</p>
+                 <ul>
+                   <li><strong>How prices rise:</strong> When positive news or strong earnings make buyers eager to own a stock, buyers submit higher <em>bids</em>. When a buyer agrees to pay a seller's higher <em>ask</em> price, the stock's market price moves up.</li>
+                   <li><strong>How prices fall:</strong> When investors rush to sell and few buyers are willing to pay the current price, sellers must lower their asking prices to complete a trade.</li>
+                 </ul>
+                 <p><a class="source-link" href="https://syndication.finra.org/content/defining-value-investment" target="_blank" rel="noopener noreferrer">Source: FINRA — Defining the Value of an Investment ↗</a></p>`
+        },
+        ko: {
+          title: "07. 매수·매도 호가와 시장 가격 결정 원리",
+          body: `<p>주가는 주식시장에서 수많은 매수자와 매도자가 희망 가격을 제시하는 경매 방식으로 실시간 결정됩니다:</p>
+                 <ul>
+                   <li><strong>주가가 오를 때:</strong> 호재나 좋은 실적 발표로 주식을 사려는 사람이 늘어나면, 매수자들이 더 높은 가격(매수 호가)을 부르게 되고 높은 가격에 거래가 체결되면서 주가가 상승합니다.</li>
+                   <li><strong>주가가 내릴 때:</strong> 악재로 주식을 팔려는 사람이 많아지면, 매도자들이 더 낮은 가격을 제시해야 거래가 성사되므로 주가가 하락합니다.</li>
+                 </ul>
+                 <p><a class="source-link" href="https://syndication.finra.org/content/defining-value-investment" target="_blank" rel="noopener noreferrer">출처: 미국 FINRA — 시장 가격과 투자 가치 ↗</a></p>`
+        }
+      },
+      "inflation": {
+        en: {
+          title: "08. Inflation & Purchasing Power",
+          body: `<p><strong>Inflation</strong> is the gradual rise in prices of everyday goods and services—such as a cup of coffee rising from $3.50 to $4.50 over several years.</p>
+                 <p>Because prices rise, <strong>purchasing power</strong> (what your cash can actually buy) shrinks if money sits idle earning 0% interest. Understanding inflation explains why people learn disciplined, long-term investing rather than keeping all savings in cash.</p>`
+        },
+        ko: {
+          title: "08. 인플레이션과 구매력",
+          body: `<p><strong>인플레이션(Inflation)</strong>은 커피 한 잔 가격이 몇 년 사이 4,000원에서 5,000원으로 오르는 것처럼 전반적인 물가가 지속적으로 상승하는 현상입니다.</p>
+                 <p>물가가 오르면 이자가 붙지 않는 현금의 <strong>구매력(돈으로 살 수 있는 양)</strong>은 매년 줄어듭니다. 이것이 사람들이 현금만 쥐고 있지 않고 건전한 장기 투자를 배우는 핵심 이유입니다.</p>`
+        }
+      },
+      "interest": {
+        en: {
+          title: "09. Interest Rates & the Stock Market",
+          body: `<p><strong>Interest</strong> is the cost of borrowing money.</p>
+                 <ul>
+                   <li>When central banks raise interest rates, loans become more expensive for businesses and consumers, which can slow company growth and cool down stock prices.</li>
+                   <li>When interest rates are lower, borrowing costs fall, making it easier for companies to invest in expansion.</li>
+                 </ul>`
+        },
+        ko: {
+          title: "09. 금리와 주식 시장의 관계",
+          body: `<p><strong>금리(이자율)</strong>는 돈을 빌리는 대가로 내는 비용입니다.</p>
+                 <ul>
+                   <li>중앙은행이 금리를 올리면 기업과 가계의 대출 이자 부담이 커져 소비와 투자가 줄어들고, 주가에는 하락 압력이 생기기 쉽습니다.</li>
+                   <li>반대로 금리가 낮아지면 기업이 저렴한 비용으로 자금을 빌려 사업을 확장하기 쉬워집니다.</li>
+                 </ul>`
+        }
+      },
+      "opportunity": {
+        en: {
+          title: "10. Opportunity Cost",
+          body: `<p><strong>Opportunity cost</strong> is the value of the next best alternative you give up whenever you make a financial decision.</p>
+                 <p>For example, spending $200 on impulse purchases today doesn't just cost $200—its opportunity cost also includes what that money could have earned if saved or invested over the next 5 years.</p>`
+        },
+        ko: {
+          title: "10. 기회비용",
+          body: `<p><strong>기회비용(Opportunity Cost)</strong>은 어떤 선택을 함으로써 포기하게 되는 다른 선택지 중 가장 가치 있는 대안을 말합니다.</p>
+                 <p>예를 들어 오늘 충동구매로 20만 원을 쓰면 단순히 20만 원만 사라지는 것이 아니라, 그 돈을 저축하거나 투자했을 때 5년 뒤 불어났을 미래의 가치까지 함께 포기하는 셈이 됩니다.</p>`
+        }
+      }
+    };
+
+    const quizData = [
+      {
+        en: {
+          q: "An app using a famous brokerage's logo shows huge profits on your screen, but asks you to transfer an upfront 'withdrawal tax' before releasing your money. What should you do?",
+          options: [
+            "Pay the tax immediately so you don't lose your profits",
+            "Stop sending any money, screenshot everything, and report it—real brokers never demand upfront transfers to unlock withdrawals",
+            "Borrow money from friends to pay the fee faster"
+          ],
+          explanation: "Real licensed brokers deduct applicable taxes transparently according to law—they never hold your money hostage for upfront 'tax' or 'unlock' transfers.",
+          relatedLesson: "fake-gurus",
+          relatedLabel: "Review Card 06: Fake Social Media Gurus & Cloned Apps →"
+        },
+        ko: {
+          q: "유명 증권사 로고가 있는 앱에서 큰 수익이 난 것처럼 보이지만, 출금하려면 '세금'을 먼저 별도 계좌로 입금하라고 합니다. 어떻게 해야 할까요?",
+          options: [
+            "수익금을 잃지 않기 위해 요구하는 세금을 즉시 입금한다",
+            "절대 추가 입금하지 말고 화면과 대화를 캡처해 신고한다 (정상 증권사는 출금 조건으로 선입금을 요구하지 않음)",
+            "친구에게 돈을 빌려서라도 수수료를 먼저 낸다"
+          ],
+          explanation: "합법적인 제도권 증권사는 법에 따라 세금을 자동 원천징수하며, 출금을 조건으로 별도 계좌에 세금이나 수수료를 먼저 보내라고 요구하지 않습니다.",
+          relatedLesson: "fake-gurus",
+          relatedLabel: "관련 카드 복습: 06. 가짜 SNS 전문가 & 증권사 사칭 앱 →"
+        }
+      },
+      {
+        en: {
+          q: "How can a stock's market price move higher during trading hours?",
+          options: [
+            "When buyers are willing to pay higher prices than previous trades to purchase shares",
+            "Because the government fixes stock prices every morning",
+            "Stock prices are guaranteed to rise every day"
+          ],
+          explanation: "According to FINRA, stock prices move through market supply and demand—prices rise when buyers are willing to pay higher prices for shares.",
+          relatedLesson: "supply",
+          relatedLabel: "Review Card 07: Bid, Ask & Market Pricing →"
+        },
+        ko: {
+          q: "주식 시장이 열려 있는 동안 주가가 상승하는 원리는 무엇인가요?",
+          options: [
+            "매수자들이 이전 거래가보다 더 높은 가격을 지불할 의향을 갖고 매수 주문을 낼 때",
+            "정부가 매일 아침 모든 주식의 가격을 고정해 주기 때문에",
+            "주식은 원금이 보장되어 매일 오르기 때문에"
+          ],
+          explanation: "미국 FINRA 안내에 따르면, 주가는 시장의 수요와 공급에 따라 움직이며 매수자들이 더 높은 가격을 지불하려 할 때 상승합니다.",
+          relatedLesson: "supply",
+          relatedLabel: "관련 카드 복습: 07. 매수·매도 호가와 시장 가격 →"
+        }
+      },
+      {
+        en: {
+          q: "Before buying shares in a company, what is the most responsible way to research it?",
+          options: [
+            "Buy immediately if a stranger in a group chat says 'it will double tonight'",
+            "Check the company's actual business model, revenue/profit growth, and debt on official filings",
+            "Only look at the color of the company's logo"
+          ],
+          explanation: "Checking real financial statements (such as DART in Korea or SEC EDGAR in the US) helps you evaluate whether a business is healthy rather than falling for hype.",
+          relatedLesson: "research-company",
+          relatedLabel: "Review Card 03: How to Research a Company →"
+        },
+        ko: {
+          q: "특정 기업의 주식을 사기 전 가장 바람직한 리서치 방법은 무엇인가요?",
+          options: [
+            "오픈채팅방에서 '오늘 밤 2배 간다'는 말을 들으면 즉시 매수한다",
+            "공식 공시 자료에서 기업의 실제 수익 모델, 매출·이익 성장, 부채 수준을 확인한다",
+            "회사 로고의 색상만 보고 결정한다"
+          ],
+          explanation: "한국 DART나 미국 SEC EDGAR 같은 공식 공시 자료에서 실제 재무 상태를 확인해야 소문이나 작전주에 휘둘리지 않습니다.",
+          relatedLesson: "research-company",
+          relatedLabel: "관련 카드 복습: 03. 주식 사기 전 기업 리서치하는 법 →"
+        }
+      }
+    ];
 
     const dialog = document.getElementById("lesson-dialog");
     const lessonTitle = document.getElementById("lesson-title");
     const lessonBody = document.getElementById("lesson-body");
 
+    function openLessonModal(key) {
+      if (lessons[key] && lessons[key][currentLang]) {
+        lessonTitle.textContent = lessons[key][currentLang].title;
+        lessonBody.innerHTML = lessons[key][currentLang].body;
+        dialog.showModal();
+      }
+    }
+
     document.querySelectorAll(".note-card[data-lesson]").forEach(btn => {
       btn.addEventListener("click", () => {
-        const key = btn.getAttribute("data-lesson");
-        if (lessons[key]) {
-          lessonTitle.textContent = lessons[key].title;
-          lessonBody.innerHTML = lessons[key].body;
-          dialog.showModal();
-        }
+        openLessonModal(btn.getAttribute("data-lesson"));
       });
     });
 
@@ -379,53 +1005,38 @@
       });
     });
 
-    const quizData = [
-      {
-        q: "A stranger on Discord messages you promising a stock will double in 48 hours with 'zero risk.' What should you do?",
-        options: [
-          "Invest all your savings immediately before the price goes up",
-          "Block and ignore them—guaranteed risk-free returns are a classic scam red flag",
-          "Send them your bank login so they can trade for you"
-        ],
-        correct: 1,
-        explanation: "Correct! Legitimate stock investing always carries risk. Anyone guaranteeing fast, risk-free profits is trying to scam you."
-      },
-      {
-        q: "A popular tech company releases a hit product and millions of investors want to buy its stock. What usually happens to the stock price?",
-        options: [
-          "The price goes up because demand is higher than supply",
-          "The price drops to zero",
-          "Stock prices never change based on buyer demand"
-        ],
-        correct: 0,
-        explanation: "Spot on! When demand (buyers) exceeds supply (available shares), buyers bid higher prices."
-      },
-      {
-        q: "What is a 'Pump and Dump' scheme?",
-        options: [
-          "Buying stocks in a gym company",
-          "Saving money in a bank account for 10 years",
-          "Scammers hyping a cheap stock in group chats to inflate its price, then selling their shares and crashing it"
-        ],
-        correct: 2,
-        explanation: "Exactly right! Never buy a stock just because a group chat or influencer tells you to 'buy right now.'"
-      }
-    ];
-
+    // Quiz Engine with Proper Answer Tracking & Final Results Screen
     let currentQ = 0;
+    let userAnswers = [];
+    let answeredCurrent = false;
+
+    const activeBox = document.getElementById("quiz-active-box");
+    const resultsBox = document.getElementById("quiz-results-box");
     const qProgress = document.getElementById("quiz-progress");
     const qText = document.getElementById("quiz-question");
     const qAnswers = document.getElementById("quiz-answers");
     const qFeedback = document.getElementById("quiz-feedback");
     const nextBtn = document.getElementById("next-question");
+    const restartBtn = document.getElementById("restart-quiz");
 
     function renderQuiz() {
-      const item = quizData[currentQ];
-      qProgress.textContent = `QUESTION 0${currentQ + 1} / 0${quizData.length}`;
+      activeBox.hidden = false;
+      resultsBox.hidden = true;
+      answeredCurrent = false;
+
+      const item = quizData[currentQ][currentLang];
+      const qLabel = currentLang === "en" ? "QUESTION" : "문제";
+      qProgress.textContent = `${qLabel} 0${currentQ + 1} / 0${quizData.length}`;
       qText.textContent = item.q;
       qAnswers.innerHTML = "";
       qFeedback.textContent = "";
       nextBtn.hidden = true;
+
+      if (currentQ === quizData.length - 1) {
+        nextBtn.textContent = currentLang === "en" ? "See Results →" : "결과 보기 →";
+      } else {
+        nextBtn.textContent = currentLang === "en" ? "Next Question →" : "다음 문제 →";
+      }
 
       item.options.forEach((opt, idx) => {
         const b = document.createElement("button");
@@ -433,14 +1044,35 @@
         b.style.display = "block";
         b.style.width = "100%";
         b.style.textAlign = "left";
-        b.style.marginBottom = "0.5rem";
+        b.style.marginBottom = "0.55rem";
         b.textContent = opt;
         b.addEventListener("click", () => {
-          if (idx === item.correct) {
-            qFeedback.textContent = "✅ " + item.explanation;
+          if (answeredCurrent) return;
+          answeredCurrent = true;
+          const isCorrect = idx === 1; // Correct option is index 1 in all 3 items
+          userAnswers[currentQ] = { selectedIdx: idx, isCorrect };
+
+          // Highlight buttons
+          Array.from(qAnswers.children).forEach((btnChild, cIdx) => {
+            btnChild.disabled = true;
+            if (cIdx === 1) {
+              btnChild.style.borderColor = "#16a34a";
+              btnChild.style.background = "#dcfce7";
+              btnChild.style.color = "#14532d";
+            } else if (cIdx === idx && !isCorrect) {
+              btnChild.style.borderColor = "#dc2626";
+              btnChild.style.background = "#fee2e2";
+              btnChild.style.color = "#7f1d1d";
+            }
+          });
+
+          if (isCorrect) {
+            const prefix = currentLang === "en" ? "✅ Correct! " : "✅ 정답입니다! ";
+            qFeedback.textContent = prefix + item.explanation;
             qFeedback.style.color = "#15803d";
           } else {
-            qFeedback.textContent = "❌ Not quite—watch out for that trap! " + item.explanation;
+            const prefix = currentLang === "en" ? "❌ Incorrect. " : "❌ 오답입니다. ";
+            qFeedback.textContent = prefix + item.explanation;
             qFeedback.style.color = "#b91c1c";
           }
           nextBtn.hidden = false;
@@ -449,9 +1081,90 @@
       });
     }
 
+    function showResults() {
+      activeBox.hidden = true;
+      resultsBox.hidden = false;
+
+      const score = userAnswers.filter(a => a && a.isCorrect).length;
+      const scoreHeading = document.getElementById("quiz-score-heading");
+      const scoreSummary = document.getElementById("quiz-score-summary");
+      const reviewList = document.getElementById("quiz-review-list");
+
+      if (currentLang === "en") {
+        scoreHeading.textContent = `Your Score: ${score} / ${quizData.length}`;
+        scoreSummary.textContent = score === quizData.length
+          ? "Great job! You spotted every stock concept and scam trap."
+          : "Review the explanations and linked cards below to strengthen your scam & stock radar:";
+      } else {
+        scoreHeading.textContent = `최종 점수: ${score} / ${quizData.length}점`;
+        scoreSummary.textContent = score === quizData.length
+          ? "훌륭합니다! 모든 주식 원리와 사기 함정을 정확히 구별해 냈습니다."
+          : "아래 해설과 관련 노트를 다시 확인해 금융 판단력을 높여보세요:";
+      }
+
+      reviewList.innerHTML = "";
+      quizData.forEach((qObj, idx) => {
+        const item = qObj[currentLang];
+        const ans = userAnswers[idx];
+        const div = document.createElement("div");
+        div.className = "quiz-result-item";
+
+        const statusBadge = ans && ans.isCorrect
+          ? (currentLang === "en" ? "✅ Correct" : "✅ 정답")
+          : (currentLang === "en" ? "❌ Missed" : "❌ 오답");
+
+        div.innerHTML = `
+          <div style="font-weight:700;margin-bottom:0.3rem;">Q${idx + 1}. ${statusBadge}</div>
+          <div style="font-size:0.93rem;margin-bottom:0.35rem;">${item.q}</div>
+          <div style="font-size:0.88rem;color:#334155;">${item.explanation}</div>
+        `;
+
+        const linkBtn = document.createElement("button");
+        linkBtn.type = "button";
+        linkBtn.className = "review-card-link";
+        linkBtn.textContent = item.relatedLabel;
+        linkBtn.addEventListener("click", () => openLessonModal(item.relatedLesson));
+        div.appendChild(linkBtn);
+
+        reviewList.appendChild(div);
+      });
+    }
+
     nextBtn.addEventListener("click", () => {
-      currentQ = (currentQ + 1) % quizData.length;
+      if (currentQ < quizData.length - 1) {
+        currentQ++;
+        renderQuiz();
+      } else {
+        showResults();
+      }
+    });
+
+    restartBtn.addEventListener("click", () => {
+      currentQ = 0;
+      userAnswers = [];
       renderQuiz();
+    });
+
+    function applyLanguage(lang) {
+      currentLang = lang;
+      document.documentElement.lang = lang;
+      const dict = uiText[lang];
+      document.querySelectorAll("[data-i18n]").forEach(el => {
+        const key = el.getAttribute("data-i18n");
+        if (dict[key]) {
+          el.innerHTML = dict[key];
+        }
+      });
+      document.getElementById("lang-toggle").textContent = lang === "en" ? "한국어 보기" : "English";
+      if (!resultsBox.hidden) {
+        showResults();
+      } else {
+        renderQuiz();
+      }
+    }
+
+    document.getElementById("lang-toggle").addEventListener("click", () => {
+      applyLanguage(currentLang === "en" ? "ko" : "en");
     });
 
     renderQuiz();
