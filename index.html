@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Stock & Economy Note — Bilingual (EN/KR) Neo-Brutalist beginner guide to stocks, market pricing, and financial scam prevention.">
+  <meta name="description" content="Stock & Economy Note — Bilingual (EN/KR) Neo-Brutalist beginner guide to stocks, market pricing, financial scam prevention, and an interactive racing quiz game.">
   <meta name="theme-color" content="#facc15">
   <title>Stock & Economy Note · Smart Money for Beginners</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -20,7 +20,6 @@
       --blue-soft: #dbeafe;
       --pink: #fbcfe8;
       --coral: #fee2e2;
-      --coral-border: #ef4444;
       --mint: #bbf7d0;
       --shadow: 4px 4px 0 #111827;
       --shadow-sm: 2px 2px 0 #111827;
@@ -158,6 +157,7 @@
     .btn-primary { background: var(--blue); color: var(--white); }
     .btn-danger { background: var(--coral); color: #991b1b; }
     .btn-dark { background: var(--ink); color: var(--white); }
+    .btn-yellow { background: var(--yellow); color: var(--ink); }
 
     /* Hero */
     .hero {
@@ -410,7 +410,7 @@
     .action-step p { margin: 0; font-size: 0.9rem; color: #374151; }
     .verify-links { display: flex; flex-wrap: wrap; gap: 0.65rem; }
 
-    /* Glossary — Compact Editorial List */
+    /* Glossary */
     .glossary-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
@@ -433,60 +433,154 @@
     }
     .glossary-item p { margin: 0; font-size: 0.9rem; color: #374151; }
 
-    /* Quiz */
-    .quiz-card {
+    /* Racing Quiz Game */
+    .race-shell {
       background: var(--white);
       border: 2.5px solid var(--ink);
       border-radius: 14px;
-      padding: 1.75rem;
+      padding: 1.25rem;
       box-shadow: 6px 6px 0 var(--ink);
     }
-    .quiz-progress {
-      display: inline-block;
-      background: var(--blue);
-      color: var(--white);
-      font-size: 0.72rem;
-      font-weight: 800;
-      padding: 0.25rem 0.6rem;
-      border-radius: 5px;
-      margin-bottom: 0.85rem;
+    .race-hud {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 0.6rem;
+      margin-bottom: 0.9rem;
     }
-    .quiz-card h3 { margin: 0 0 1rem; font-size: 1.25rem; font-weight: 800; }
+    .hud-box {
+      background: var(--paper);
+      border: 2px solid var(--ink);
+      border-radius: 9px;
+      padding: 0.45rem 0.65rem;
+      text-align: center;
+    }
+    .hud-label {
+      display: block;
+      font-size: 0.66rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      color: #4b5563;
+      text-transform: uppercase;
+    }
+    .hud-value {
+      font-size: 1.1rem;
+      font-weight: 800;
+      color: var(--ink);
+    }
+    .fuel-bar-wrap {
+      width: 100%;
+      height: 8px;
+      background: #e5e7eb;
+      border: 1.5px solid var(--ink);
+      border-radius: 99px;
+      overflow: hidden;
+      margin-top: 0.25rem;
+    }
+    .fuel-bar-fill {
+      height: 100%;
+      width: 100%;
+      background: #22c55e;
+      transition: width 0.1s linear, background 0.2s ease;
+    }
+    .canvas-wrap {
+      position: relative;
+      width: 100%;
+      max-width: 780px;
+      margin: 0 auto;
+      border: 2.5px solid var(--ink);
+      border-radius: 12px;
+      overflow: hidden;
+      background: #1f2937;
+    }
+    #race-canvas {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+    .race-overlay {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: rgba(17, 24, 39, 0.72);
+      color: var(--white);
+      text-align: center;
+      padding: 1.25rem;
+    }
+    .race-overlay.hidden { display: none; }
+    .race-overlay h3 {
+      margin: 0 0 0.5rem;
+      font-size: clamp(1.5rem, 3vw, 2.2rem);
+      font-weight: 800;
+    }
+    .race-overlay p {
+      margin: 0 0 1rem;
+      max-width: 44ch;
+      font-size: 0.95rem;
+      color: #e5e7eb;
+    }
+    .countdown-num {
+      font-size: clamp(3.5rem, 8vw, 5.5rem);
+      font-weight: 800;
+      color: var(--yellow);
+      text-shadow: 4px 4px 0 #111827;
+      line-height: 1;
+    }
+    .quiz-modal-card {
+      background: var(--white);
+      color: var(--ink);
+      border: 3px solid var(--ink);
+      border-radius: 12px;
+      padding: 1.25rem;
+      width: min(560px, 94%);
+      text-align: left;
+      box-shadow: 6px 6px 0 #111827;
+    }
+    .quiz-modal-card h4 {
+      margin: 0.35rem 0 0.85rem;
+      font-size: 1.06rem;
+      font-weight: 800;
+      line-height: 1.4;
+    }
     .quiz-opt {
       display: block;
       width: 100%;
       text-align: left;
       background: var(--paper);
       border: 2px solid var(--ink);
-      border-radius: 9px;
-      padding: 0.78rem 1rem;
-      margin-bottom: 0.6rem;
+      border-radius: 8px;
+      padding: 0.65rem 0.9rem;
+      margin-bottom: 0.5rem;
       font-family: inherit;
-      font-size: 0.94rem;
+      font-size: 0.9rem;
       font-weight: 700;
       cursor: pointer;
       box-shadow: var(--shadow-sm);
     }
     .quiz-opt:hover:not(:disabled) { background: var(--yellow); }
-    .quiz-feedback { font-weight: 700; margin-top: 0.75rem; font-size: 0.95rem; }
-    .quiz-result-item {
-      background: var(--paper);
-      border: 2px solid var(--ink);
-      border-radius: 10px;
-      padding: 0.95rem 1rem;
-      margin-bottom: 0.75rem;
-    }
-    .review-card-link {
-      background: none;
-      border: none;
-      color: var(--blue);
-      font-family: inherit;
+    .quiz-pit-feedback {
+      margin-top: 0.5rem;
+      font-size: 0.9rem;
       font-weight: 800;
-      text-decoration: underline;
-      cursor: pointer;
-      padding: 0;
-      margin-top: 0.4rem;
-      font-size: 0.86rem;
+    }
+    .controls-hint {
+      text-align: center;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #4b5563;
+      margin-top: 0.75rem;
+    }
+    .key-cap {
+      display: inline-block;
+      background: var(--white);
+      border: 1.5px solid var(--ink);
+      border-radius: 4px;
+      padding: 0.05rem 0.38rem;
+      font-size: 0.76rem;
+      font-weight: 800;
+      box-shadow: 1px 1px 0 var(--ink);
     }
 
     /* About & Footer */
@@ -543,6 +637,7 @@
 
     @media (max-width: 820px) {
       .hero { grid-template-columns: 1fr; padding: 2.25rem 0 2rem; }
+      .race-hud { grid-template-columns: repeat(3, 1fr); }
     }
   </style>
 </head>
@@ -560,7 +655,7 @@
         <a href="#concepts" data-i18n="navConcepts">Economy &amp; Stocks</a>
         <a href="#scam-alert" data-i18n="navScam">Scam Prevention</a>
         <a href="#glossary" data-i18n="navGlossary">Glossary</a>
-        <a href="#quiz" data-i18n="navQuiz">Quick Quiz</a>
+        <a href="#quiz" data-i18n="navQuiz">Racing Quiz</a>
       </nav>
       <div class="header-actions">
         <button id="lang-toggle" class="lang-toggle" type="button">한국어 보기</button>
@@ -582,6 +677,7 @@
         <p data-i18n="heroDesc">From how stock prices move to verifying suspicious offers on social media. A bilingual beginner guide designed for ages 16–23.</p>
         <div class="hero-buttons">
           <a class="btn btn-primary" href="#concepts"><span data-i18n="heroBtnExplore">Explore 10 Notes</span> ↗</a>
+          <a class="btn btn-yellow" href="#quiz"><span data-i18n="heroBtnRace">Play Racing Quiz ▸</span></a>
           <a class="btn btn-danger" href="#verify-action"><span data-i18n="heroBtnCheck">Check a Suspicious Offer</span></a>
         </div>
         <div class="hero-meta" data-i18n="heroCaption">01 — 10 · Researched notes on stock basics, valuation &amp; scam defense</div>
@@ -811,26 +907,73 @@
     <section id="quiz" class="wrap section">
       <div class="section-head">
         <div>
-          <div class="eyebrow" data-i18n="sec4Eyebrow">04 / QUICK CHECK</div>
-          <h2 data-i18n="sec4Title">Test Your Scam &amp; Stock Radar</h2>
-          <p data-i18n="sec4Desc">Practice making real-world decisions and review your score at the end.</p>
+          <div class="eyebrow" data-i18n="sec4Eyebrow">04 / QUICK CHECK · RACING GAME</div>
+          <h2 data-i18n="sec4Title">Stock &amp; Scam Fuel Race</h2>
+          <p data-i18n="sec4Desc">Race 3 laps in 2:00! Every 15 seconds a random question pops up — answer right to refill fuel &amp; boost.</p>
         </div>
-        <span class="count-badge">3 QUESTIONS</span>
+        <span class="count-badge" data-i18n="sec4Badge">10-Q POOL · 3 LAPS</span>
       </div>
-      <div class="quiz-card">
-        <div id="quiz-active-box">
-          <span id="quiz-progress" class="quiz-progress">QUESTION 01 / 03</span>
-          <h3 id="quiz-question"></h3>
-          <div id="quiz-answers"></div>
-          <p id="quiz-feedback" class="quiz-feedback" aria-live="polite"></p>
-          <button id="next-question" class="btn btn-primary" hidden style="margin-top:0.85rem;">Next Question →</button>
+
+      <div class="race-shell">
+        <div class="race-hud">
+          <div class="hud-box">
+            <span class="hud-label" data-i18n="hudTime">TIME</span>
+            <span class="hud-value" id="hud-time">2:00</span>
+          </div>
+          <div class="hud-box">
+            <span class="hud-label" data-i18n="hudLap">LAP</span>
+            <span class="hud-value" id="hud-lap">1 / 3</span>
+          </div>
+          <div class="hud-box">
+            <span class="hud-label" data-i18n="hudFuel">FUEL</span>
+            <span class="hud-value" id="hud-fuel">100%</span>
+            <div class="fuel-bar-wrap"><div class="fuel-bar-fill" id="fuel-bar"></div></div>
+          </div>
+          <div class="hud-box">
+            <span class="hud-label" data-i18n="hudSpeed">SPEED</span>
+            <span class="hud-value" id="hud-speed">0</span>
+          </div>
+          <div class="hud-box">
+            <span class="hud-label" data-i18n="hudPlace">PLACE</span>
+            <span class="hud-value" id="hud-place">4 / 4</span>
+          </div>
         </div>
-        <div id="quiz-results-box" hidden>
-          <span class="quiz-progress" data-i18n="resBadge">QUIZ COMPLETE</span>
-          <h3 id="quiz-score-heading"></h3>
-          <p id="quiz-score-summary" style="margin-bottom:1rem;"></p>
-          <div id="quiz-review-list"></div>
-          <button id="restart-quiz" class="btn btn-primary" style="margin-top:0.75rem;" data-i18n="btnRestart">Retake Quiz ↻</button>
+
+        <div class="canvas-wrap">
+          <canvas id="race-canvas" width="760" height="360"></canvas>
+
+          <!-- Start Screen Overlay -->
+          <div id="overlay-start" class="race-overlay">
+            <h3 data-i18n="raceStartTitle">Start Your Engine!</h3>
+            <p data-i18n="raceStartDesc">Use WASD (or Arrow keys) to drive. Every 15 seconds a shuffled question pops up: get it right for +35% Fuel &amp; Turbo Boost. Finish 3 laps in 2:00!</p>
+            <button id="btn-start-race" class="btn btn-yellow" type="button" data-i18n="raceStartBtn">Start Race (3, 2, 1, GO!) →</button>
+          </div>
+
+          <!-- 3-2-1-GO Countdown Overlay -->
+          <div id="overlay-countdown" class="race-overlay hidden">
+            <div class="countdown-num" id="countdown-text">3</div>
+          </div>
+
+          <!-- Pit-Stop Question Overlay -->
+          <div id="overlay-quiz" class="race-overlay hidden">
+            <div class="quiz-modal-card">
+              <span class="eyebrow" style="margin:0;background:var(--blue);" id="pit-badge">PIT-STOP QUESTION</span>
+              <h4 id="pit-question"></h4>
+              <div id="pit-options"></div>
+              <div id="pit-feedback" class="quiz-pit-feedback"></div>
+            </div>
+          </div>
+
+          <!-- Game Over / Finish Overlay -->
+          <div id="overlay-end" class="race-overlay hidden">
+            <h3 id="end-title">Race Finished!</h3>
+            <p id="end-summary"></p>
+            <button id="btn-restart-race" class="btn btn-yellow" type="button" data-i18n="raceRestartBtn">Race Again (New Shuffle) ↻</button>
+          </div>
+        </div>
+
+        <div class="controls-hint" data-i18n="controlsHint">
+          Controls: <span class="key-cap">W</span> Gas &nbsp; <span class="key-cap">S</span> Brake &nbsp; <span class="key-cap">A</span> Left &nbsp; <span class="key-cap">D</span> Right &nbsp; (or Arrow Keys) · Next question in <strong id="hud-next-q">15s</strong>
         </div>
       </div>
     </section>
@@ -879,11 +1022,12 @@
         navConcepts: "Economy & Stocks",
         navScam: "Scam Prevention",
         navGlossary: "Glossary",
-        navQuiz: "Quick Quiz",
+        navQuiz: "Racing Quiz",
         heroEyebrow: "EVERYDAY ECONOMICS & STOCKS",
         heroTitle: "Learn Stocks,<br> Protect Your <span>Money</span><br> From Scams.",
         heroDesc: "From how stock prices move to verifying suspicious offers on social media. A bilingual beginner guide designed for ages 16–23.",
         heroBtnExplore: "Explore 10 Notes",
+        heroBtnRace: "Play Racing Quiz ▸",
         heroBtnCheck: "Check a Suspicious Offer",
         heroCaption: "01 — 10 · Researched notes on stock basics, valuation & scam defense",
         visTopLeft: "SIMULATED ORDER BOOK",
@@ -944,11 +1088,19 @@
         g4Title: "Index Fund / ETF", g4Desc: "A basket of dozens or hundreds of stocks (like the S&P 500 or KOSPI 200) that you can buy in a single share for instant diversification.",
         g5Title: "Market Cap", g5Desc: "The total value of a company's shares (Share Price × Total Number of Shares). Helps measure how big a company is.",
         g6Title: "Bid & Ask Price", g6Desc: "The <strong>Bid</strong> is the highest price a buyer is willing to pay; the <strong>Ask</strong> is the lowest price a seller is willing to accept.",
-        sec4Eyebrow: "04 / QUICK CHECK",
-        sec4Title: "Test Your Scam & Stock Radar",
-        sec4Desc: "Practice making real-world decisions and review your score at the end.",
-        resBadge: "QUIZ COMPLETE",
-        btnRestart: "Retake Quiz ↻",
+        sec4Eyebrow: "04 / QUICK CHECK · RACING GAME",
+        sec4Title: "Stock & Scam Fuel Race",
+        sec4Desc: "Race 3 laps in 2:00! Every 15 seconds a random question pops up — answer right to refill fuel & boost.",
+        sec4Badge: "10-Q POOL · 3 LAPS",
+        hudTime: "TIME",
+        hudLap: "LAP",
+        hudFuel: "FUEL",
+        hudSpeed: "SPEED",
+        hudPlace: "PLACE",
+        raceStartTitle: "Start Your Engine!",
+        raceStartDesc: "Use WASD (or Arrow keys) to drive. Every 15 seconds a shuffled question pops up: get it right for +35% Fuel & Turbo Boost. Finish 3 laps in 2:00!",
+        raceStartBtn: "Start Race (3, 2, 1, GO!) →",
+        raceRestartBtn: "Race Again (New Shuffle) ↻",
         aboutEyebrow: "IB MYP PERSONAL PROJECT",
         aboutTitle: "Bilingual Financial Literacy for Young Adults",
         aboutDesc: "Built for beginners aged 16–23 in both English and Korean. Learn how stocks are valued, how to research companies responsibly, and how to verify suspicious offers using official regulators (FSS Korea & U.S. SEC).",
@@ -964,11 +1116,12 @@
         navConcepts: "경제 & 주식",
         navScam: "사기 예방",
         navGlossary: "용어 사전",
-        navQuiz: "실전 퀴즈",
+        navQuiz: "레이싱 퀴즈",
         heroEyebrow: "일상 속 경제 & 주식 기초",
         heroTitle: "주식을 배우고,<br> 금융 사기로부터<br> 내 <span>돈</span>을 지키세요.",
         heroDesc: "주가가 움직이는 원리부터 SNS 투자 사기 조회·신고 방법까지. 16~23세 입문자를 위한 영문·한글 이중언어 가이드입니다.",
         heroBtnExplore: "10개 노트 살펴보기",
+        heroBtnRace: "레이싱 퀴즈 시작 ▸",
         heroBtnCheck: "의심스러운 제안 확인하기",
         heroCaption: "01 — 10 · 주식 원리·기업 분석·사기 예방 핵심 노트",
         visTopLeft: "가상 주식 호가창",
@@ -1029,11 +1182,19 @@
         g4Title: "인덱스 펀드 / ETF", g4Desc: "코스피 200이나 S&P 500처럼 수십~수백 개 우량 기업을 한 바구니에 담아 주식처럼 쉽게 사고팔 수 있는 상품입니다.",
         g5Title: "시가총액 (Market Cap)", g5Desc: "기업의 전체 시장 가치(현재 주가 × 총 발행 주식 수)로, 회사의 전체 규모를 비교할 때 사용합니다.",
         g6Title: "매수·매도 호가", g6Desc: "<strong>매수 호가(Bid)</strong>는 구매자가 사려는 최고 가격, <strong>매도 호가(Ask)</strong>는 판매자가 팔려는 최저 가격을 뜻합니다.",
-        sec4Eyebrow: "04 / 실전 퀴즈",
-        sec4Title: "나의 주식 & 사기 판별 레이더 테스트",
-        sec4Desc: "실제 상황을 가정한 문제를 풀고 마지막에 점수와 해설을 확인하세요.",
-        resBadge: "퀴즈 완료",
-        btnRestart: "퀴즈 다시 풀기 ↻",
+        sec4Eyebrow: "04 / 실전 레이싱 퀴즈",
+        sec4Title: "주식 & 사기 방지 연료 레이스",
+        sec4Desc: "제한시간 2분 안에 3바퀴를 완주하세요! 15초마다 랜덤 문제가 나오며, 정답을 맞히면 연료 충전과 부스트를 얻습니다.",
+        sec4Badge: "10문제 풀 · 3바퀴",
+        hudTime: "남은 시간",
+        hudLap: "바퀴 (LAP)",
+        hudFuel: "연료",
+        hudSpeed: "속도",
+        hudPlace: "순위",
+        raceStartTitle: "엔진을 켜고 출발하세요!",
+        raceStartDesc: "WASD(또는 방향키)로 운전하세요. 15초마다 문제가 출제되며, 정답을 맞히면 연료 +35% 및 터보 부스트가 지급됩니다.",
+        raceStartBtn: "레이스 시작 (3, 2, 1, GO!) →",
+        raceRestartBtn: "다시 레이스하기 (문제 섞기) ↻",
         aboutEyebrow: "IB MYP 개인 프로젝트",
         aboutTitle: "청소년·청년을 위한 영문·한글 금융 리터러시",
         aboutDesc: "16~23세 입문자들이 주식의 작동 원리와 기업 분석 기초를 배우고, 한국 금융감독원(FSS) 및 미국 SEC 등 공식 기관을 통해 투자 사기를 스스로 예방할 수 있도록 제작되었습니다.",
@@ -1236,81 +1397,51 @@
       }
     };
 
-    const quizData = [
+    // 10-Question Bilingual Pool (correct answer index is stored per item, and options are SHUFFLED every time!)
+    const questionPool = [
       {
-        en: {
-          q: "An app using a famous brokerage's logo shows huge profits on your screen, but asks you to transfer an upfront 'withdrawal tax' before releasing your money. What should you do?",
-          options: [
-            "Pay the tax immediately so you don't lose your profits",
-            "Stop sending any money, screenshot everything, and report it—real brokers never demand upfront transfers to unlock withdrawals",
-            "Borrow money from friends to pay the fee faster"
-          ],
-          explanation: "Real licensed brokers deduct applicable taxes transparently according to law—they never hold your money hostage for upfront 'tax' or 'unlock' transfers.",
-          relatedLesson: "fake-gurus",
-          relatedLabel: "Review Card 06: Fake Social Media Gurus & Cloned Apps →"
-        },
-        ko: {
-          q: "유명 증권사 로고가 있는 앱에서 큰 수익이 난 것처럼 보이지만, 출금하려면 '세금'을 먼저 별도 계좌로 입금하라고 합니다. 어떻게 해야 할까요?",
-          options: [
-            "수익금을 잃지 않기 위해 요구하는 세금을 즉시 입금한다",
-            "절대 추가 입금하지 말고 화면과 대화를 캡처해 신고한다 (정상 증권사는 출금 조건으로 선입금을 요구하지 않음)",
-            "친구에게 돈을 빌려서라도 수수료를 먼저 낸다"
-          ],
-          explanation: "합법적인 제도권 증권사는 법에 따라 세금을 자동 원천징수하며, 출금을 조건으로 별도 계좌에 세금이나 수수료를 먼저 보내라고 요구하지 않습니다.",
-          relatedLesson: "fake-gurus",
-          relatedLabel: "관련 카드 복습: 06. 가짜 SNS 전문가 & 증권사 사칭 앱 →"
-        }
+        en: { q: "An app using a famous broker's logo demands an upfront 'withdrawal tax' before releasing your funds. What should you do?", opts: ["Stop sending money, screenshot evidence, and report it", "Pay the tax quickly so you don't lose profits", "Borrow money from friends to unlock it"], correct: 0 },
+        ko: { q: "유명 증권사 로고를 쓴 앱이 출금하려면 '세금'을 먼저 별도 계좌로 보내라고 합니다. 어떻게 해야 할까요?", opts: ["추가 입금을 멈추고 화면·대화를 캡처해 신고한다", "수익금을 잃지 않으려 세금을 즉시 입금한다", "친구에게 돈을 빌려서라도 먼저 낸다"], correct: 0 }
       },
       {
-        en: {
-          q: "How can a stock's market price move higher during trading hours?",
-          options: [
-            "When buyers are willing to pay higher prices than previous trades to purchase shares",
-            "Because the government fixes stock prices every morning",
-            "Stock prices are guaranteed to rise every day"
-          ],
-          explanation: "According to FINRA, stock prices move through market supply and demand—prices rise when buyers are willing to pay higher prices for shares.",
-          relatedLesson: "supply",
-          relatedLabel: "Review Card 07: Bid, Ask & Market Pricing →"
-        },
-        ko: {
-          q: "주식 시장이 열려 있는 동안 주가가 상승하는 원리는 무엇인가요?",
-          options: [
-            "매수자들이 이전 거래가보다 더 높은 가격을 지불할 의향을 갖고 매수 주문을 낼 때",
-            "정부가 매일 아침 모든 주식의 가격을 고정해 주기 때문에",
-            "주식은 원금이 보장되어 매일 오르기 때문에"
-          ],
-          explanation: "미국 FINRA 안내에 따르면, 주가는 시장의 수요와 공급에 따라 움직이며 매수자들이 더 높은 가격을 지불하려 할 때 상승합니다.",
-          relatedLesson: "supply",
-          relatedLabel: "관련 카드 복습: 07. 매수·매도 호가와 시장 가격 →"
-        }
+        en: { q: "How can a stock's market price move higher during trading hours?", opts: ["When buyers are willing to pay higher prices than previous trades", "The government fixes every stock price each morning", "Stocks are guaranteed to rise every single day"], correct: 0 },
+        ko: { q: "장중 주식의 시장 가격이 상승하는 원리는 무엇인가요?", opts: ["매수자들이 이전 거래가보다 더 높은 가격을 지불하려 할 때", "정부가 매일 아침 주가를 고정해 주기 때문에", "주식은 원금이 보장되어 매일 오르기 때문에"], correct: 0 }
       },
       {
-        en: {
-          q: "Before buying shares in a company, what is the most responsible way to research it?",
-          options: [
-            "Buy immediately if a stranger in a group chat says 'it will double tonight'",
-            "Check the company's actual business model, revenue/profit growth, and debt on official filings",
-            "Only look at the color of the company's logo"
-          ],
-          explanation: "Checking real financial statements (such as DART in Korea or SEC EDGAR in the US) helps you evaluate whether a business is healthy rather than falling for hype.",
-          relatedLesson: "research-company",
-          relatedLabel: "Review Card 03: How to Research a Company →"
-        },
-        ko: {
-          q: "특정 기업의 주식을 사기 전 가장 바람직한 리서치 방법은 무엇인가요?",
-          options: [
-            "오픈채팅방에서 '오늘 밤 2배 간다'는 말을 들으면 즉시 매수한다",
-            "공식 공시 자료에서 기업의 실제 수익 모델, 매출·이익 성장, 부채 수준을 확인한다",
-            "회사 로고의 색상만 보고 결정한다"
-          ],
-          explanation: "한국 DART나 미국 SEC EDGAR 같은 공식 공시 자료에서 실제 재무 상태를 확인해야 소문이나 작전주에 휘둘리지 않습니다.",
-          relatedLesson: "research-company",
-          relatedLabel: "관련 카드 복습: 03. 주식 사기 전 기업 리서치하는 법 →"
-        }
+        en: { q: "What is the most responsible way to research a company before buying its stock?", opts: ["Check its business model, revenue/profit growth, and debt on official filings", "Buy right away if a group chat says 'it doubles tonight'", "Pick based only on the company logo color"], correct: 0 },
+        ko: { q: "주식을 사기 전 가장 바람직한 기업 리서치 방법은 무엇인가요?", opts: ["공식 공시에서 수익 모델, 매출·이익 성장, 부채를 확인한다", "오픈채팅방에서 '오늘 밤 2배 간다'는 말을 믿고 바로 산다", "회사 로고의 색상만 보고 결정한다"], correct: 0 }
+      },
+      {
+        en: { q: "What does a company pay out when it shares part of its cash profits directly with shareholders?", opts: ["Dividend", "Inflation", "Margin call"], correct: 0 },
+        ko: { q: "기업이 벌어들인 이익의 일부를 주주들에게 현금으로 나누어 주는 보상은 무엇인가요?", opts: ["배당금 (Dividend)", "인플레이션 (Inflation)", "기회비용 (Opportunity Cost)"], correct: 0 }
+      },
+      {
+        en: { q: "How is a company's Market Capitalization (Market Cap) calculated?", opts: ["Share Price × Total Number of Shares", "Monthly Rent × Number of Employees", "Total Debt − Cash Balance"], correct: 0 },
+        ko: { q: "기업의 시가총액(Market Cap)은 어떻게 계산하나요?", opts: ["현재 주가 × 총 발행 주식 수", "직원 수 × 평균 연봉", "총 부채 − 현금 보유액"], correct: 0 }
+      },
+      {
+        en: { q: "Why is 'diversification' (e.g., buying an index fund/ETF) helpful for beginners?", opts: ["It spreads risk across many companies so one bad stock doesn't wipe you out", "It guarantees zero possibility of ever losing money", "It hides your profits from taxes legally"], correct: 0 },
+        ko: { q: "분산 투자(인덱스 펀드/ETF 등)가 초보자에게 유리한 이유는 무엇인가요?", opts: ["여러 기업에 나누어 투자해 한 종목 하락의 충격을 줄여준다", "원금 손실 가능성을 100% 없애준다", "세금을 무조건 면제해 준다"], correct: 0 }
+      },
+      {
+        en: { q: "In a 'Pump & Dump' scam, what do fraudsters do right after beginners push the stock price up?", opts: ["Sell all their shares at the peak and disappear", "Donate their shares to the beginners", "Lower the price voluntarily for fairness"], correct: 0 },
+        ko: { q: "'작전주(Pump & Dump)' 사기에서 초보자들이 몰려 주가가 급등하면 사기꾼들은 어떻게 하나요?", opts: ["고점에서 보유 물량을 한꺼번에 팔고 잠적한다", "초보자들에게 주식을 무료로 나누어 준다", "공정성을 위해 주가를 직접 낮춰 준다"], correct: 0 }
+      },
+      {
+        en: { q: "If a stranger in a DM promises '100% risk-free daily returns,' what should you assume?", opts: ["It is a classic scam red flag — legitimate investments carry risk", "It is a secret VIP program only for students", "It is safely insured by social media platforms"], correct: 0 },
+        ko: { q: "모르는 사람이 DM으로 '100% 무위험 일일 확정 수익'을 약속하면 어떻게 판단해야 할까요?", opts: ["명백한 투자 사기 신호다 (정상 투자는 위험이 따름)", "학생들만 참여할 수 있는 비밀 VIP 혜택이다", "SNS 플랫폼이 원금을 보증해 준다"], correct: 0 }
+      },
+      {
+        en: { q: "What happens to idle cash sitting at 0% interest during a period of inflation?", opts: ["Its purchasing power gradually shrinks", "Its purchasing power automatically doubles", "Coffee and everyday prices drop to zero"], correct: 0 },
+        ko: { q: "물가가 오르는 인플레이션 시기에 이자 0%인 현금을 그대로 두면 어떻게 되나요?", opts: ["현금으로 살 수 있는 구매력이 점점 줄어든다", "현금의 구매력이 자동으로 2배가 된다", "커피와 생필품 가격이 0원이 된다"], correct: 0 }
+      },
+      {
+        en: { q: "What is 'Opportunity Cost' when you spend $200 on impulse purchases today?", opts: ["The value of the next best alternative you gave up (like saving/investing)", "The sales tax printed on the store receipt", "The cost of returning the item next week"], correct: 0 },
+        ko: { q: "오늘 충동구매로 20만 원을 썼을 때 발생하는 '기회비용'이란 무엇인가요?", opts: ["그 돈을 저축·투자했을 때 얻을 수 있었던 최선의 대안 가치", "영수증에 적힌 부가가치세 금액", "다음 주에 환불받을 때 드는 택배비"], correct: 0 }
       }
     ];
 
+    // Modal & Filter Logic
     const dialog = document.getElementById("lesson-dialog");
     const lessonTitle = document.getElementById("lesson-title");
     const lessonBody = document.getElementById("lesson-body");
@@ -1326,7 +1457,6 @@
     document.querySelectorAll(".note-card[data-lesson]").forEach(btn => {
       btn.addEventListener("click", () => openLessonModal(btn.getAttribute("data-lesson")));
     });
-
     document.getElementById("close-lesson").addEventListener("click", () => dialog.close());
     document.getElementById("lesson-done").addEventListener("click", () => dialog.close());
 
@@ -1345,123 +1475,360 @@
       });
     });
 
-    let currentQ = 0;
-    let userAnswers = [];
-    let answeredCurrent = false;
+    // =======================
+    // RACING QUIZ GAME ENGINE
+    // =======================
+    const canvas = document.getElementById("race-canvas");
+    const ctx = canvas.getContext("2d");
 
-    const activeBox = document.getElementById("quiz-active-box");
-    const resultsBox = document.getElementById("quiz-results-box");
-    const qProgress = document.getElementById("quiz-progress");
-    const qText = document.getElementById("quiz-question");
-    const qAnswers = document.getElementById("quiz-answers");
-    const qFeedback = document.getElementById("quiz-feedback");
-    const nextBtn = document.getElementById("next-question");
-    const restartBtn = document.getElementById("restart-quiz");
+    const hudTime = document.getElementById("hud-time");
+    const hudLap = document.getElementById("hud-lap");
+    const hudFuel = document.getElementById("hud-fuel");
+    const fuelBar = document.getElementById("fuel-bar");
+    const hudSpeed = document.getElementById("hud-speed");
+    const hudPlace = document.getElementById("hud-place");
+    const hudNextQ = document.getElementById("hud-next-q");
 
-    function renderQuiz() {
-      activeBox.hidden = false;
-      resultsBox.hidden = true;
-      answeredCurrent = false;
+    const ovStart = document.getElementById("overlay-start");
+    const ovCountdown = document.getElementById("overlay-countdown");
+    const countdownText = document.getElementById("countdown-text");
+    const ovQuiz = document.getElementById("overlay-quiz");
+    const pitBadge = document.getElementById("pit-badge");
+    const pitQuestion = document.getElementById("pit-question");
+    const pitOptions = document.getElementById("pit-options");
+    const pitFeedback = document.getElementById("pit-feedback");
+    const ovEnd = document.getElementById("overlay-end");
+    const endTitle = document.getElementById("end-title");
+    const endSummary = document.getElementById("end-summary");
 
-      const item = quizData[currentQ][currentLang];
-      const qLabel = currentLang === "en" ? "QUESTION" : "문제";
-      qProgress.textContent = `${qLabel} 0${currentQ + 1} / 0${quizData.length}`;
-      qText.textContent = item.q;
-      qAnswers.innerHTML = "";
-      qFeedback.textContent = "";
-      nextBtn.hidden = true;
-      nextBtn.textContent = currentQ === quizData.length - 1
-        ? (currentLang === "en" ? "See Results →" : "결과 보기 →")
-        : (currentLang === "en" ? "Next Question →" : "다음 문제 →");
+    const TOTAL_TIME = 120; // 2 minutes
+    const TOTAL_LAPS = 3;
+    const LAP_DIST = 1800; // track units per lap
+    const QUESTION_INTERVAL = 15; // seconds
 
-      item.options.forEach((opt, idx) => {
-        const b = document.createElement("button");
-        b.className = "quiz-opt";
-        b.textContent = opt;
-        b.addEventListener("click", () => {
-          if (answeredCurrent) return;
-          answeredCurrent = true;
-          const isCorrect = idx === 1;
-          userAnswers[currentQ] = { selectedIdx: idx, isCorrect };
+    let gameState = "idle"; // idle | countdown | racing | quiz | ended
+    let animId = null;
+    let lastTs = 0;
 
-          Array.from(qAnswers.children).forEach((btnChild, cIdx) => {
-            btnChild.disabled = true;
-            if (cIdx === 1) {
-              btnChild.style.background = "#bbf7d0";
-              btnChild.style.borderColor = "#111827";
-            } else if (cIdx === idx && !isCorrect) {
-              btnChild.style.background = "#fecaca";
-              btnChild.style.borderColor = "#111827";
-            }
-          });
+    let timeLeft = TOTAL_TIME;
+    let nextQTimer = QUESTION_INTERVAL;
+    let roadOffset = 0;
+    let keys = {};
+    let shuffledPool = [];
+    let qIndex = 0;
+    let qCorrectCount = 0;
+    let qAnsweredCount = 0;
 
-          if (isCorrect) {
-            const prefix = currentLang === "en" ? "Correct! " : "정답입니다! ";
-            qFeedback.textContent = prefix + item.explanation;
-            qFeedback.style.color = "#15803d";
-          } else {
-            const prefix = currentLang === "en" ? "Incorrect. " : "오답입니다. ";
-            qFeedback.textContent = prefix + item.explanation;
-            qFeedback.style.color = "#b91c1c";
-          }
-          nextBtn.hidden = false;
-        });
-        qAnswers.appendChild(b);
-      });
-    }
+    const player = { x: 380, y: 270, speed: 0, dist: 0, fuel: 100, boost: 0 };
+    const rivals = [
+      { lane: 220, x: 220, dist: 40, baseSpeed: 128, color: "#ef4444" },
+      { lane: 380, x: 380, dist: 90, baseSpeed: 142, color: "#a855f7" },
+      { lane: 540, x: 540, dist: 15, baseSpeed: 120, color: "#f97316" }
+    ];
 
-    function showResults() {
-      activeBox.hidden = true;
-      resultsBox.hidden = false;
-
-      const score = userAnswers.filter(a => a && a.isCorrect).length;
-      document.getElementById("quiz-score-heading").textContent = currentLang === "en"
-        ? `Your Score: ${score} / ${quizData.length}`
-        : `최종 점수: ${score} / ${quizData.length}점`;
-      document.getElementById("quiz-score-summary").textContent = currentLang === "en"
-        ? (score === quizData.length ? "Great job! You spotted every stock concept and scam trap." : "Review the explanations and linked cards below:")
-        : (score === quizData.length ? "훌륭합니다! 모든 주식 원리와 사기 함정을 정확히 구별해 냈습니다." : "아래 해설과 관련 노트를 다시 확인해 보세요:");
-
-      const reviewList = document.getElementById("quiz-review-list");
-      reviewList.innerHTML = "";
-      quizData.forEach((qObj, idx) => {
-        const item = qObj[currentLang];
-        const ans = userAnswers[idx];
-        const div = document.createElement("div");
-        div.className = "quiz-result-item";
-        const badge = ans && ans.isCorrect
-          ? (currentLang === "en" ? "CORRECT" : "정답")
-          : (currentLang === "en" ? "MISSED" : "오답");
-        div.innerHTML = `
-          <div style="font-weight:800;margin-bottom:0.25rem;">Q${idx + 1} · ${badge}</div>
-          <div style="font-size:0.93rem;font-weight:700;margin-bottom:0.25rem;">${item.q}</div>
-          <div style="font-size:0.88rem;color:#374151;">${item.explanation}</div>
-        `;
-        const linkBtn = document.createElement("button");
-        linkBtn.type = "button";
-        linkBtn.className = "review-card-link";
-        linkBtn.textContent = item.relatedLabel;
-        linkBtn.addEventListener("click", () => openLessonModal(item.relatedLesson));
-        div.appendChild(linkBtn);
-        reviewList.appendChild(div);
-      });
-    }
-
-    nextBtn.addEventListener("click", () => {
-      if (currentQ < quizData.length - 1) {
-        currentQ++;
-        renderQuiz();
-      } else {
-        showResults();
+    function shuffle(arr) {
+      const a = [...arr];
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
       }
+      return a;
+    }
+
+    function formatTime(sec) {
+      const s = Math.max(0, Math.ceil(sec));
+      const m = Math.floor(s / 60);
+      const r = s % 60;
+      return `${m}:${r < 10 ? "0" : ""}${r}`;
+    }
+
+    function getPlace() {
+      let place = 1;
+      rivals.forEach(r => { if (r.dist > player.dist) place++; });
+      return place;
+    }
+
+    function updateHUD() {
+      hudTime.textContent = formatTime(timeLeft);
+      const lap = Math.min(TOTAL_LAPS, Math.floor(player.dist / LAP_DIST) + 1);
+      hudLap.textContent = `${lap} / ${TOTAL_LAPS}`;
+      const f = Math.max(0, Math.round(player.fuel));
+      hudFuel.textContent = `${f}%`;
+      fuelBar.style.width = `${f}%`;
+      fuelBar.style.background = f > 50 ? "#22c55e" : (f > 25 ? "#facc15" : "#ef4444");
+      hudSpeed.textContent = `${Math.round(player.speed)}`;
+      hudPlace.textContent = `${getPlace()} / 4`;
+      hudNextQ.textContent = `${Math.max(0, Math.ceil(nextQTimer))}s`;
+    }
+
+    function drawCar(x, y, color, isPlayer) {
+      ctx.save();
+      ctx.translate(x, y);
+      // Shadow
+      ctx.fillStyle = "rgba(0,0,0,0.35)";
+      ctx.fillRect(-16, -24, 38, 56);
+      // Body
+      ctx.fillStyle = color;
+      ctx.strokeStyle = "#111827";
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.roundRect(-19, -28, 38, 56, 8);
+      ctx.fill();
+      ctx.stroke();
+      // Windshield
+      ctx.fillStyle = "#e0f2fe";
+      ctx.fillRect(-12, -16, 24, 14);
+      ctx.strokeRect(-12, -16, 24, 14);
+      // Wheels
+      ctx.fillStyle = "#111827";
+      ctx.fillRect(-23, -18, 6, 14);
+      ctx.fillRect(17, -18, 6, 14);
+      ctx.fillRect(-23, 8, 6, 14);
+      ctx.fillRect(17, 8, 6, 14);
+      if (isPlayer && player.boost > 0) {
+        ctx.fillStyle = "#fde047";
+        ctx.beginPath();
+        ctx.moveTo(-10, 28);
+        ctx.lineTo(0, 44 + Math.random() * 10);
+        ctx.lineTo(10, 28);
+        ctx.closePath();
+        ctx.fill();
+      }
+      ctx.restore();
+    }
+
+    function drawTrack() {
+      // Grass shoulders
+      ctx.fillStyle = "#22c55e";
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      // Asphalt road
+      ctx.fillStyle = "#374151";
+      ctx.fillRect(120, 0, 520, canvas.height);
+
+      // Curbs
+      ctx.fillStyle = "#111827";
+      ctx.fillRect(114, 0, 6, canvas.height);
+      ctx.fillRect(640, 0, 6, canvas.height);
+
+      // Dashed lane dividers
+      ctx.strokeStyle = "#fde047";
+      ctx.lineWidth = 4;
+      ctx.setLineDash([28, 28]);
+      ctx.lineDashOffset = -roadOffset;
+      [293, 466].forEach(lx => {
+        ctx.beginPath();
+        ctx.moveTo(lx, 0);
+        ctx.lineTo(lx, canvas.height);
+        ctx.stroke();
+      });
+      ctx.setLineDash([]);
+
+      // Draw rivals relative to player
+      rivals.forEach(r => {
+        const relY = player.y - (r.dist - player.dist) * 1.4;
+        if (relY > -60 && relY < canvas.height + 60) {
+          drawCar(r.x, relY, r.color, false);
+        }
+      });
+
+      // Draw player car
+      drawCar(player.x, player.y, "#2563eb", true);
+    }
+
+    function resetRaceState() {
+      timeLeft = TOTAL_TIME;
+      nextQTimer = QUESTION_INTERVAL;
+      roadOffset = 0;
+      player.x = 380;
+      player.speed = 0;
+      player.dist = 0;
+      player.fuel = 100;
+      player.boost = 0;
+      rivals[0].dist = 40;
+      rivals[1].dist = 90;
+      rivals[2].dist = 15;
+      shuffledPool = shuffle(questionPool);
+      qIndex = 0;
+      qCorrectCount = 0;
+      qAnsweredCount = 0;
+      updateHUD();
+      drawTrack();
+    }
+
+    function startCountdown() {
+      resetRaceState();
+      ovStart.classList.add("hidden");
+      ovEnd.classList.add("hidden");
+      ovQuiz.classList.add("hidden");
+      ovCountdown.classList.remove("hidden");
+      gameState = "countdown";
+
+      const steps = ["3", "2", "1", "GO!"];
+      let i = 0;
+      countdownText.textContent = steps[0];
+      const timer = setInterval(() => {
+        i++;
+        if (i < steps.length) {
+          countdownText.textContent = steps[i];
+        } else {
+          clearInterval(timer);
+          ovCountdown.classList.add("hidden");
+          gameState = "racing";
+          lastTs = performance.now();
+          if (animId) cancelAnimationFrame(animId);
+          animId = requestAnimationFrame(gameLoop);
+        }
+      }, 750);
+    }
+
+    function openPitQuestion() {
+      gameState = "quiz";
+      keys = {};
+      if (qIndex >= shuffledPool.length) {
+        shuffledPool = shuffle(questionPool);
+        qIndex = 0;
+      }
+      const qObj = shuffledPool[qIndex][currentLang];
+      qIndex++;
+      qAnsweredCount++;
+
+      // Shuffle answer choices while tracking which one is correct!
+      const mappedOpts = qObj.opts.map((text, idx) => ({ text, isCorrect: idx === qObj.correct }));
+      const shuffledOpts = shuffle(mappedOpts);
+
+      pitBadge.textContent = currentLang === "en" ? `PIT-STOP QUESTION #${qAnsweredCount}` : `피트스톱 퀴즈 #${qAnsweredCount}`;
+      pitQuestion.textContent = qObj.q;
+      pitFeedback.textContent = "";
+      pitOptions.innerHTML = "";
+
+      shuffledOpts.forEach(opt => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "quiz-opt";
+        b.textContent = opt.text;
+        b.addEventListener("click", () => {
+          Array.from(pitOptions.children).forEach(el => el.disabled = true);
+          if (opt.isCorrect) {
+            qCorrectCount++;
+            player.fuel = Math.min(100, player.fuel + 35);
+            player.boost = 2.5;
+            b.style.background = "#bbf7d0";
+            pitFeedback.textContent = currentLang === "en"
+              ? "CORRECT! +35% Fuel & Turbo Boost!"
+              : "정답입니다! 연료 +35% & 터보 부스트!";
+            pitFeedback.style.color = "#15803d";
+          } else {
+            b.style.background = "#fecaca";
+            pitFeedback.textContent = currentLang === "en"
+              ? "WRONG! No fuel added — keep racing!"
+              : "오답입니다! 연료 충전 없음 — 계속 달리세요!";
+            pitFeedback.style.color = "#b91c1c";
+          }
+          updateHUD();
+          setTimeout(() => {
+            ovQuiz.classList.add("hidden");
+            nextQTimer = QUESTION_INTERVAL;
+            gameState = "racing";
+            lastTs = performance.now();
+            animId = requestAnimationFrame(gameLoop);
+          }, 1100);
+        });
+        pitOptions.appendChild(b);
+      });
+
+      ovQuiz.classList.remove("hidden");
+    }
+
+    function finishRace(reason) {
+      gameState = "ended";
+      if (animId) cancelAnimationFrame(animId);
+      const place = getPlace();
+      if (currentLang === "en") {
+        endTitle.textContent = reason === "win"
+          ? `Finished ${place}/4!`
+          : (reason === "fuel" ? "Out of Fuel!" : "Time's Up!");
+        endSummary.textContent = `Quiz Accuracy: ${qCorrectCount} / ${qAnsweredCount} correct · Distance: ${Math.floor(player.dist / LAP_DIST)} / ${TOTAL_LAPS} laps.`;
+      } else {
+        endTitle.textContent = reason === "win"
+          ? `완주 성공! (${place}위 / 4)`
+          : (reason === "fuel" ? "연료가 바닥났습니다!" : "제한시간 종료!");
+        endSummary.textContent = `퀴즈 정답: ${qCorrectCount} / ${qAnsweredCount}개 · 주행: ${Math.floor(player.dist / LAP_DIST)} / ${TOTAL_LAPS}바퀴.`;
+      }
+      ovEnd.classList.remove("hidden");
+    }
+
+    function gameLoop(ts) {
+      if (gameState !== "racing") return;
+      const dt = Math.min(0.05, (ts - lastTs) / 1000);
+      lastTs = ts;
+
+      timeLeft -= dt;
+      nextQTimer -= dt;
+
+      if (player.boost > 0) player.boost = Math.max(0, player.boost - dt);
+
+      // Steering
+      const steerSpeed = 240;
+      if (keys["a"] || keys["arrowleft"]) player.x = Math.max(150, player.x - steerSpeed * dt);
+      if (keys["d"] || keys["arrowright"]) player.x = Math.min(610, player.x + steerSpeed * dt);
+
+      // Acceleration & Fuel
+      const maxSpeed = player.boost > 0 ? 270 : 195;
+      if ((keys["w"] || keys["arrowup"]) && player.fuel > 0) {
+        player.speed = Math.min(maxSpeed, player.speed + 260 * dt);
+        player.fuel = Math.max(0, player.fuel - 5.2 * dt);
+      } else if (keys["s"] || keys["arrowdown"]) {
+        player.speed = Math.max(0, player.speed - 320 * dt);
+      } else {
+        player.speed = Math.max(0, player.speed - 110 * dt);
+      }
+
+      player.dist += player.speed * dt;
+      roadOffset += player.speed * dt * 2.2;
+
+      rivals.forEach(r => {
+        r.dist += r.baseSpeed * dt;
+      });
+
+      drawTrack();
+      updateHUD();
+
+      if (player.dist >= LAP_DIST * TOTAL_LAPS) {
+        finishRace("win");
+        return;
+      }
+      if (player.fuel <= 0 && player.speed < 5) {
+        finishRace("fuel");
+        return;
+      }
+      if (timeLeft <= 0) {
+        finishRace("time");
+        return;
+      }
+      if (nextQTimer <= 0) {
+        openPitQuestion();
+        return;
+      }
+
+      animId = requestAnimationFrame(gameLoop);
+    }
+
+    window.addEventListener("keydown", e => {
+      const k = e.key.toLowerCase();
+      if (gameState === "racing" && ["arrowup", "arrowdown", "arrowleft", "arrowright", " "].includes(k)) {
+        e.preventDefault();
+      }
+      keys[k] = true;
+    });
+    window.addEventListener("keyup", e => {
+      keys[e.key.toLowerCase()] = false;
     });
 
-    restartBtn.addEventListener("click", () => {
-      currentQ = 0;
-      userAnswers = [];
-      renderQuiz();
-    });
+    document.getElementById("btn-start-race").addEventListener("click", startCountdown);
+    document.getElementById("btn-restart-race").addEventListener("click", startCountdown);
 
+    // Language Switcher
     function applyLanguage(lang) {
       currentLang = lang;
       document.documentElement.lang = lang;
@@ -1472,15 +1839,14 @@
       });
       document.getElementById("ticker-track").innerHTML = tickers[lang];
       document.getElementById("lang-toggle").textContent = lang === "en" ? "한국어 보기" : "English";
-      if (!resultsBox.hidden) showResults();
-      else renderQuiz();
+      updateHUD();
     }
 
     document.getElementById("lang-toggle").addEventListener("click", () => {
       applyLanguage(currentLang === "en" ? "ko" : "en");
     });
 
-    renderQuiz();
+    resetRaceState();
   </script>
 </body>
 </html>
