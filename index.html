@@ -909,9 +909,9 @@
         <div>
           <div class="eyebrow" data-i18n="sec4Eyebrow">04 / QUICK CHECK · RACING GAME</div>
           <h2 data-i18n="sec4Title">Stock &amp; Scam Fuel Race</h2>
-          <p data-i18n="sec4Desc">Race 3 laps in 2:00 on the curved circuit! Every 15 seconds a random question pops up — answer right to refill fuel &amp; boost.</p>
+          <p data-i18n="sec4Desc">Race 5 laps in 2:00 on the curved circuit! Every 15 seconds a random question pops up — answer right to refill fuel &amp; boost.</p>
         </div>
-        <span class="count-badge" data-i18n="sec4Badge">10-Q POOL · 3 LAPS</span>
+        <span class="count-badge" data-i18n="sec4Badge">10-Q POOL · 5 LAPS</span>
       </div>
 
       <div class="race-shell">
@@ -922,7 +922,7 @@
           </div>
           <div class="hud-box">
             <span class="hud-label" data-i18n="hudLap">LAP</span>
-            <span class="hud-value" id="hud-lap">0 / 3</span>
+            <span class="hud-value" id="hud-lap">0 / 5</span>
           </div>
           <div class="hud-box">
             <span class="hud-label" data-i18n="hudFuel">FUEL</span>
@@ -944,7 +944,7 @@
 
           <div id="overlay-start" class="race-overlay">
             <h3 data-i18n="raceStartTitle">Start Your Engine!</h3>
-            <p data-i18n="raceStartDesc">Use WASD (or Arrow keys) to steer around the curved track. Every 15 seconds a shuffled question pops up: get it right for +35% Fuel &amp; Turbo Boost. Cross the checkered line 3 times in 2:00!</p>
+            <p data-i18n="raceStartDesc">Use WASD (or Arrow keys) to steer around the curved track. Every 15 seconds a shuffled question pops up: get it right for +35% Fuel &amp; Turbo Boost. Cross the checkered line 5 times in 2:00!</p>
             <button id="btn-start-race" class="btn btn-yellow" type="button" data-i18n="raceStartBtn">Start Race (3, 2, 1, GO!) →</button>
           </div>
 
@@ -1086,15 +1086,15 @@
         g6Title: "Bid & Ask Price", g6Desc: "The <strong>Bid</strong> is the highest price a buyer is willing to pay; the <strong>Ask</strong> is the lowest price a seller is willing to accept.",
         sec4Eyebrow: "04 / QUICK CHECK · RACING GAME",
         sec4Title: "Stock & Scam Fuel Race",
-        sec4Desc: "Race 3 laps in 2:00 on the curved circuit! Every 15 seconds a random question pops up — answer right to refill fuel & boost.",
-        sec4Badge: "10-Q POOL · 3 LAPS",
+        sec4Desc: "Race 5 laps in 2:00 on the curved circuit! Every 15 seconds a random question pops up — answer right to refill fuel & boost.",
+        sec4Badge: "10-Q POOL · 5 LAPS",
         hudTime: "TIME",
         hudLap: "LAP",
         hudFuel: "FUEL",
         hudSpeed: "SPEED",
         hudPlace: "PLACE",
         raceStartTitle: "Start Your Engine!",
-        raceStartDesc: "Use WASD (or Arrow keys) to steer around the curved track. Every 15 seconds a shuffled question pops up: get it right for +35% Fuel & Turbo Boost. Cross the checkered line 3 times in 2:00!",
+        raceStartDesc: "Use WASD (or Arrow keys) to steer around the curved track. Every 15 seconds a shuffled question pops up: get it right for +35% Fuel & Turbo Boost. Cross the checkered line 5 times in 2:00!",
         raceStartBtn: "Start Race (3, 2, 1, GO!) →",
         raceRestartBtn: "Race Again (New Shuffle) ↻",
         aboutEyebrow: "IB MYP PERSONAL PROJECT",
@@ -1180,8 +1180,8 @@
         g6Title: "매수·매도 호가", g6Desc: "<strong>매수 호가(Bid)</strong>는 구매자가 사려는 최고 가격, <strong>매도 호가(Ask)</strong>는 판매자가 팔려는 최저 가격을 뜻합니다.",
         sec4Eyebrow: "04 / 실전 레이싱 퀴즈",
         sec4Title: "주식 & 사기 방지 연료 레이스",
-        sec4Desc: "커브 서킷에서 제한시간 2분 안에 3바퀴를 완주하세요! 15초마다 랜덤 문제가 나오며, 정답을 맞히면 연료 충전과 부스트를 얻습니다.",
-        sec4Badge: "10문제 풀 · 3바퀴",
+        sec4Desc: "커브 서킷에서 제한시간 2분 안에 5바퀴를 완주하세요! 15초마다 랜덤 문제가 나오며, 정답을 맞히면 연료 충전과 부스트를 얻습니다.",
+        sec4Badge: "10문제 풀 · 5바퀴",
         hudTime: "남은 시간",
         hudLap: "바퀴 (LAP)",
         hudFuel: "연료",
@@ -1498,7 +1498,7 @@
     const endSummary = document.getElementById("end-summary");
 
     const TOTAL_TIME = 120; // 2 minutes
-    const TOTAL_LAPS = 3;
+    const TOTAL_LAPS = 5;   // 5 laps for a full ~2-minute race
     const QUESTION_INTERVAL = 15; // seconds
 
     // Circuit center & radii
@@ -1532,9 +1532,9 @@
     };
 
     const rivals = [
-      { t: Math.PI * 0.56, offset: -20, speed: 0.92, color: "#ef4444", stripe: "#fef08a", laps: 0 },
-      { t: Math.PI * 0.59, offset: 18,  speed: 0.86, color: "#a855f7", stripe: "#ffffff", laps: 0 },
-      { t: Math.PI * 0.53, offset: 0,   speed: 0.79, color: "#f97316", stripe: "#111827", laps: 0 }
+      { t: Math.PI * 0.56, offset: -20, speed: 0.68, color: "#ef4444", stripe: "#fef08a", laps: 0 },
+      { t: Math.PI * 0.59, offset: 18,  speed: 0.63, color: "#a855f7", stripe: "#ffffff", laps: 0 },
+      { t: Math.PI * 0.53, offset: 0,   speed: 0.58, color: "#f97316", stripe: "#111827", laps: 0 }
     ];
 
     function shuffle(arr) {
@@ -1871,12 +1871,12 @@
       const normDist = Math.hypot((player.x - CX) / RX, (player.y - CY) / RY);
       const onGrass = Math.abs(normDist - 1) > 0.24;
 
-      const topSpeed = (player.boost > 0 ? 340 : 255) * (onGrass ? 0.62 : 1);
+      const topSpeed = (player.boost > 0 ? 275 : 195) * (onGrass ? 0.62 : 1);
       if ((keys["w"] || keys["arrowup"]) && player.fuel > 0) {
-        player.speed = Math.min(topSpeed, player.speed + 290 * dt);
-        player.fuel = Math.max(0, player.fuel - 4.8 * dt);
+        player.speed = Math.min(topSpeed, player.speed + 230 * dt);
+        player.fuel = Math.max(0, player.fuel - 3.6 * dt);
       } else if (keys["s"] || keys["arrowdown"]) {
-        player.speed = Math.max(-100, player.speed - 320 * dt);
+        player.speed = Math.max(-85, player.speed - 280 * dt);
       } else {
         player.speed *= Math.pow(0.25, dt);
         if (Math.abs(player.speed) < 3) player.speed = 0;
@@ -1884,7 +1884,7 @@
 
       if (Math.abs(player.speed) > 10) {
         const dir = player.speed >= 0 ? 1 : -1;
-        const turnRate = 3.2;
+        const turnRate = 3.0;
         if (keys["a"] || keys["arrowleft"]) player.angle -= turnRate * dir * dt;
         if (keys["d"] || keys["arrowright"]) player.angle += turnRate * dir * dt;
       }
