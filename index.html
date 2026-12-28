@@ -3,518 +3,874 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Stock & Economy Note — Bilingual (EN/KR) beginner guide to stocks, market pricing, and financial scam prevention.">
-  <meta name="theme-color" content="#2455df">
+  <meta name="description" content="Stock & Economy Note — Bilingual (EN/KR) Neo-Brutalist beginner guide to stocks, market pricing, and financial scam prevention.">
+  <meta name="theme-color" content="#facc15">
   <title>Stock & Economy Note · Smart Money for Beginners</title>
-  <link rel="stylesheet" href="https://tomcatguru.github.io/economy-note/styles.css?v=inflation-nav-1">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700;800&family=Noto+Sans+KR:wght@400;600;800&display=swap" rel="stylesheet">
   <style>
-    .lang-toggle {
-      background: #2455df;
-      color: #ffffff;
-      border: none;
-      border-radius: 999px;
-      padding: 0.45rem 0.95rem;
-      font-size: 0.85rem;
-      font-weight: 700;
-      cursor: pointer;
-      transition: background 0.2s ease;
+    :root {
+      --ink: #111827;
+      --paper: #fcfbf7;
+      --dot: #cbd5e1;
+      --white: #ffffff;
+      --yellow: #fde047;
+      --blue: #2563eb;
+      --blue-soft: #dbeafe;
+      --pink: #fbcfe8;
+      --coral: #fee2e2;
+      --coral-border: #ef4444;
+      --mint: #bbf7d0;
+      --shadow: 4px 4px 0 #111827;
+      --shadow-sm: 2px 2px 0 #111827;
     }
-    .lang-toggle:hover {
-      background: #1d4ed8;
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background-color: var(--paper);
+      background-image: radial-gradient(var(--dot) 1.25px, transparent 1.25px);
+      background-size: 20px 20px;
+      font-family: 'Space Grotesk', 'Noto Sans KR', system-ui, -apple-system, sans-serif;
+      line-height: 1.55;
     }
-    .hero-buttons {
+
+    a { color: inherit; }
+    .wrap { width: min(1140px, 92%); margin: 0 auto; }
+
+    /* Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: var(--white);
+      border-bottom: 2.5px solid var(--ink);
+    }
+    .header-inner {
       display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 0.85rem 0;
       flex-wrap: wrap;
-      gap: 0.75rem;
-      margin-bottom: 1.25rem;
     }
-    .button.secondary-danger {
-      background: #fef2f2;
-      color: #b91c1c;
-      border: 1.5px solid #fca5a5;
-      padding: 0.85rem 1.35rem;
-      border-radius: 12px;
-      font-weight: 700;
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
       text-decoration: none;
+      font-weight: 800;
+      font-size: 1.15rem;
+      letter-spacing: -0.03em;
+    }
+    .brand-symbol {
+      display: grid;
+      place-items: center;
+      width: 36px;
+      height: 36px;
+      background: var(--blue);
+      color: var(--white);
+      border: 2px solid var(--ink);
+      border-radius: 8px;
+      box-shadow: var(--shadow-sm);
+      font-size: 1.2rem;
+      font-weight: 800;
+    }
+    .brand small {
+      display: block;
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: #4b5563;
+    }
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 1.2rem;
+      flex-wrap: wrap;
+    }
+    nav a {
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.92rem;
+    }
+    nav a:hover { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 2px; }
+
+    .header-actions { display: flex; align-items: center; gap: 0.65rem; }
+    .lang-toggle {
+      background: var(--ink);
+      color: var(--white);
+      border: 2px solid var(--ink);
+      border-radius: 8px;
+      padding: 0.45rem 0.9rem;
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.1s ease, box-shadow 0.1s ease;
+    }
+    .lang-toggle:hover { transform: translate(1px, 1px); box-shadow: 1px 1px 0 var(--ink); }
+
+    /* Scrolling Ticker Bar */
+    .ticker-bar {
+      background: var(--yellow);
+      border-bottom: 2.5px solid var(--ink);
+      overflow: hidden;
+      white-space: nowrap;
+      padding: 0.48rem 0;
+      font-size: 0.8rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+    }
+    .ticker-track {
+      display: inline-block;
+      animation: ticker 28s linear infinite;
+    }
+    .ticker-bar:hover .ticker-track { animation-play-state: paused; }
+    @keyframes ticker {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* Buttons */
+    .btn {
       display: inline-flex;
       align-items: center;
-      gap: 0.4rem;
+      justify-content: center;
+      gap: 0.45rem;
+      padding: 0.78rem 1.25rem;
+      border: 2px solid var(--ink);
+      border-radius: 10px;
+      font-family: inherit;
+      font-weight: 800;
+      font-size: 0.92rem;
+      text-decoration: none;
+      cursor: pointer;
+      box-shadow: var(--shadow);
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
     }
-    .button.secondary-danger:hover {
-      background: #fee2e2;
+    .btn:hover { transform: translate(2px, 2px); box-shadow: var(--shadow-sm); }
+    .btn:active { transform: translate(4px, 4px); box-shadow: 0 0 0 var(--ink); }
+    .btn-primary { background: var(--blue); color: var(--white); }
+    .btn-danger { background: var(--coral); color: #991b1b; }
+    .btn-dark { background: var(--ink); color: var(--white); }
+
+    /* Hero */
+    .hero {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 2.25rem;
+      align-items: center;
+      padding: 3.25rem 0 2.75rem;
     }
-    /* Stock Order Book Visual on Hero */
-    .order-book-box {
-      background: #ffffff;
-      border: 1px solid #dbeafe;
+    .eyebrow {
+      display: inline-block;
+      background: var(--ink);
+      color: var(--white);
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      padding: 0.25rem 0.65rem;
+      border-radius: 6px;
+      margin-bottom: 1rem;
+    }
+    .hero h1 {
+      margin: 0 0 1rem;
+      font-size: clamp(2.35rem, 4.4vw, 3.6rem);
+      line-height: 1.04;
+      letter-spacing: -0.04em;
+      font-weight: 800;
+    }
+    .hero h1 span {
+      background: var(--yellow);
+      padding: 0 0.2rem;
+      border: 2px solid var(--ink);
+      border-radius: 6px;
+    }
+    .hero p {
+      font-size: 1.05rem;
+      color: #374151;
+      max-width: 52ch;
+      margin: 0 0 1.5rem;
+    }
+    .hero-buttons { display: flex; flex-wrap: wrap; gap: 0.85rem; margin-bottom: 1.25rem; }
+    .hero-meta { font-size: 0.82rem; font-weight: 700; color: #4b5563; }
+
+    /* Hero Order Book Visual */
+    .order-card {
+      background: var(--white);
+      border: 2.5px solid var(--ink);
       border-radius: 14px;
-      padding: 1rem;
-      margin: 1rem 0;
-      box-shadow: 0 6px 18px rgba(36, 85, 223, 0.08);
+      padding: 1.35rem;
+      box-shadow: 6px 6px 0 var(--ink);
+    }
+    .order-card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      border-bottom: 2px solid var(--ink);
+      padding-bottom: 0.55rem;
+      margin-bottom: 0.9rem;
+    }
+    .order-card h3 {
+      margin: 0 0 0.9rem;
+      font-size: 1.2rem;
+      letter-spacing: -0.02em;
     }
     .order-row {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 0.55rem 0.75rem;
+      padding: 0.6rem 0.8rem;
+      border: 2px solid var(--ink);
       border-radius: 8px;
-      font-size: 0.9rem;
-      margin-bottom: 0.45rem;
-    }
-    .order-row:last-child {
-      margin-bottom: 0;
-    }
-    .order-sell {
-      background: #fff7ed;
-      color: #9a3412;
-      border: 1px solid #fed7aa;
-    }
-    .order-buy {
-      background: #eff6ff;
-      color: #1e40af;
-      border: 1px solid #bfdbfe;
-    }
-    .order-match {
-      background: #ecfdf5;
-      color: #065f46;
-      border: 1px solid #a7f3d0;
+      font-size: 0.88rem;
       font-weight: 700;
+      margin-bottom: 0.5rem;
+    }
+    .order-sell { background: #ffedd5; }
+    .order-buy { background: var(--blue-soft); }
+    .order-match { background: var(--mint); }
+    .order-foot {
+      margin-top: 0.85rem;
+      font-size: 0.82rem;
+      color: #374151;
     }
     .source-link {
       display: inline-block;
+      margin-top: 0.35rem;
       font-size: 0.8rem;
-      color: #2455df;
-      text-decoration: underline;
-      margin-top: 0.4rem;
-    }
-    .scam-badge {
-      display: inline-block;
-      background: #fee2e2;
-      color: #b91c1c;
-      font-size: 0.75rem;
       font-weight: 700;
-      padding: 0.2rem 0.55rem;
-      border-radius: 999px;
-      margin-bottom: 0.5rem;
+      color: var(--blue);
+      text-decoration: underline;
+      text-underline-offset: 3px;
     }
-    .scam-alert-box {
-      background: #fef2f2;
-      border: 1px solid #fecaca;
-      border-left: 4px solid #ef4444;
+
+    /* Sections */
+    .section { padding: 3rem 0; }
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 1rem;
+      flex-wrap: wrap;
+      border-bottom: 2.5px solid var(--ink);
+      padding-bottom: 0.9rem;
+      margin-bottom: 1.5rem;
+    }
+    .section-head h2 {
+      margin: 0.35rem 0 0.25rem;
+      font-size: clamp(1.7rem, 3vw, 2.25rem);
+      letter-spacing: -0.03em;
+      font-weight: 800;
+    }
+    .section-head p { margin: 0; color: #374151; font-size: 0.96rem; }
+    .count-badge {
+      background: var(--ink);
+      color: var(--white);
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 0.3rem 0.7rem;
+      border-radius: 6px;
+    }
+
+    /* Filters */
+    .filters { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-bottom: 1.5rem; }
+    .filter {
+      background: var(--white);
+      color: var(--ink);
+      border: 2px solid var(--ink);
+      border-radius: 8px;
+      padding: 0.5rem 0.95rem;
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.1s ease, box-shadow 0.1s ease;
+    }
+    .filter:hover { transform: translate(1px, 1px); box-shadow: 1px 1px 0 var(--ink); }
+    .filter.active { background: var(--yellow); }
+
+    /* Notes Grid */
+    .notes-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      gap: 1.15rem;
+    }
+    .note-card {
+      text-align: left;
+      background: var(--white);
+      border: 2.5px solid var(--ink);
       border-radius: 12px;
-      padding: 1.25rem 1.5rem;
+      padding: 1.2rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      cursor: pointer;
+      box-shadow: var(--shadow);
+      font-family: inherit;
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
+    }
+    .note-card:hover { transform: translate(2px, 2px); box-shadow: var(--shadow-sm); }
+    .note-card.is-scam { background: var(--coral); }
+    .note-card.is-stocks { background: var(--white); }
+    .note-card.is-daily { background: #f8fafc; }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.85rem;
+    }
+    .card-num {
+      background: var(--ink);
+      color: var(--white);
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 0.22rem 0.55rem;
+      border-radius: 5px;
+      letter-spacing: 0.05em;
+    }
+    .note-card.is-scam .card-num { background: #b91c1c; }
+    .note-card h3 {
+      margin: 0 0 0.45rem;
+      font-size: 1.18rem;
+      letter-spacing: -0.02em;
+      font-weight: 800;
+      color: var(--ink);
+    }
+    .note-card p {
+      margin: 0 0 1rem;
+      font-size: 0.92rem;
+      color: #374151;
+    }
+    .card-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-top: 2px dashed #9ca3af;
+      padding-top: 0.65rem;
+      font-size: 0.8rem;
+      font-weight: 800;
+    }
+
+    /* Scam Section */
+    .scam-box {
+      background: var(--white);
+      border: 2.5px solid var(--ink);
+      border-left: 8px solid #dc2626;
+      border-radius: 12px;
+      padding: 1.25rem 1.4rem;
       margin-bottom: 1rem;
+      box-shadow: var(--shadow);
     }
-    .scam-alert-box h3 {
-      color: #991b1b;
-      margin: 0 0 0.4rem 0;
-      font-size: 1.1rem;
+    .scam-tag {
+      display: inline-block;
+      background: #dc2626;
+      color: var(--white);
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 0.2rem 0.55rem;
+      border-radius: 5px;
+      margin-bottom: 0.45rem;
     }
-    .scam-alert-box p {
-      margin: 0;
-      color: #7f1d1d;
-      font-size: 0.95rem;
-      line-height: 1.6;
-    }
+    .scam-box h3 { margin: 0 0 0.35rem; font-size: 1.12rem; font-weight: 800; }
+    .scam-box p { margin: 0; font-size: 0.94rem; color: #374151; }
+
     .action-panel {
-      background: #f8fafc;
-      border: 1.5px solid #cbd5e1;
-      border-radius: 16px;
+      background: var(--yellow);
+      border: 2.5px solid var(--ink);
+      border-radius: 14px;
       padding: 1.5rem;
-      margin-top: 1.75rem;
+      margin-top: 1.5rem;
+      box-shadow: 6px 6px 0 var(--ink);
     }
-    .action-panel h3 {
-      margin-top: 0;
-      color: #0f172a;
-    }
+    .action-panel h3 { margin: 0 0 1rem; font-size: 1.25rem; font-weight: 800; }
     .action-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
       gap: 1rem;
-      margin: 1rem 0;
+      margin-bottom: 1rem;
     }
-    .action-step-card {
-      background: #ffffff;
-      border: 1px solid #e2e8f0;
-      border-radius: 12px;
-      padding: 1.1rem;
+    .action-step {
+      background: var(--white);
+      border: 2px solid var(--ink);
+      border-radius: 10px;
+      padding: 1rem 1.1rem;
     }
-    .action-step-card h4 {
-      margin: 0 0 0.45rem 0;
-      color: #1e293b;
+    .action-step h4 { margin: 0 0 0.4rem; font-size: 0.98rem; font-weight: 800; }
+    .action-step p { margin: 0; font-size: 0.9rem; color: #374151; }
+    .verify-links { display: flex; flex-wrap: wrap; gap: 0.65rem; }
+
+    /* Glossary — Compact Editorial List */
+    .glossary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      gap: 1rem;
     }
-    .action-step-card p {
-      margin: 0;
-      font-size: 0.92rem;
-      color: #475569;
-      line-height: 1.55;
+    .glossary-item {
+      background: var(--white);
+      border: 2.5px solid var(--ink);
+      border-radius: 10px;
+      padding: 1rem 1.15rem;
+      box-shadow: var(--shadow-sm);
     }
-    .verify-links {
+    .glossary-item h3 {
+      margin: 0 0 0.35rem;
+      font-size: 1.05rem;
+      font-weight: 800;
       display: flex;
-      flex-wrap: wrap;
-      gap: 0.65rem;
-      margin-top: 1rem;
-    }
-    .verify-btn {
-      display: inline-flex;
       align-items: center;
-      gap: 0.35rem;
-      background: #ffffff;
-      border: 1.5px solid #2455df;
-      color: #2455df;
-      padding: 0.55rem 0.9rem;
-      border-radius: 10px;
-      font-size: 0.88rem;
+      gap: 0.5rem;
+    }
+    .glossary-item p { margin: 0; font-size: 0.9rem; color: #374151; }
+
+    /* Quiz */
+    .quiz-card {
+      background: var(--white);
+      border: 2.5px solid var(--ink);
+      border-radius: 14px;
+      padding: 1.75rem;
+      box-shadow: 6px 6px 0 var(--ink);
+    }
+    .quiz-progress {
+      display: inline-block;
+      background: var(--blue);
+      color: var(--white);
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 0.25rem 0.6rem;
+      border-radius: 5px;
+      margin-bottom: 0.85rem;
+    }
+    .quiz-card h3 { margin: 0 0 1rem; font-size: 1.25rem; font-weight: 800; }
+    .quiz-opt {
+      display: block;
+      width: 100%;
+      text-align: left;
+      background: var(--paper);
+      border: 2px solid var(--ink);
+      border-radius: 9px;
+      padding: 0.78rem 1rem;
+      margin-bottom: 0.6rem;
+      font-family: inherit;
+      font-size: 0.94rem;
       font-weight: 700;
-      text-decoration: none;
+      cursor: pointer;
+      box-shadow: var(--shadow-sm);
     }
-    .verify-btn:hover {
-      background: #eff6ff;
-    }
-    .lesson-modal-text p {
-      margin-bottom: 1rem;
-      line-height: 1.65;
-    }
-    .lesson-modal-text ul {
-      padding-left: 1.25rem;
-      margin-bottom: 1rem;
-    }
-    .lesson-modal-text li {
-      margin-bottom: 0.55rem;
-      line-height: 1.6;
-    }
+    .quiz-opt:hover:not(:disabled) { background: var(--yellow); }
+    .quiz-feedback { font-weight: 700; margin-top: 0.75rem; font-size: 0.95rem; }
     .quiz-result-item {
-      background: #f8fafc;
-      border: 1px solid #e2e8f0;
+      background: var(--paper);
+      border: 2px solid var(--ink);
       border-radius: 10px;
-      padding: 0.9rem 1rem;
+      padding: 0.95rem 1rem;
       margin-bottom: 0.75rem;
     }
     .review-card-link {
       background: none;
       border: none;
-      color: #2455df;
-      font-weight: 700;
+      color: var(--blue);
+      font-family: inherit;
+      font-weight: 800;
       text-decoration: underline;
       cursor: pointer;
       padding: 0;
       margin-top: 0.4rem;
-      font-size: 0.88rem;
+      font-size: 0.86rem;
+    }
+
+    /* About & Footer */
+    .about-box {
+      background: var(--pink);
+      border: 2.5px solid var(--ink);
+      border-radius: 14px;
+      padding: 1.75rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+      box-shadow: 6px 6px 0 var(--ink);
+      margin-bottom: 2.5rem;
+    }
+    .about-box h2 { margin: 0.35rem 0 0.45rem; font-size: 1.5rem; font-weight: 800; }
+    .about-box p { margin: 0; max-width: 60ch; font-size: 0.95rem; }
+    footer {
+      border-top: 2.5px solid var(--ink);
+      background: var(--white);
+      padding: 1.25rem 0;
+      font-size: 0.86rem;
+      font-weight: 700;
+    }
+    .footer-inner { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; }
+
+    /* Modal */
+    dialog {
+      width: min(640px, 92%);
+      border: 3px solid var(--ink);
+      border-radius: 14px;
+      padding: 1.5rem 1.75rem;
+      box-shadow: 8px 8px 0 var(--ink);
+      background: var(--white);
+      font-family: inherit;
+    }
+    dialog::backdrop { background: rgba(17, 24, 39, 0.55); }
+    .dialog-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.75rem; }
+    .close-btn {
+      width: 34px;
+      height: 34px;
+      border: 2px solid var(--ink);
+      border-radius: 8px;
+      background: var(--coral);
+      font-size: 1.2rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    dialog h2 { margin: 0 0 0.85rem; font-size: 1.45rem; font-weight: 800; }
+    .lesson-body p { margin: 0 0 0.9rem; font-size: 0.96rem; }
+    .lesson-body ul { margin: 0 0 1rem; padding-left: 1.25rem; }
+    .lesson-body li { margin-bottom: 0.5rem; font-size: 0.95rem; }
+
+    @media (max-width: 820px) {
+      .hero { grid-template-columns: 1fr; padding: 2.25rem 0 2rem; }
     }
   </style>
 </head>
 <body>
-  <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
-    <a class="brand" href="#">
-      <span class="brand-symbol" aria-hidden="true">e.</span>
-      <span>
-        <span data-i18n="brandTitle">Stock &amp; Economy Note</span>
-        <small data-i18n="brandSub">SMART MONEY FOR BEGINNERS</small>
-      </span>
-    </a>
-    <nav aria-label="Main Menu">
-      <a href="#concepts" data-i18n="navConcepts">Economy &amp; Stocks</a>
-      <a href="#scam-alert" data-i18n="navScam">Scam Prevention</a>
-      <a href="#glossary" data-i18n="navGlossary">Glossary</a>
-      <a href="#quiz" data-i18n="navQuiz">Quick Quiz</a>
-    </nav>
-    <div class="header-actions" style="display:flex;align-items:center;gap:0.75rem;">
-      <button id="lang-toggle" class="lang-toggle" type="button" aria-label="Switch language">한국어 / EN</button>
-      <a class="header-link" href="#about"><span data-i18n="navAbout">About</span> <span aria-hidden="true">↗</span></a>
+    <div class="wrap header-inner">
+      <a class="brand" href="#">
+        <span class="brand-symbol" aria-hidden="true">e.</span>
+        <span>
+          <span data-i18n="brandTitle">Stock &amp; Economy Note</span>
+          <small data-i18n="brandSub">SMART MONEY FOR BEGINNERS</small>
+        </span>
+      </a>
+      <nav aria-label="Main Menu">
+        <a href="#concepts" data-i18n="navConcepts">Economy &amp; Stocks</a>
+        <a href="#scam-alert" data-i18n="navScam">Scam Prevention</a>
+        <a href="#glossary" data-i18n="navGlossary">Glossary</a>
+        <a href="#quiz" data-i18n="navQuiz">Quick Quiz</a>
+      </nav>
+      <div class="header-actions">
+        <button id="lang-toggle" class="lang-toggle" type="button">한국어 보기</button>
+      </div>
     </div>
   </header>
 
-  <main id="main">
-    <section class="hero wrap" aria-labelledby="hero-title">
-      <div class="hero-copy">
-        <div class="eyebrow"><span class="small-dot"></span> <span data-i18n="heroEyebrow">EVERYDAY ECONOMICS &amp; STOCKS</span></div>
+  <div class="ticker-bar" aria-label="Key safety reminders">
+    <div class="ticker-track" id="ticker-track">
+      ★ NO LEGITIMATE STOCK GUARANTEES 100% RETURNS &nbsp;&nbsp;&nbsp; ★ NEVER SEND "WITHDRAWAL TAXES" TO UNLOCK FUNDS &nbsp;&nbsp;&nbsp; ★ VERIFY BROKERS ON KOREA FSS FINE OR U.S. SEC INVESTOR.GOV &nbsp;&nbsp;&nbsp; ★ CHECK REVENUE, PROFIT &amp; DEBT BEFORE BUYING &nbsp;&nbsp;&nbsp; ★ NO LEGITIMATE STOCK GUARANTEES 100% RETURNS &nbsp;&nbsp;&nbsp; ★ NEVER SEND "WITHDRAWAL TAXES" TO UNLOCK FUNDS &nbsp;&nbsp;&nbsp; ★ VERIFY BROKERS ON KOREA FSS FINE OR U.S. SEC INVESTOR.GOV &nbsp;&nbsp;&nbsp; ★ CHECK REVENUE, PROFIT &amp; DEBT BEFORE BUYING &nbsp;&nbsp;&nbsp;
+    </div>
+  </div>
+
+  <main>
+    <section class="wrap hero" aria-labelledby="hero-title">
+      <div>
+        <div class="eyebrow" data-i18n="heroEyebrow">EVERYDAY ECONOMICS &amp; STOCKS</div>
         <h1 id="hero-title" data-i18n="heroTitle">Learn Stocks,<br> Protect Your <span>Money</span><br> From Scams.</h1>
-        <p data-i18n="heroDesc">From how stock prices move to verifying suspicious offers on social media.<br> A bilingual beginner guide designed for ages 16–23.</p>
+        <p data-i18n="heroDesc">From how stock prices move to verifying suspicious offers on social media. A bilingual beginner guide designed for ages 16–23.</p>
         <div class="hero-buttons">
-          <a class="button primary" href="#concepts"><span data-i18n="heroBtnExplore">Explore Stock &amp; Economy Notes</span> <span aria-hidden="true">↗</span></a>
-          <a class="button secondary-danger" href="#verify-action"><span data-i18n="heroBtnCheck">🛡 Check a Suspicious Offer</span></a>
+          <a class="btn btn-primary" href="#concepts"><span data-i18n="heroBtnExplore">Explore 10 Notes</span> ↗</a>
+          <a class="btn btn-danger" href="#verify-action"><span data-i18n="heroBtnCheck">Check a Suspicious Offer</span></a>
         </div>
-        <div class="hero-caption"><span>01 — 10</span> <span data-i18n="heroCaption">Ten researched notes on stock basics, valuation &amp; scam defense</span></div>
+        <div class="hero-meta" data-i18n="heroCaption">01 — 10 · Researched notes on stock basics, valuation &amp; scam defense</div>
       </div>
 
-      <div class="hero-visual" aria-label="Simulated stock order book example">
-        <div class="visual-top">
-          <span data-i18n="visTopLeft">SIMULATED STOCK ORDER BOOK</span>
-          <span data-i18n="visTopRight">BID &amp; ASK PRICING ↗</span>
+      <div class="order-card" aria-label="Simulated stock order book example">
+        <div class="order-card-head">
+          <span data-i18n="visTopLeft">SIMULATED ORDER BOOK</span>
+          <span data-i18n="visTopRight">BID / ASK</span>
         </div>
-        <div class="visual-question" data-i18n="visQuestion">How does a stock's price<br> actually move?</div>
-
-        <div class="order-book-box">
-          <div class="order-row order-sell">
-            <span data-i18n="orderSeller">Seller (Ask Price)</span>
-            <strong>$52.00 / share</strong>
-          </div>
-          <div class="order-row order-buy">
-            <span data-i18n="orderBuyer1">Buyer A (Initial Bid)</span>
-            <strong>$50.00 / share</strong>
-          </div>
-          <div class="order-row order-match">
-            <span data-i18n="orderBuyer2">Buyer B (Willing to Pay More)</span>
-            <strong>$52.00 → New Market Price!</strong>
-          </div>
+        <h3 data-i18n="visQuestion">How does a stock's price actually move?</h3>
+        <div class="order-row order-sell">
+          <span data-i18n="orderSeller">Seller (Ask Price)</span>
+          <strong>$52.00</strong>
         </div>
-
-        <div class="visual-bottom" style="flex-direction:column;align-items:flex-start;gap:0.25rem;">
-          <span data-i18n="visBottom">Stock prices can rise when buyers are willing to pay higher prices than the previous trade.</span>
-          <a class="source-link" href="https://syndication.finra.org/content/defining-value-investment" target="_blank" rel="noopener noreferrer" data-i18n="visSource">Source: FINRA — Defining the Value of an Investment ↗</a>
+        <div class="order-row order-buy">
+          <span data-i18n="orderBuyer1">Buyer A (Initial Bid)</span>
+          <strong>$50.00</strong>
+        </div>
+        <div class="order-row order-match">
+          <span data-i18n="orderBuyer2">Buyer B (Pays Higher)</span>
+          <strong>$52.00 → Match!</strong>
+        </div>
+        <div class="order-foot">
+          <div data-i18n="visBottom">Stock prices can rise when buyers are willing to pay higher prices than the previous trade.</div>
+          <a class="source-link" href="https://syndication.finra.org/content/defining-value-investment" target="_blank" rel="noopener noreferrer" data-i18n="visSource">Source: FINRA — Defining Value ↗</a>
         </div>
       </div>
     </section>
 
-    <div class="topic-strip">
-      <div class="wrap">
-        <span data-i18n="strip1">Smart Investing Basics</span>
-        <span><span data-i18n="strip2">Stocks</span> <b>↗</b></span>
-        <span><span data-i18n="strip3">Company Research</span> <b>🔍</b></span>
-        <span><span data-i18n="strip4">Risk</span> <b>%</b></span>
-        <span><span data-i18n="strip5">Scam Defense</span> <b>🛡</b></span>
-        <span><span data-i18n="strip6">Official Verification</span> <b>✓</b></span>
-      </div>
-    </div>
-
     <section id="concepts" class="wrap section">
-      <div class="section-heading">
+      <div class="section-head">
         <div>
-          <div class="eyebrow" data-i18n="sec1Eyebrow">01 / ECONOMY &amp; STOCK NOTES</div>
+          <div class="eyebrow" data-i18n="sec1Eyebrow">01 / NOTEBOOK</div>
           <h2 data-i18n="sec1Title">Click Any Card to Read the Full Note</h2>
           <p data-i18n="sec1Desc">Learn how stocks work, how to research a company, and how to spot financial scams.</p>
         </div>
-        <span class="section-note" data-i18n="sec1Badge">10 Researched Notes</span>
+        <span class="count-badge" data-i18n="sec1Badge">10 NOTES</span>
       </div>
 
       <div class="filters" role="group" aria-label="Filter topics">
-        <button class="filter active" data-filter="all" aria-pressed="true" data-i18n="filterAll">All Notes (10)</button>
-        <button class="filter" data-filter="stocks" aria-pressed="false" data-i18n="filterStocks">Stock Market (4)</button>
-        <button class="filter" data-filter="daily" aria-pressed="false" data-i18n="filterDaily">Core Economics (4)</button>
-        <button class="filter" data-filter="scam" aria-pressed="false" data-i18n="filterScam">Scam Prevention (2)</button>
+        <button class="filter active" data-filter="all" aria-pressed="true" data-i18n="filterAll">All (10)</button>
+        <button class="filter" data-filter="stocks" aria-pressed="false" data-i18n="filterStocks">Stocks (4)</button>
+        <button class="filter" data-filter="daily" aria-pressed="false" data-i18n="filterDaily">Economics (4)</button>
+        <button class="filter" data-filter="scam" aria-pressed="false" data-i18n="filterScam">Scam Defense (2)</button>
       </div>
 
       <div class="notes-grid">
-        <button class="note-card" data-category="stocks" data-lesson="what-is-stock">
-          <span class="card-top"><span data-i18n="c1Tag">01 · Stock Market</span><span aria-hidden="true">↗</span></span>
-          <span class="note-icon blue" aria-hidden="true">📈</span>
-          <h3 data-i18n="c1Title">What is a Stock?</h3>
-          <p data-i18n="c1Desc">Owning a real piece of a public company, why companies issue shares, and shareholder rights.</p>
-          <span class="card-bottom"><span data-i18n="c1Sub">Company ownership basics</span> <span data-i18n="readMore">Read →</span></span>
+        <button class="note-card is-stocks" data-category="stocks" data-lesson="what-is-stock">
+          <div>
+            <div class="card-top"><span class="card-num" data-i18n="c1Tag">01 · STOCKS</span><span>↗</span></div>
+            <h3 data-i18n="c1Title">What is a Stock?</h3>
+            <p data-i18n="c1Desc">Owning a real piece of a public company, why companies issue shares, and shareholder rights.</p>
+          </div>
+          <div class="card-bottom"><span data-i18n="c1Sub">Ownership basics</span><span data-i18n="readMore">Read →</span></div>
         </button>
 
-        <button class="note-card" data-category="stocks" data-lesson="how-stocks-earn">
-          <span class="card-top"><span data-i18n="c2Tag">02 · Stock Market</span><span aria-hidden="true">↗</span></span>
-          <span class="note-icon green" aria-hidden="true">💰</span>
-          <h3 data-i18n="c2Title">2 Ways Stocks Make (or Lose) Money</h3>
-          <p data-i18n="c2Desc">Understanding capital gains (price growth) versus dividends—and why prices can also drop.</p>
-          <span class="card-bottom"><span data-i18n="c2Sub">Capital gains &amp; dividends</span> <span data-i18n="readMore">Read →</span></span>
+        <button class="note-card is-stocks" data-category="stocks" data-lesson="how-stocks-earn">
+          <div>
+            <div class="card-top"><span class="card-num" data-i18n="c2Tag">02 · STOCKS</span><span>↗</span></div>
+            <h3 data-i18n="c2Title">2 Ways Stocks Make (or Lose) Money</h3>
+            <p data-i18n="c2Desc">Understanding capital gains (price growth) versus dividends—and why prices can also drop.</p>
+          </div>
+          <div class="card-bottom"><span data-i18n="c2Sub">Gains &amp; dividends</span><span data-i18n="readMore">Read →</span></div>
         </button>
 
-        <button class="note-card" data-category="stocks" data-lesson="research-company">
-          <span class="card-top"><span data-i18n="c3Tag">03 · Stock Market</span><span aria-hidden="true">↗</span></span>
-          <span class="note-icon blue" aria-hidden="true">🔍</span>
-          <h3 data-i18n="c3Title">How to Research a Stock</h3>
-          <p data-i18n="c3Desc">3 real business questions to check before buying—instead of guessing from social media hype.</p>
-          <span class="card-bottom"><span data-i18n="c3Sub">Fundamental research 101</span> <span data-i18n="readMore">Read →</span></span>
+        <button class="note-card is-stocks" data-category="stocks" data-lesson="research-company">
+          <div>
+            <div class="card-top"><span class="card-num" data-i18n="c3Tag">03 · STOCKS</span><span>↗</span></div>
+            <h3 data-i18n="c3Title">How to Research a Stock</h3>
+            <p data-i18n="c3Desc">3 real business questions to check before buying—instead of guessing from social media hype.</p>
+          </div>
+          <div class="card-bottom"><span data-i18n="c3Sub">Research 101</span><span data-i18n="readMore">Read →</span></div>
         </button>
 
-        <button class="note-card" data-category="stocks" data-lesson="risk-reward">
-          <span class="card-top"><span data-i18n="c4Tag">04 · Stock Market</span><span aria-hidden="true">↗</span></span>
-          <span class="note-icon green" aria-hidden="true">%</span>
-          <h3 data-i18n="c4Title">Risk vs. Reward &amp; Diversification</h3>
-          <p data-i18n="c4Desc">Why higher potential returns always carry higher risk, and how index funds spread risk.</p>
-          <span class="card-bottom"><span data-i18n="c4Sub">Smart beginner rules</span> <span data-i18n="readMore">Read →</span></span>
+        <button class="note-card is-stocks" data-category="stocks" data-lesson="risk-reward">
+          <div>
+            <div class="card-top"><span class="card-num" data-i18n="c4Tag">04 · STOCKS</span><span>↗</span></div>
+            <h3 data-i18n="c4Title">Risk vs. Reward &amp; Diversification</h3>
+            <p data-i18n="c4Desc">Why higher potential returns always carry higher risk, and how index funds spread risk.</p>
+          </div>
+          <div class="card-bottom"><span data-i18n="c4Sub">Beginner rules</span><span data-i18n="readMore">Read →</span></div>
         </button>
 
-        <button class="note-card" data-category="scam" data-lesson="pump-dump">
-          <span class="card-top"><span data-i18n="c5Tag">05 · Scam Prevention</span><span aria-hidden="true">↗</span></span>
-          <span class="note-icon orange" aria-hidden="true">🚨</span>
-          <h3 data-i18n="c5Title">"Pump &amp; Dump" Scams</h3>
-          <p data-i18n="c5Desc">How scammers hype low-volume stocks in group chats and sell out before beginners react.</p>
-          <span class="card-bottom"><span data-i18n="c5Sub">Spot market manipulation</span> <span data-i18n="readMore">Read →</span></span>
+        <button class="note-card is-scam" data-category="scam" data-lesson="pump-dump">
+          <div>
+            <div class="card-top"><span class="card-num" data-i18n="c5Tag">05 · SCAM ALERT</span><span>↗</span></div>
+            <h3 data-i18n="c5Title">"Pump &amp; Dump" Scams</h3>
+            <p data-i18n="c5Desc">How scammers hype low-volume stocks in group chats and sell out before beginners react.</p>
+          </div>
+          <div class="card-bottom"><span data-i18n="c5Sub">Manipulation</span><span data-i18n="readMore">Read →</span></div>
         </button>
 
-        <button class="note-card" data-category="scam" data-lesson="fake-gurus">
-          <span class="card-top"><span data-i18n="c6Tag">06 · Scam Prevention</span><span aria-hidden="true">↗</span></span>
-          <span class="note-icon blue" aria-hidden="true">📱</span>
-          <h3 data-i18n="c6Title">Fake Social Media Gurus &amp; Apps</h3>
-          <p data-i18n="c6Desc">Why influencers flexing rented luxury cars push fake "VIP signals" and cloned trading apps.</p>
-          <span class="card-bottom"><span data-i18n="c6Sub">Verify before trusting</span> <span data-i18n="readMore">Read →</span></span>
+        <button class="note-card is-scam" data-category="scam" data-lesson="fake-gurus">
+          <div>
+            <div class="card-top"><span class="card-num" data-i18n="c6Tag">06 · SCAM ALERT</span><span>↗</span></div>
+            <h3 data-i18n="c6Title">Fake Social Media Gurus &amp; Apps</h3>
+            <p data-i18n="c6Desc">Why influencers flexing rented luxury cars push fake "VIP signals" and cloned trading apps.</p>
+          </div>
+          <div class="card-bottom"><span data-i18n="c6Sub">Verify first</span><span data-i18n="readMore">Read →</span></div>
         </button>
 
-        <button class="note-card" data-category="daily" data-lesson="supply">
-          <span class="card-top"><span data-i18n="c7Tag">07 · Core Economics</span><span aria-hidden="true">↗</span></span>
-          <span class="note-icon orange" aria-hidden="true">⚖</span>
-          <h3 data-i18n="c7Title">Bid, Ask &amp; Market Pricing</h3>
-          <p data-i18n="c7Desc">How buyer willingness to pay higher prices vs. seller supply determines stock prices.</p>
-          <span class="card-bottom"><span data-i18n="c7Sub">What moves prices</span> <span data-i18n="readMore">Read →</span></span>
+        <button class="note-card is-daily" data-category="daily" data-lesson="supply">
+          <div>
+            <div class="card-top"><span class="card-num" data-i18n="c7Tag">07 · ECONOMICS</span><span>↗</span></div>
+            <h3 data-i18n="c7Title">Bid, Ask &amp; Market Pricing</h3>
+            <p data-i18n="c7Desc">How buyer willingness to pay higher prices vs. seller supply determines stock prices.</p>
+          </div>
+          <div class="card-bottom"><span data-i18n="c7Sub">Price mechanics</span><span data-i18n="readMore">Read →</span></div>
         </button>
 
-        <button class="note-card" data-category="daily" data-lesson="inflation">
-          <span class="card-top"><span data-i18n="c8Tag">08 · Core Economics</span><span aria-hidden="true">↗</span></span>
-          <span class="note-icon blue" aria-hidden="true">☕</span>
-          <h3 data-i18n="c8Title">Inflation &amp; Purchasing Power</h3>
-          <p data-i18n="c8Desc">Why a cup of coffee costs more over time and why idle cash loses purchasing power.</p>
-          <span class="card-bottom"><span data-i18n="c8Sub">Why people invest long-term</span> <span data-i18n="readMore">Read →</span></span>
+        <button class="note-card is-daily" data-category="daily" data-lesson="inflation">
+          <div>
+            <div class="card-top"><span class="card-num" data-i18n="c8Tag">08 · ECONOMICS</span><span>↗</span></div>
+            <h3 data-i18n="c8Title">Inflation &amp; Purchasing Power</h3>
+            <p data-i18n="c8Desc">Why a cup of coffee costs more over time and why idle cash loses purchasing power.</p>
+          </div>
+          <div class="card-bottom"><span data-i18n="c8Sub">Long-term view</span><span data-i18n="readMore">Read →</span></div>
         </button>
 
-        <button class="note-card" data-category="daily" data-lesson="interest">
-          <span class="card-top"><span data-i18n="c9Tag">09 · Core Economics</span><span aria-hidden="true">↗</span></span>
-          <span class="note-icon green" aria-hidden="true">🏦</span>
-          <h3 data-i18n="c9Title">Interest Rates</h3>
-          <p data-i18n="c9Desc">How central bank borrowing rates affect company profits, loans, and stock valuations.</p>
-          <span class="card-bottom"><span data-i18n="c9Sub">How rates move markets</span> <span data-i18n="readMore">Read →</span></span>
+        <button class="note-card is-daily" data-category="daily" data-lesson="interest">
+          <div>
+            <div class="card-top"><span class="card-num" data-i18n="c9Tag">09 · ECONOMICS</span><span>↗</span></div>
+            <h3 data-i18n="c9Title">Interest Rates</h3>
+            <p data-i18n="c9Desc">How central bank borrowing rates affect company profits, loans, and stock valuations.</p>
+          </div>
+          <div class="card-bottom"><span data-i18n="c9Sub">Rate impact</span><span data-i18n="readMore">Read →</span></div>
         </button>
 
-        <button class="note-card" data-category="daily" data-lesson="opportunity">
-          <span class="card-top"><span data-i18n="c10Tag">10 · Core Economics</span><span aria-hidden="true">↗</span></span>
-          <span class="note-icon green" aria-hidden="true">↔</span>
-          <h3 data-i18n="c10Title">Opportunity Cost</h3>
-          <p data-i18n="c10Desc">What you give up every time you choose where to spend, save, or invest your money.</p>
-          <span class="card-bottom"><span data-i18n="c10Sub">Making smarter trade-offs</span> <span data-i18n="readMore">Read →</span></span>
+        <button class="note-card is-daily" data-category="daily" data-lesson="opportunity">
+          <div>
+            <div class="card-top"><span class="card-num" data-i18n="c10Tag">10 · ECONOMICS</span><span>↗</span></div>
+            <h3 data-i18n="c10Title">Opportunity Cost</h3>
+            <p data-i18n="c10Desc">What you give up every time you choose where to spend, save, or invest your money.</p>
+          </div>
+          <div class="card-bottom"><span data-i18n="c10Sub">Trade-offs</span><span data-i18n="readMore">Read →</span></div>
         </button>
       </div>
     </section>
 
     <section id="scam-alert" class="wrap section" aria-labelledby="scam-title">
-      <div class="section-heading">
+      <div class="section-head">
         <div>
-          <div class="eyebrow" data-i18n="sec2Eyebrow">02 / SCAM ALERT &amp; PROTECTION</div>
+          <div class="eyebrow" data-i18n="sec2Eyebrow">02 / SCAM PROTECTION</div>
           <h2 id="scam-title" data-i18n="sec2Title">3 Golden Rules to Spot Investment Scams</h2>
-          <p data-i18n="sec2Desc">Investment scams frequently approach young people through social media feeds, DMs, and group chats. Watch for these warning signs:</p>
+          <p data-i18n="sec2Desc">Investment scams frequently approach young people through social media feeds, DMs, and group chats.</p>
           <a class="source-link" href="https://www.investor.gov/introduction-investing/general-resources/news-alerts/alerts-bulletins/investor-bulletins/social-media-stock-scams" target="_blank" rel="noopener noreferrer" data-i18n="sec2Source">Source: U.S. SEC Investor.gov — Social Media &amp; Investment Fraud ↗</a>
         </div>
-        <span class="section-note" data-i18n="sec2Badge">Safety Checklist</span>
+        <span class="count-badge" data-i18n="sec2Badge">CHECKLIST</span>
       </div>
 
-      <div class="scam-alert-box">
-        <span class="scam-badge" data-i18n="rf1Badge">RED FLAG #1</span>
+      <div class="scam-box">
+        <span class="scam-tag" data-i18n="rf1Badge">RED FLAG #1</span>
         <h3 data-i18n="rf1Title">"Guaranteed 100% Risk-Free Returns!"</h3>
         <p data-i18n="rf1Body"><strong>The Reality:</strong> No legitimate stock or investment can guarantee fixed daily or weekly profits. Even major companies can drop in value. Promises of high returns with "zero risk" are a classic fraud indicator (SEC Investor.gov).</p>
       </div>
 
-      <div class="scam-alert-box">
-        <span class="scam-badge" data-i18n="rf2Badge">RED FLAG #2</span>
+      <div class="scam-box">
+        <span class="scam-tag" data-i18n="rf2Badge">RED FLAG #2</span>
         <h3 data-i18n="rf2Title">"Act Right Now Before It Explodes!" (Fake Urgency)</h3>
         <p data-i18n="rf2Body"><strong>The Reality:</strong> Scammers use WhatsApp, Telegram, Discord, and TikTok DMs to pressure you into buying immediately before you can verify facts. Legitimate investing never requires panicking in 5 minutes.</p>
       </div>
 
-      <div class="scam-alert-box">
-        <span class="scam-badge" data-i18n="rf3Badge">RED FLAG #3</span>
+      <div class="scam-box">
+        <span class="scam-tag" data-i18n="rf3Badge">RED FLAG #3</span>
         <h3 data-i18n="rf3Title">Cloned Broker Apps &amp; "Withdrawal Tax" Demands</h3>
         <p data-i18n="rf3Body"><strong>The Reality:</strong> Fake trading apps show fabricated profits on your screen—until you try to withdraw, when scammers demand extra "tax" or "unlock fees." Real brokers deduct taxes/fees transparently according to law and never hold your funds hostage for upfront transfers.</p>
       </div>
 
       <div id="verify-action" class="action-panel">
-        <h3 data-i18n="actTitle">🛡 What to Do If You Suspect a Scam (Immediate Action Guide)</h3>
+        <h3 data-i18n="actTitle">What to Do If You Suspect a Scam (Immediate Action Guide)</h3>
         <div class="action-grid">
-          <div class="action-step-card">
+          <div class="action-step">
             <h4 data-i18n="actStep1Title">1. Before Sending Any Money: Verify First</h4>
             <p data-i18n="actStep1Body">Never trust links sent in DMs. Search the company's exact name independently on official government financial registries below to confirm it is licensed.</p>
           </div>
-          <div class="action-step-card">
+          <div class="action-step">
             <h4 data-i18n="actStep2Title">2. If You Already Sent Money: Stop &amp; Save Evidence</h4>
             <p data-i18n="actStep2Body"><strong>Stop sending any additional money immediately</strong> (even if they claim it is a "withdrawal tax"). Screenshot all chats, app screens, wallet addresses, and bank transfer receipts, and report to police/regulators right away.</p>
           </div>
         </div>
         <div class="verify-links">
-          <a class="verify-btn" href="https://fine.fss.or.kr/fine/incco/systemFncCo/list.do?menuNo=900038" target="_blank" rel="noopener noreferrer" data-i18n="linkKrFss">🇰🇷 Korea: FSS Licensed Financial Company Lookup ↗</a>
-          <a class="verify-btn" href="https://ecrm.police.go.kr/minwon/main" target="_blank" rel="noopener noreferrer" data-i18n="linkKrPolice">🇰🇷 Korea: National Police Cyber Crime Report (ECRM) ↗</a>
-          <a class="verify-btn" href="https://www.investor.gov/introduction-investing/general-resources/news-alerts/alerts-bulletins/investor-bulletins/social-media-stock-scams" target="_blank" rel="noopener noreferrer" data-i18n="linkUsSec">🇺🇸 USA: SEC Investor.gov Scam Check &amp; Alert ↗</a>
+          <a class="btn btn-dark" href="https://fine.fss.or.kr/fine/incco/systemFncCo/list.do?menuNo=900038" target="_blank" rel="noopener noreferrer" data-i18n="linkKrFss">KR · FSS Financial Lookup ↗</a>
+          <a class="btn btn-dark" href="https://ecrm.police.go.kr/minwon/main" target="_blank" rel="noopener noreferrer" data-i18n="linkKrPolice">KR · Police Cyber Report (ECRM) ↗</a>
+          <a class="btn btn-primary" href="https://www.investor.gov/introduction-investing/general-resources/news-alerts/alerts-bulletins/investor-bulletins/social-media-stock-scams" target="_blank" rel="noopener noreferrer" data-i18n="linkUsSec">US · SEC Investor.gov Alert ↗</a>
         </div>
       </div>
     </section>
 
     <section id="glossary" class="wrap section">
-      <div class="section-heading">
+      <div class="section-head">
         <div>
-          <div class="eyebrow" data-i18n="sec3Eyebrow">03 / BEGINNER GLOSSARY</div>
-          <h2 data-i18n="sec3Title">Key Words Translated Into Plain English</h2>
+          <div class="eyebrow" data-i18n="sec3Eyebrow">03 / GLOSSARY</div>
+          <h2 data-i18n="sec3Title">Key Words in Plain English</h2>
           <p data-i18n="sec3Desc">No confusing Wall Street jargon.</p>
         </div>
+        <span class="count-badge">6 TERMS</span>
       </div>
-      <div class="notes-grid">
-        <div class="note-card" style="cursor:default;">
-          <h3 data-i18n="g1Title">Share / Stock</h3>
+      <div class="glossary-grid">
+        <div class="glossary-item">
+          <h3><span class="card-num">1</span> <span data-i18n="g1Title">Share / Stock</span></h3>
           <p data-i18n="g1Desc">A single unit of ownership in a company. If a company has 1,000 shares and you own 10, you own 1% of that business.</p>
         </div>
-        <div class="note-card" style="cursor:default;">
-          <h3 data-i18n="g2Title">Dividend</h3>
+        <div class="glossary-item">
+          <h3><span class="card-num">2</span> <span data-i18n="g2Title">Dividend</span></h3>
           <p data-i18n="g2Desc">A portion of a company's profits paid out to shareholders (usually quarterly or annually) as a reward for owning the stock.</p>
         </div>
-        <div class="note-card" style="cursor:default;">
-          <h3 data-i18n="g3Title">Diversification</h3>
+        <div class="glossary-item">
+          <h3><span class="card-num">3</span> <span data-i18n="g3Title">Diversification</span></h3>
           <p data-i18n="g3Desc">Spreading your money across many different companies and industries so one bad stock does not wipe out your savings.</p>
         </div>
-        <div class="note-card" style="cursor:default;">
-          <h3 data-i18n="g4Title">Index Fund / ETF</h3>
+        <div class="glossary-item">
+          <h3><span class="card-num">4</span> <span data-i18n="g4Title">Index Fund / ETF</span></h3>
           <p data-i18n="g4Desc">A basket of dozens or hundreds of stocks (like the S&amp;P 500 or KOSPI 200) that you can buy in a single share for instant diversification.</p>
         </div>
-        <div class="note-card" style="cursor:default;">
-          <h3 data-i18n="g5Title">Market Capitalization (Market Cap)</h3>
+        <div class="glossary-item">
+          <h3><span class="card-num">5</span> <span data-i18n="g5Title">Market Cap</span></h3>
           <p data-i18n="g5Desc">The total value of a company's shares (Share Price × Total Number of Shares). Helps measure how big a company is.</p>
         </div>
-        <div class="note-card" style="cursor:default;">
-          <h3 data-i18n="g6Title">Bid &amp; Ask Price</h3>
+        <div class="glossary-item">
+          <h3><span class="card-num">6</span> <span data-i18n="g6Title">Bid &amp; Ask Price</span></h3>
           <p data-i18n="g6Desc">The <strong>Bid</strong> is the highest price a buyer is willing to pay; the <strong>Ask</strong> is the lowest price a seller is willing to accept.</p>
         </div>
       </div>
     </section>
 
-    <section id="quiz" class="wrap section quiz-section">
-      <div>
-        <div class="eyebrow" data-i18n="sec4Eyebrow">04 / QUICK CHECK</div>
-        <h2 data-i18n="sec4Title">Test Your Scam &amp; Stock Radar</h2>
-        <p data-i18n="sec4Desc">Practice making real-world decisions and review your score at the end.</p>
+    <section id="quiz" class="wrap section">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow" data-i18n="sec4Eyebrow">04 / QUICK CHECK</div>
+          <h2 data-i18n="sec4Title">Test Your Scam &amp; Stock Radar</h2>
+          <p data-i18n="sec4Desc">Practice making real-world decisions and review your score at the end.</p>
+        </div>
+        <span class="count-badge">3 QUESTIONS</span>
       </div>
-      <div class="quiz-content">
+      <div class="quiz-card">
         <div id="quiz-active-box">
           <span id="quiz-progress" class="quiz-progress">QUESTION 01 / 03</span>
           <h3 id="quiz-question"></h3>
-          <div id="quiz-answers" class="quiz-answers"></div>
-          <p id="quiz-feedback" class="quiz-feedback" aria-live="polite" style="font-weight:600;margin-top:0.75rem;"></p>
-          <button id="next-question" class="button primary" hidden style="margin-top:0.75rem;">Next Question →</button>
+          <div id="quiz-answers"></div>
+          <p id="quiz-feedback" class="quiz-feedback" aria-live="polite"></p>
+          <button id="next-question" class="btn btn-primary" hidden style="margin-top:0.85rem;">Next Question →</button>
         </div>
         <div id="quiz-results-box" hidden>
           <span class="quiz-progress" data-i18n="resBadge">QUIZ COMPLETE</span>
           <h3 id="quiz-score-heading"></h3>
           <p id="quiz-score-summary" style="margin-bottom:1rem;"></p>
           <div id="quiz-review-list"></div>
-          <button id="restart-quiz" class="button primary" style="margin-top:0.75rem;" data-i18n="btnRestart">Retake Quiz ↻</button>
+          <button id="restart-quiz" class="btn btn-primary" style="margin-top:0.75rem;" data-i18n="btnRestart">Retake Quiz ↻</button>
         </div>
       </div>
     </section>
 
-    <section id="about" class="wrap about">
-      <span class="brand-symbol" aria-hidden="true">e.</span>
-      <div>
-        <div class="eyebrow" data-i18n="aboutEyebrow">IB MYP PERSONAL PROJECT</div>
-        <h2 data-i18n="aboutTitle">Bilingual Financial Literacy for Young Adults</h2>
-        <p data-i18n="aboutDesc">Built for beginners aged 16–23 in both English and Korean. Learn how stocks are valued, how to research companies responsibly, and how to verify suspicious offers using official regulators (FSS Korea &amp; U.S. SEC).</p>
+    <section id="about" class="wrap">
+      <div class="about-box">
+        <div>
+          <div class="eyebrow" data-i18n="aboutEyebrow">IB MYP PERSONAL PROJECT</div>
+          <h2 data-i18n="aboutTitle">Bilingual Financial Literacy for Young Adults</h2>
+          <p data-i18n="aboutDesc">Built for beginners aged 16–23 in both English and Korean. Learn how stocks are valued, how to research companies responsibly, and how to verify suspicious offers using official regulators (FSS Korea &amp; U.S. SEC).</p>
+        </div>
+        <a class="btn btn-dark" href="#concepts" data-i18n="backToNotes">Back to Notes ↑</a>
       </div>
-      <a href="#concepts" data-i18n="backToNotes">Back to Notes ↑</a>
     </section>
   </main>
 
-  <footer class="wrap">
-    <span data-i18n="footerLeft">Stock &amp; Economy Note / Educational Project (EN · 한국어)</span>
-    <a href="#" data-i18n="backToTop">Back to Top ↑</a>
+  <footer>
+    <div class="wrap footer-inner">
+      <span data-i18n="footerLeft">Stock &amp; Economy Note / Educational Project (EN · 한국어)</span>
+      <a href="#" data-i18n="backToTop">Back to Top ↑</a>
+    </div>
   </footer>
 
   <dialog id="lesson-dialog" aria-labelledby="lesson-title">
-    <div class="dialog-toolbar">
-      <span class="eyebrow" data-i18n="modalTag">ECONOMY &amp; STOCK NOTE</span>
-      <button id="close-lesson" class="close-button" aria-label="Close note">×</button>
+    <div class="dialog-top">
+      <span class="eyebrow" style="margin:0;" data-i18n="modalTag">ECONOMY &amp; STOCK NOTE</span>
+      <button id="close-lesson" class="close-btn" aria-label="Close note">×</button>
     </div>
     <h2 id="lesson-title"></h2>
-    <div id="lesson-body" class="lesson-modal-text"></div>
-    <button id="lesson-done" class="button primary" data-i18n="modalDone">Got it ✓</button>
+    <div id="lesson-body" class="lesson-body"></div>
+    <button id="lesson-done" class="btn btn-primary" data-i18n="modalDone">Got it ✓</button>
   </dialog>
 
   <script>
     let currentLang = "en";
+
+    const tickers = {
+      en: '★ NO LEGITIMATE STOCK GUARANTEES 100% RETURNS &nbsp;&nbsp;&nbsp; ★ NEVER SEND "WITHDRAWAL TAXES" TO UNLOCK FUNDS &nbsp;&nbsp;&nbsp; ★ VERIFY BROKERS ON KOREA FSS FINE OR U.S. SEC INVESTOR.GOV &nbsp;&nbsp;&nbsp; ★ CHECK REVENUE, PROFIT &amp; DEBT BEFORE BUYING &nbsp;&nbsp;&nbsp; '.repeat(2),
+      ko: '★ 100% 원금·수익 보장 주식은 존재하지 않습니다 &nbsp;&nbsp;&nbsp; ★ 출금 조건 "세금 선입금" 요구는 즉시 중단 &nbsp;&nbsp;&nbsp; ★ 송금 전 한국 금융감독원(FINE)·미국 SEC에서 직접 조회 &nbsp;&nbsp;&nbsp; ★ 투자 전 매출·이익·부채 공시를 확인하세요 &nbsp;&nbsp;&nbsp; '.repeat(2)
+    };
 
     const uiText = {
       en: {
@@ -524,51 +880,44 @@
         navScam: "Scam Prevention",
         navGlossary: "Glossary",
         navQuiz: "Quick Quiz",
-        navAbout: "About",
         heroEyebrow: "EVERYDAY ECONOMICS & STOCKS",
         heroTitle: "Learn Stocks,<br> Protect Your <span>Money</span><br> From Scams.",
-        heroDesc: "From how stock prices move to verifying suspicious offers on social media.<br> A bilingual beginner guide designed for ages 16–23.",
-        heroBtnExplore: "Explore Stock & Economy Notes",
-        heroBtnCheck: "🛡 Check a Suspicious Offer",
-        heroCaption: "Ten researched notes on stock basics, valuation & scam defense",
-        visTopLeft: "SIMULATED STOCK ORDER BOOK",
-        visTopRight: "BID & ASK PRICING ↗",
-        visQuestion: "How does a stock's price<br> actually move?",
+        heroDesc: "From how stock prices move to verifying suspicious offers on social media. A bilingual beginner guide designed for ages 16–23.",
+        heroBtnExplore: "Explore 10 Notes",
+        heroBtnCheck: "Check a Suspicious Offer",
+        heroCaption: "01 — 10 · Researched notes on stock basics, valuation & scam defense",
+        visTopLeft: "SIMULATED ORDER BOOK",
+        visTopRight: "BID / ASK",
+        visQuestion: "How does a stock's price actually move?",
         orderSeller: "Seller (Ask Price)",
         orderBuyer1: "Buyer A (Initial Bid)",
-        orderBuyer2: "Buyer B (Willing to Pay More)",
+        orderBuyer2: "Buyer B (Pays Higher)",
         visBottom: "Stock prices can rise when buyers are willing to pay higher prices than the previous trade.",
-        visSource: "Source: FINRA — Defining the Value of an Investment ↗",
-        strip1: "Smart Investing Basics",
-        strip2: "Stocks",
-        strip3: "Company Research",
-        strip4: "Risk",
-        strip5: "Scam Defense",
-        strip6: "Official Verification",
-        sec1Eyebrow: "01 / ECONOMY & STOCK NOTES",
+        visSource: "Source: FINRA — Defining Value ↗",
+        sec1Eyebrow: "01 / NOTEBOOK",
         sec1Title: "Click Any Card to Read the Full Note",
         sec1Desc: "Learn how stocks work, how to research a company, and how to spot financial scams.",
-        sec1Badge: "10 Researched Notes",
-        filterAll: "All Notes (10)",
-        filterStocks: "Stock Market (4)",
-        filterDaily: "Core Economics (4)",
-        filterScam: "Scam Prevention (2)",
+        sec1Badge: "10 NOTES",
+        filterAll: "All (10)",
+        filterStocks: "Stocks (4)",
+        filterDaily: "Economics (4)",
+        filterScam: "Scam Defense (2)",
         readMore: "Read →",
-        c1Tag: "01 · Stock Market", c1Title: "What is a Stock?", c1Desc: "Owning a real piece of a public company, why companies issue shares, and shareholder rights.", c1Sub: "Company ownership basics",
-        c2Tag: "02 · Stock Market", c2Title: "2 Ways Stocks Make (or Lose) Money", c2Desc: "Understanding capital gains (price growth) versus dividends—and why prices can also drop.", c2Sub: "Capital gains & dividends",
-        c3Tag: "03 · Stock Market", c3Title: "How to Research a Stock", c3Desc: "3 real business questions to check before buying—instead of guessing from social media hype.", c3Sub: "Fundamental research 101",
-        c4Tag: "04 · Stock Market", c4Title: "Risk vs. Reward & Diversification", c4Desc: "Why higher potential returns always carry higher risk, and how index funds spread risk.", c4Sub: "Smart beginner rules",
-        c5Tag: "05 · Scam Prevention", c5Title: "\"Pump & Dump\" Scams", c5Desc: "How scammers hype low-volume stocks in group chats and sell out before beginners react.", c5Sub: "Spot market manipulation",
-        c6Tag: "06 · Scam Prevention", c6Title: "Fake Social Media Gurus & Apps", c6Desc: "Why influencers flexing rented luxury cars push fake \"VIP signals\" and cloned trading apps.", c6Sub: "Verify before trusting",
-        c7Tag: "07 · Core Economics", c7Title: "Bid, Ask & Market Pricing", c7Desc: "How buyer willingness to pay higher prices vs. seller supply determines stock prices.", c7Sub: "What moves prices",
-        c8Tag: "08 · Core Economics", c8Title: "Inflation & Purchasing Power", c8Desc: "Why a cup of coffee costs more over time and why idle cash loses purchasing power.", c8Sub: "Why people invest long-term",
-        c9Tag: "09 · Core Economics", c9Title: "Interest Rates", c9Desc: "How central bank borrowing rates affect company profits, loans, and stock valuations.", c9Sub: "How rates move markets",
-        c10Tag: "10 · Core Economics", c10Title: "Opportunity Cost", c10Desc: "What you give up every time you choose where to spend, save, or invest your money.", c10Sub: "Making smarter trade-offs",
-        sec2Eyebrow: "02 / SCAM ALERT & PROTECTION",
+        c1Tag: "01 · STOCKS", c1Title: "What is a Stock?", c1Desc: "Owning a real piece of a public company, why companies issue shares, and shareholder rights.", c1Sub: "Ownership basics",
+        c2Tag: "02 · STOCKS", c2Title: "2 Ways Stocks Make (or Lose) Money", c2Desc: "Understanding capital gains (price growth) versus dividends—and why prices can also drop.", c2Sub: "Gains & dividends",
+        c3Tag: "03 · STOCKS", c3Title: "How to Research a Stock", c3Desc: "3 real business questions to check before buying—instead of guessing from social media hype.", c3Sub: "Research 101",
+        c4Tag: "04 · STOCKS", c4Title: "Risk vs. Reward & Diversification", c4Desc: "Why higher potential returns always carry higher risk, and how index funds spread risk.", c4Sub: "Beginner rules",
+        c5Tag: "05 · SCAM ALERT", c5Title: "\"Pump & Dump\" Scams", c5Desc: "How scammers hype low-volume stocks in group chats and sell out before beginners react.", c5Sub: "Manipulation",
+        c6Tag: "06 · SCAM ALERT", c6Title: "Fake Social Media Gurus & Apps", c6Desc: "Why influencers flexing rented luxury cars push fake \"VIP signals\" and cloned trading apps.", c6Sub: "Verify first",
+        c7Tag: "07 · ECONOMICS", c7Title: "Bid, Ask & Market Pricing", c7Desc: "How buyer willingness to pay higher prices vs. seller supply determines stock prices.", c7Sub: "Price mechanics",
+        c8Tag: "08 · ECONOMICS", c8Title: "Inflation & Purchasing Power", c8Desc: "Why a cup of coffee costs more over time and why idle cash loses purchasing power.", c8Sub: "Long-term view",
+        c9Tag: "09 · ECONOMICS", c9Title: "Interest Rates", c9Desc: "How central bank borrowing rates affect company profits, loans, and stock valuations.", c9Sub: "Rate impact",
+        c10Tag: "10 · ECONOMICS", c10Title: "Opportunity Cost", c10Desc: "What you give up every time you choose where to spend, save, or invest your money.", c10Sub: "Trade-offs",
+        sec2Eyebrow: "02 / SCAM PROTECTION",
         sec2Title: "3 Golden Rules to Spot Investment Scams",
-        sec2Desc: "Investment scams frequently approach young people through social media feeds, DMs, and group chats. Watch for these warning signs:",
+        sec2Desc: "Investment scams frequently approach young people through social media feeds, DMs, and group chats.",
         sec2Source: "Source: U.S. SEC Investor.gov — Social Media & Investment Fraud ↗",
-        sec2Badge: "Safety Checklist",
+        sec2Badge: "CHECKLIST",
         rf1Badge: "RED FLAG #1",
         rf1Title: "\"Guaranteed 100% Risk-Free Returns!\"",
         rf1Body: "<strong>The Reality:</strong> No legitimate stock or investment can guarantee fixed daily or weekly profits. Even major companies can drop in value. Promises of high returns with \"zero risk\" are a classic fraud indicator (SEC Investor.gov).",
@@ -578,22 +927,22 @@
         rf3Badge: "RED FLAG #3",
         rf3Title: "Cloned Broker Apps & \"Withdrawal Tax\" Demands",
         rf3Body: "<strong>The Reality:</strong> Fake trading apps show fabricated profits on your screen—until you try to withdraw, when scammers demand extra \"tax\" or \"unlock fees.\" Real brokers deduct taxes/fees transparently according to law and never hold your funds hostage for upfront transfers.",
-        actTitle: "🛡 What to Do If You Suspect a Scam (Immediate Action Guide)",
+        actTitle: "What to Do If You Suspect a Scam (Immediate Action Guide)",
         actStep1Title: "1. Before Sending Any Money: Verify First",
         actStep1Body: "Never trust links sent in DMs. Search the company's exact name independently on official government financial registries below to confirm it is licensed.",
         actStep2Title: "2. If You Already Sent Money: Stop & Save Evidence",
         actStep2Body: "<strong>Stop sending any additional money immediately</strong> (even if they claim it is a \"withdrawal tax\"). Screenshot all chats, app screens, wallet addresses, and bank transfer receipts, and report to police/regulators right away.",
-        linkKrFss: "🇰🇷 Korea: FSS Licensed Financial Company Lookup ↗",
-        linkKrPolice: "🇰🇷 Korea: National Police Cyber Crime Report (ECRM) ↗",
-        linkUsSec: "🇺🇸 USA: SEC Investor.gov Scam Check & Alert ↗",
-        sec3Eyebrow: "03 / BEGINNER GLOSSARY",
-        sec3Title: "Key Words Translated Into Plain English",
+        linkKrFss: "KR · FSS Financial Lookup ↗",
+        linkKrPolice: "KR · Police Cyber Report (ECRM) ↗",
+        linkUsSec: "US · SEC Investor.gov Alert ↗",
+        sec3Eyebrow: "03 / GLOSSARY",
+        sec3Title: "Key Words in Plain English",
         sec3Desc: "No confusing Wall Street jargon.",
         g1Title: "Share / Stock", g1Desc: "A single unit of ownership in a company. If a company has 1,000 shares and you own 10, you own 1% of that business.",
         g2Title: "Dividend", g2Desc: "A portion of a company's profits paid out to shareholders (usually quarterly or annually) as a reward for owning the stock.",
         g3Title: "Diversification", g3Desc: "Spreading your money across many different companies and industries so one bad stock does not wipe out your savings.",
         g4Title: "Index Fund / ETF", g4Desc: "A basket of dozens or hundreds of stocks (like the S&P 500 or KOSPI 200) that you can buy in a single share for instant diversification.",
-        g5Title: "Market Capitalization (Market Cap)", g5Desc: "The total value of a company's shares (Share Price × Total Number of Shares). Helps measure how big a company is.",
+        g5Title: "Market Cap", g5Desc: "The total value of a company's shares (Share Price × Total Number of Shares). Helps measure how big a company is.",
         g6Title: "Bid & Ask Price", g6Desc: "The <strong>Bid</strong> is the highest price a buyer is willing to pay; the <strong>Ask</strong> is the lowest price a seller is willing to accept.",
         sec4Eyebrow: "04 / QUICK CHECK",
         sec4Title: "Test Your Scam & Stock Radar",
@@ -612,55 +961,48 @@
       ko: {
         brandTitle: "주식 & 경제 노트",
         brandSub: "초보자를 위한 스마트 금융 가이드",
-        navConcepts: "경제 & 주식 기초",
-        navScam: "사기 예방 & 조회",
+        navConcepts: "경제 & 주식",
+        navScam: "사기 예방",
         navGlossary: "용어 사전",
         navQuiz: "실전 퀴즈",
-        navAbout: "프로젝트 소개",
         heroEyebrow: "일상 속 경제 & 주식 기초",
         heroTitle: "주식을 배우고,<br> 금융 사기로부터<br> 내 <span>돈</span>을 지키세요.",
-        heroDesc: "주가가 움직이는 원리부터 SNS 투자 사기 조회·신고 방법까지.<br> 16~23세 입문자를 위한 영문·한글 이중언어 가이드입니다.",
-        heroBtnExplore: "주식 & 경제 노트 살펴보기",
-        heroBtnCheck: "🛡 의심스러운 투자 제안 확인하기",
-        heroCaption: "주식 원리·기업 분석·사기 예방을 다룬 10가지 핵심 노트",
-        visTopLeft: "가상 주식 호가창 예시",
-        visTopRight: "매수·매도 호가 원리 ↗",
-        visQuestion: "주식의 가격은 실제로<br> 어떻게 오르고 내릴까요?",
+        heroDesc: "주가가 움직이는 원리부터 SNS 투자 사기 조회·신고 방법까지. 16~23세 입문자를 위한 영문·한글 이중언어 가이드입니다.",
+        heroBtnExplore: "10개 노트 살펴보기",
+        heroBtnCheck: "의심스러운 제안 확인하기",
+        heroCaption: "01 — 10 · 주식 원리·기업 분석·사기 예방 핵심 노트",
+        visTopLeft: "가상 주식 호가창",
+        visTopRight: "매수 / 매도",
+        visQuestion: "주식의 가격은 실제로 어떻게 움직일까요?",
         orderSeller: "매도자 (팔려는 가격)",
         orderBuyer1: "매수자 A (기존 희망가)",
-        orderBuyer2: "매수자 B (더 높은 가격 제시)",
+        orderBuyer2: "매수자 B (더 높은 가격)",
         visBottom: "매수자가 이전 거래보다 더 높은 가격을 지불할 의향이 있을 때 주가가 상승할 수 있습니다.",
-        visSource: "출처: 미국 FINRA — 투자 가치와 시장 가격의 이해 ↗",
-        strip1: "스마트 투자 기초",
-        strip2: "주식 원리",
-        strip3: "기업 리서치",
-        strip4: "리스크 관리",
-        strip5: "사기 예방",
-        strip6: "공식 기관 조회",
-        sec1Eyebrow: "01 / 경제 & 주식 핵심 노트",
+        visSource: "출처: 미국 FINRA — 투자 가치와 가격 ↗",
+        sec1Eyebrow: "01 / 핵심 노트북",
         sec1Title: "카드를 클릭해 상세 내용을 확인하세요",
         sec1Desc: "주식의 기본 개념, 기업 분석 방법, 그리고 사기 예방법을 체계적으로 배웁니다.",
-        sec1Badge: "총 10개 리서치 노트",
-        filterAll: "전체 보기 (10)",
-        filterStocks: "주식 시장 (4)",
-        filterDaily: "기초 경제 (4)",
+        sec1Badge: "총 10개",
+        filterAll: "전체 (10)",
+        filterStocks: "주식 (4)",
+        filterDaily: "경제 (4)",
         filterScam: "사기 예방 (2)",
-        readMore: "자세히 보기 →",
-        c1Tag: "01 · 주식 시장", c1Title: "주식이란 무엇인가요?", c1Desc: "상장 기업의 지분을 소유한다는 의미와 기업이 주식을 발행하는 이유, 주주의 권리를 알아봅니다.", c1Sub: "기업 소유권의 기초",
-        c2Tag: "02 · 주식 시장", c2Title: "주식으로 수익(또는 손실)이 나는 2가지 원리", c2Desc: "시세 차익(주가 상승)과 배당금의 개념, 그리고 주가가 하락할 때 원금을 잃을 수 있는 이유.", c2Sub: "시세 차익과 배당금",
-        c3Tag: "03 · 주식 시장", c3Title: "주식 사기 전 기업 리서치하는 법", c3Desc: "SNS 소문 대신 투자 전 반드시 확인해야 할 3가지 핵심 비즈니스 질문.", c3Sub: "기초 기업 분석 101",
-        c4Tag: "04 · 주식 시장", c4Title: "위험과 수익(Risk vs. Reward) & 분산 투자", c4Desc: "높은 기대 수익에는 반드시 높은 위험이 따르는 이유와 인덱스 펀드의 분산 효과.", c4Sub: "초보자 필수 투자 원칙",
-        c5Tag: "05 · 사기 예방", c5Title: "'작전주(Pump & Dump)' 사기 수법", c5Desc: "사기꾼들이 단체 채팅방에서 소형주를 띄운 뒤 초보자들이 몰릴 때 팔고 도망가는 구조.", c5Sub: "시세 조종 구별하기",
-        c6Tag: "06 · 사기 예방", c6Title: "가짜 SNS 투자 전문가 & 사칭 앱", c6Desc: "렌트한 슈퍼카를 과시하며 유료 리딩방이나 가짜 증권사 앱을 유도하는 수법 분석.", c6Sub: "믿기 전에 반드시 검증",
-        c7Tag: "07 · 기초 경제", c7Title: "매수·매도 호가와 시장 가격", c7Desc: "매수자의 지불 의사와 매도자의 공급이 만나 주가가 형성되는 시장 원리.", c7Sub: "주가를 움직이는 힘",
-        c8Tag: "08 · 기초 경제", c8Title: "인플레이션과 구매력", c8Desc: "시간이 지날수록 커피 한 잔 가격이 오르고 현금의 가치가 줄어드는 이유.", c8Sub: "장기 투자를 배우는 이유",
-        c9Tag: "09 · 기초 경제", c9Title: "금리 (이자율)", c9Desc: "중앙은행의 기준금리 변동이 기업 대출 비용과 주식 시장에 미치는 영향.", c9Sub: "금리와 시장의 관계",
-        c10Tag: "10 · 기초 경제", c10Title: "기회비용", c10Desc: "돈과 시간을 한 곳에 쓸 때 포기하게 되는 다른 선택지의 가치.", c10Sub: "현명한 경제적 선택",
-        sec2Eyebrow: "02 / 사기 경보 & 공식 조회",
+        readMore: "보기 →",
+        c1Tag: "01 · 주식", c1Title: "주식이란 무엇인가요?", c1Desc: "상장 기업의 지분을 소유한다는 의미와 기업이 주식을 발행하는 이유, 주주의 권리를 알아봅니다.", c1Sub: "기업 소유권",
+        c2Tag: "02 · 주식", c2Title: "주식으로 수익(또는 손실)이 나는 2가지 원리", c2Desc: "시세 차익(주가 상승)과 배당금의 개념, 그리고 주가가 하락할 때 원금을 잃을 수 있는 이유.", c2Sub: "차익 & 배당",
+        c3Tag: "03 · 주식", c3Title: "주식 사기 전 기업 리서치하는 법", c3Desc: "SNS 소문 대신 투자 전 반드시 확인해야 할 3가지 핵심 비즈니스 질문.", c3Sub: "기업 분석 101",
+        c4Tag: "04 · 주식", c4Title: "위험과 수익 & 분산 투자", c4Desc: "높은 기대 수익에는 반드시 높은 위험이 따르는 이유와 인덱스 펀드의 분산 효과.", c4Sub: "필수 원칙",
+        c5Tag: "05 · 사기 경보", c5Title: "'작전주(Pump & Dump)' 사기 수법", c5Desc: "사기꾼들이 단체 채팅방에서 소형주를 띄운 뒤 초보자들이 몰릴 때 팔고 도망가는 구조.", c5Sub: "시세 조종",
+        c6Tag: "06 · 사기 경보", c6Title: "가짜 SNS 투자 전문가 & 사칭 앱", c6Desc: "렌트한 슈퍼카를 과시하며 유료 리딩방이나 가짜 증권사 앱을 유도하는 수법 분석.", c6Sub: "사전 검증",
+        c7Tag: "07 · 경제", c7Title: "매수·매도 호가와 시장 가격", c7Desc: "매수자의 지불 의사와 매도자의 공급이 만나 주가가 형성되는 시장 원리.", c7Sub: "가격 원리",
+        c8Tag: "08 · 경제", c8Title: "인플레이션과 구매력", c8Desc: "시간이 지날수록 커피 한 잔 가격이 오르고 현금의 가치가 줄어드는 이유.", c8Sub: "장기 관점",
+        c9Tag: "09 · 경제", c9Title: "금리 (이자율)", c9Desc: "중앙은행의 기준금리 변동이 기업 대출 비용과 주식 시장에 미치는 영향.", c9Sub: "금리 영향",
+        c10Tag: "10 · 경제", c10Title: "기회비용", c10Desc: "돈과 시간을 한 곳에 쓸 때 포기하게 되는 다른 선택지의 가치.", c10Sub: "현명한 선택",
+        sec2Eyebrow: "02 / 사기 경보 & 조회",
         sec2Title: "투자 사기를 구별하는 3가지 황금 규칙",
-        sec2Desc: "투자 사기는 SNS 피드, DM, 오픈채팅방 등을 통해 젊은 층에게 자주 접근합니다. 아래 위험 신호를 확인하세요:",
+        sec2Desc: "투자 사기는 SNS 피드, DM, 오픈채팅방 등을 통해 젊은 층에게 자주 접근합니다.",
         sec2Source: "출처: 미국 증권거래위원회(SEC) — SNS 투자 사기 주의보 ↗",
-        sec2Badge: "안전 체크리스트",
+        sec2Badge: "체크리스트",
         rf1Badge: "위험 신호 #1",
         rf1Title: "\"100% 원금 보장! 매일 확정 수익 지급!\"",
         rf1Body: "<strong>현실:</strong> 합법적인 주식이나 투자는 매일·매주 고정 수익을 보장할 수 없습니다. 우량 대기업 주가도 하락할 수 있습니다. '무위험 고수익' 약속은 100% 사기 신호입니다 (미국 SEC 안내).",
@@ -670,29 +1012,29 @@
         rf3Badge: "위험 신호 #3",
         rf3Title: "유명 증권사 사칭 앱 & '출금 세금' 선입금 요구",
         rf3Body: "<strong>현실:</strong> 가짜 투자 앱은 화면에 가짜 수익을 보여준 뒤, 출금을 요청하면 '세금'이나 '수수료'를 먼저 입금하라고 요구합니다. 실제 증권사는 법적 세금을 출금 시 자동 원천징수하며 별도 입금을 요구하지 않습니다.",
-        actTitle: "🛡 사기가 의심될 때 즉시 행동 요령 & 공식 조회 링크",
+        actTitle: "사기가 의심될 때 즉시 행동 요령 & 공식 조회 링크",
         actStep1Title: "1. 송금 전: 공식 기관에서 업체 직접 조회하기",
         actStep1Body: "DM이나 채팅방에서 받은 링크를 누르지 마세요. 아래 한국 금융감독원 및 미국 SEC 공식 사이트에서 제도권 금융회사 여부를 직접 검색해 확인하세요.",
         actStep2Title: "2. 이미 송금했다면: 추가 입금 중단 & 증거 보관",
         actStep2Body: "<strong>'출금 세금' 등 어떤 명목으로도 절대 추가 입금하지 마세요.</strong> 대화 내역, 가짜 앱 화면, 계좌번호, 이체 확인증을 모두 캡처해 즉시 경찰에 신고하세요.",
-        linkKrFss: "🇰🇷 한국: 금융감독원 제도권 금융회사 조회 (FINE) ↗",
-        linkKrPolice: "🇰🇷 한국: 경찰청 사이버범죄 신고시스템 (ECRM) ↗",
-        linkUsSec: "🇺🇸 미국: SEC Investor.gov 투자 사기 안내·조회 ↗",
-        sec3Eyebrow: "03 / 초보자 용어 사전",
-        sec3Title: "어려운 금융 용어를 쉬운 말로 풀었습니다",
+        linkKrFss: "한국 · 금감원 제도권 회사 조회 ↗",
+        linkKrPolice: "한국 · 경찰청 사이버 신고 (ECRM) ↗",
+        linkUsSec: "미국 · SEC 사기 조회·안내 ↗",
+        sec3Eyebrow: "03 / 용어 사전",
+        sec3Title: "어려운 금융 용어를 쉬운 말로",
         sec3Desc: "복잡한 전문 용어 없이 핵심만 이해하세요.",
         g1Title: "주식 (Share / Stock)", g1Desc: "기업의 소유권을 나눈 작은 조각입니다. 총 1,000주인 회사의 주식 10주를 가지면 그 회사의 1% 주인이 됩니다.",
         g2Title: "배당금 (Dividend)", g2Desc: "기업이 벌어들인 이익의 일부를 주식을 보유한 주주들에게 정기적으로 나누어 주는 현금 보상입니다.",
         g3Title: "분산 투자 (Diversification)", g3Desc: "한 바구니에 달걀을 다 담지 않고 여러 기업과 산업에 나누어 투자해 한 종목이 하락해도 큰 손실을 막는 전략입니다.",
         g4Title: "인덱스 펀드 / ETF", g4Desc: "코스피 200이나 S&P 500처럼 수십~수백 개 우량 기업을 한 바구니에 담아 주식처럼 쉽게 사고팔 수 있는 상품입니다.",
         g5Title: "시가총액 (Market Cap)", g5Desc: "기업의 전체 시장 가치(현재 주가 × 총 발행 주식 수)로, 회사의 전체 규모를 비교할 때 사용합니다.",
-        g6Title: "매수 호가(Bid) & 매도 호가(Ask)", g6Desc: "<strong>매수 호가(Bid)</strong>는 구매자가 사려는 최고 가격, <strong>매도 호가(Ask)</strong>는 판매자가 팔려는 최저 가격을 뜻합니다.",
+        g6Title: "매수·매도 호가", g6Desc: "<strong>매수 호가(Bid)</strong>는 구매자가 사려는 최고 가격, <strong>매도 호가(Ask)</strong>는 판매자가 팔려는 최저 가격을 뜻합니다.",
         sec4Eyebrow: "04 / 실전 퀴즈",
         sec4Title: "나의 주식 & 사기 판별 레이더 테스트",
         sec4Desc: "실제 상황을 가정한 문제를 풀고 마지막에 점수와 해설을 확인하세요.",
         resBadge: "퀴즈 완료",
         btnRestart: "퀴즈 다시 풀기 ↻",
-        aboutEyebrow: "IB MYP 개인 프로젝트 (PERSONAL PROJECT)",
+        aboutEyebrow: "IB MYP 개인 프로젝트",
         aboutTitle: "청소년·청년을 위한 영문·한글 금융 리터러시",
         aboutDesc: "16~23세 입문자들이 주식의 작동 원리와 기업 분석 기초를 배우고, 한국 금융감독원(FSS) 및 미국 SEC 등 공식 기관을 통해 투자 사기를 스스로 예방할 수 있도록 제작되었습니다.",
         backToNotes: "노트 목록으로 ↑",
@@ -982,9 +1324,7 @@
     }
 
     document.querySelectorAll(".note-card[data-lesson]").forEach(btn => {
-      btn.addEventListener("click", () => {
-        openLessonModal(btn.getAttribute("data-lesson"));
-      });
+      btn.addEventListener("click", () => openLessonModal(btn.getAttribute("data-lesson")));
     });
 
     document.getElementById("close-lesson").addEventListener("click", () => dialog.close());
@@ -1005,7 +1345,6 @@
       });
     });
 
-    // Quiz Engine with Proper Answer Tracking & Final Results Screen
     let currentQ = 0;
     let userAnswers = [];
     let answeredCurrent = false;
@@ -1031,47 +1370,37 @@
       qAnswers.innerHTML = "";
       qFeedback.textContent = "";
       nextBtn.hidden = true;
-
-      if (currentQ === quizData.length - 1) {
-        nextBtn.textContent = currentLang === "en" ? "See Results →" : "결과 보기 →";
-      } else {
-        nextBtn.textContent = currentLang === "en" ? "Next Question →" : "다음 문제 →";
-      }
+      nextBtn.textContent = currentQ === quizData.length - 1
+        ? (currentLang === "en" ? "See Results →" : "결과 보기 →")
+        : (currentLang === "en" ? "Next Question →" : "다음 문제 →");
 
       item.options.forEach((opt, idx) => {
         const b = document.createElement("button");
-        b.className = "filter";
-        b.style.display = "block";
-        b.style.width = "100%";
-        b.style.textAlign = "left";
-        b.style.marginBottom = "0.55rem";
+        b.className = "quiz-opt";
         b.textContent = opt;
         b.addEventListener("click", () => {
           if (answeredCurrent) return;
           answeredCurrent = true;
-          const isCorrect = idx === 1; // Correct option is index 1 in all 3 items
+          const isCorrect = idx === 1;
           userAnswers[currentQ] = { selectedIdx: idx, isCorrect };
 
-          // Highlight buttons
           Array.from(qAnswers.children).forEach((btnChild, cIdx) => {
             btnChild.disabled = true;
             if (cIdx === 1) {
-              btnChild.style.borderColor = "#16a34a";
-              btnChild.style.background = "#dcfce7";
-              btnChild.style.color = "#14532d";
+              btnChild.style.background = "#bbf7d0";
+              btnChild.style.borderColor = "#111827";
             } else if (cIdx === idx && !isCorrect) {
-              btnChild.style.borderColor = "#dc2626";
-              btnChild.style.background = "#fee2e2";
-              btnChild.style.color = "#7f1d1d";
+              btnChild.style.background = "#fecaca";
+              btnChild.style.borderColor = "#111827";
             }
           });
 
           if (isCorrect) {
-            const prefix = currentLang === "en" ? "✅ Correct! " : "✅ 정답입니다! ";
+            const prefix = currentLang === "en" ? "Correct! " : "정답입니다! ";
             qFeedback.textContent = prefix + item.explanation;
             qFeedback.style.color = "#15803d";
           } else {
-            const prefix = currentLang === "en" ? "❌ Incorrect. " : "❌ 오답입니다. ";
+            const prefix = currentLang === "en" ? "Incorrect. " : "오답입니다. ";
             qFeedback.textContent = prefix + item.explanation;
             qFeedback.style.color = "#b91c1c";
           }
@@ -1086,46 +1415,34 @@
       resultsBox.hidden = false;
 
       const score = userAnswers.filter(a => a && a.isCorrect).length;
-      const scoreHeading = document.getElementById("quiz-score-heading");
-      const scoreSummary = document.getElementById("quiz-score-summary");
+      document.getElementById("quiz-score-heading").textContent = currentLang === "en"
+        ? `Your Score: ${score} / ${quizData.length}`
+        : `최종 점수: ${score} / ${quizData.length}점`;
+      document.getElementById("quiz-score-summary").textContent = currentLang === "en"
+        ? (score === quizData.length ? "Great job! You spotted every stock concept and scam trap." : "Review the explanations and linked cards below:")
+        : (score === quizData.length ? "훌륭합니다! 모든 주식 원리와 사기 함정을 정확히 구별해 냈습니다." : "아래 해설과 관련 노트를 다시 확인해 보세요:");
+
       const reviewList = document.getElementById("quiz-review-list");
-
-      if (currentLang === "en") {
-        scoreHeading.textContent = `Your Score: ${score} / ${quizData.length}`;
-        scoreSummary.textContent = score === quizData.length
-          ? "Great job! You spotted every stock concept and scam trap."
-          : "Review the explanations and linked cards below to strengthen your scam & stock radar:";
-      } else {
-        scoreHeading.textContent = `최종 점수: ${score} / ${quizData.length}점`;
-        scoreSummary.textContent = score === quizData.length
-          ? "훌륭합니다! 모든 주식 원리와 사기 함정을 정확히 구별해 냈습니다."
-          : "아래 해설과 관련 노트를 다시 확인해 금융 판단력을 높여보세요:";
-      }
-
       reviewList.innerHTML = "";
       quizData.forEach((qObj, idx) => {
         const item = qObj[currentLang];
         const ans = userAnswers[idx];
         const div = document.createElement("div");
         div.className = "quiz-result-item";
-
-        const statusBadge = ans && ans.isCorrect
-          ? (currentLang === "en" ? "✅ Correct" : "✅ 정답")
-          : (currentLang === "en" ? "❌ Missed" : "❌ 오답");
-
+        const badge = ans && ans.isCorrect
+          ? (currentLang === "en" ? "CORRECT" : "정답")
+          : (currentLang === "en" ? "MISSED" : "오답");
         div.innerHTML = `
-          <div style="font-weight:700;margin-bottom:0.3rem;">Q${idx + 1}. ${statusBadge}</div>
-          <div style="font-size:0.93rem;margin-bottom:0.35rem;">${item.q}</div>
-          <div style="font-size:0.88rem;color:#334155;">${item.explanation}</div>
+          <div style="font-weight:800;margin-bottom:0.25rem;">Q${idx + 1} · ${badge}</div>
+          <div style="font-size:0.93rem;font-weight:700;margin-bottom:0.25rem;">${item.q}</div>
+          <div style="font-size:0.88rem;color:#374151;">${item.explanation}</div>
         `;
-
         const linkBtn = document.createElement("button");
         linkBtn.type = "button";
         linkBtn.className = "review-card-link";
         linkBtn.textContent = item.relatedLabel;
         linkBtn.addEventListener("click", () => openLessonModal(item.relatedLesson));
         div.appendChild(linkBtn);
-
         reviewList.appendChild(div);
       });
     }
@@ -1151,16 +1468,12 @@
       const dict = uiText[lang];
       document.querySelectorAll("[data-i18n]").forEach(el => {
         const key = el.getAttribute("data-i18n");
-        if (dict[key]) {
-          el.innerHTML = dict[key];
-        }
+        if (dict[key]) el.innerHTML = dict[key];
       });
+      document.getElementById("ticker-track").innerHTML = tickers[lang];
       document.getElementById("lang-toggle").textContent = lang === "en" ? "한국어 보기" : "English";
-      if (!resultsBox.hidden) {
-        showResults();
-      } else {
-        renderQuiz();
-      }
+      if (!resultsBox.hidden) showResults();
+      else renderQuiz();
     }
 
     document.getElementById("lang-toggle").addEventListener("click", () => {
